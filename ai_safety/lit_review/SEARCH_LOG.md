@@ -1,0 +1,583 @@
+# Search log
+
+579 searches/queries run across sources (null results included).
+
+- arXiv API id_list=2512.11949,2611.09828 (verification)
+- OpenAlex filter=doi:10.48550/arxiv.2512.11949 and 2611.09828; filter=cites:W4417447071 (NC forward cites, 17 results+1 non-arXiv); filter=cites:W7225662314 (Wong forward cites, 3 results)
+- arXiv API search_query=all:"neural chameleons" (only the seed)
+- arXiv API search_query=abs:"representation drift" AND abs:probe (no relevant hits besides seed lineage)
+- arXiv API search_query=abs:probe AND abs:evasion AND abs:reinforcement (hits: 2611.09828, 2506.14261, 2603.29038, 2608.21871)
+- alphaXiv discover_papers: probe evasion via RL / Neural Chameleons reproduction / held-out monitors (recency)
+- alphaXiv answer_pdf_queries on 2611.07071, 2609.36490, 2609.38645
+- WebSearch: "Neural Chameleons" probe evasion reinforcement learning replication
+- WebSearch: site:lesswrong.com neural chameleons activation monitors
+- LessWrong GraphQL post fetch: 2qnLtNiBph5EjBf6c, wfGYMbr4AMcH2Rv68, u3EW4YtRqQ9Z6kQFF, R5MdWGKsuvdPwGFBG
+- OpenReview api2 notes/search: 'Neural Chameleons', 'monitor-based interventions reward hacking', 'probe evasion', 'training against probes', 'obfuscated activations reinforcement', 'activation monitor evasion', 'representation drift probe'
+- Semantic Scholar citations API for arXiv:2512.11949 (429 x2)
+- No RL-based reproduction of Neural Chameleons (A.rlchameleons) found in any of the above searches; closest are gradient-trained variants (2609.36490) and replications (LW Someya, ceselder)
+- Downloaded and pdftotext'd 2602.15515, 2506.14261, 2412.09565 and read them including appendices; grepped for held-out\|transfer\|SAE\|max-pool\|mean-pool\|attention\|retrain\|refit\|frozen\|continual\|rejection\|DPO\|best-of\|mahalan\|layer
+- OpenAlex: works?filter=doi:10.48550/arxiv.{2602.15515,2506.14261,2412.09565}
+- OpenAlex: works?filter=cites:W7130413381 (Atlas forward cites, 24)
+- OpenAlex: works?filter=cites:W4405355489 (Bailey forward cites, 78)
+- OpenAlex: works?search=RL-Obfuscation evade latent-space monitors
+- OpenAlex: works?filter=title.search:RL-Obfuscation ; title.search:latent-space monitors ; title.search:evade latent-space monitors
+- OpenAlex: works?filter=fulltext.search:"RL-Obfuscation" (43 hits, used as proxy forward cites)
+- Semantic Scholar: paper/arXiv:2506.14261/citations (429 x2)
+- arXiv API id_list batches for ~45 candidate IDs (abstracts)
+- arXiv API: ti:"Preference learning with lie detectors" ; ti:"Linear probe penalties reduce"
+- arXiv API: all:"probe" AND all:"obfuscation" AND all:"reinforcement" (sorted by date)
+- arXiv API: all:"held-out" AND all:"probe" AND all:"evasion"
+- arXiv API: all:"activation monitor" AND all:"evade"
+- Full-text grep of 2611.07071 (Mechanistic Shaping) for GRPO\|reward\|stop-gradient\|refit\|nonlinear\|hierarchy
+- Full-text grep of 2609.38645 for gradient\|GRPO\|reward\|retrain\|frozen
+- arXiv API: search_query=au:Cundy_C AND au:Gleave (no results; author-name format issue)
+- arXiv API: search_query=ti:"lie detectors" (found 2505.13787, 2607.01567 and others)
+- arXiv API: id_list=2611.07071,2602.10067 (verified both)
+- arXiv API: id_list=2505.13787,2607.01567 (authors/venue)
+- OpenAlex: filter=doi:10.48550/arxiv.{2505.13787,2611.07071,2602.10067,2607.01567}
+- OpenAlex: filter=cites:W4415020511 (Cundy&Gleave; 25 citing works)
+- OpenAlex: filter=cites:W7225382828 (Fel et al.; 3 citing works)
+- OpenAlex: filter=cites:W7128638773 (RLFR; 13 citing works)
+- OpenAlex: filter=cites:W7167287659 (Hollinsworth et al.; 2 citing works)
+- arXiv API: id_list for forward-cite abstracts (2609.38645, 2611.37511, 2611.15779, 2611.37159, 2606.12360, 2610.12445, 2611.09828, 2610.08540)
+- alphaXiv discover_papers: 'probe evasion RL transfer to held-out monitors' keywords [probe evasion, RL-Obfuscation, held-out monitors, frozen probe, monitorability]
+- arXiv API: id_list=2609.36490,2611.38551,2512.19027
+- arXiv API: ti:"Monitoring and discovering reward hacking" (no result)
+- arXiv API: id_list=2510.21531; ti:"Linear Probe Penalties" (found 2412.00967)
+- Full-text grep of 2505.13787, 2607.01567, 2611.07071, 2602.10067, 2611.37511, 2609.38645 for: frozen, held-out, refit/retrain, layer, SAE, pooling, DPO, rejection, GRPO, obfuscation, Wong/Engels/Nanda, Atlas
+- arXiv abs pages for 2609.38645, 2609.36490, 2608.21664, 2606.15980 (verification)
+- OpenAlex filter=doi:10.48550/arxiv.<id> for the 4 seeds -> W7215043277, W7214888684, W7204192724, W7164942170
+- OpenAlex filter=cites:W7215043277 (3 results)
+- OpenAlex filter=cites:W7214888684 (3 results)
+- OpenAlex filter=cites:W7204192724 (3 results)
+- OpenAlex filter=cites:W7164942170 (8 results)
+- arXiv API: all:"activation control" AND all:monitor (empty response)
+- arXiv API: all:neurofeedback AND all:language AND all:model (empty response)
+- arXiv API: all:probe AND all:refit (empty response)
+- arXiv API: all:probe AND all:stale (empty response)
+- arXiv API: all:"frozen probe" (empty response)
+- alphaXiv discover_papers: activation control / probe evasion / activation monitors / refit probes / neurofeedback (recency)
+- Full-text grep of the seeds for: held-out, transfer, layer, pool, frozen, refit, rotation, SAE, reward, GRPO, DPO, Mahalanobis, appendix sections
+- Full-text grep of 2611.07071 for: GRPO, frozen copy, attached/detached, refit, hierarchy, nonlinear
+- arXiv abs-page metadata fetch for 2505.13763, 2609.00904, 2610.20179, 2610.04316 (the arXiv export API returned empty bodies from this sandbox, so abs/pdf pages were used)
+- transformer-circuits.pub/2026/workspace/index.html full HTML to text
+- OpenAlex doi resolve for the 4 arXiv seeds; search 'metacognitive monitoring control internal activations' -> W7196935144
+- OpenAlex forward cites: cites:W7196935144 (Ji-An, 21), cites:W7206179631 (Aoki, 2), cites:W7222065977 (Baldelli, 0), cites:W7220725527 (Mosafer, 0), cites:W7169817809 (workspace, 231 entries over 2 pages, all titles skimmed)
+- OpenAlex search: 'training against harmfulness probes induces harmlessness'
+- OpenAlex search: 'abliteration mitigation refusal aliases'
+- OpenAlex search: 'probe evasion reinforcement learning held-out monitors'
+- OpenAlex search (from 2025-06-01): 'probe direction variance evasion fine-tuning cost'
+- OpenAlex search (from 2025-06-01): 'obfuscation activation monitor principal component direction training'
+- OpenAlex search (from 2025-06-01): 'causal direction probe robust obfuscation distributed alignment search'
+- alphaXiv discover_papers: 'Does the geometry of a probe direction (high vs low variance PCs, causal vs correlational, J-space vs non-J-space) determine how costly it is for fine-tuning or RL to make a model evade a linear probe on that direction?' keywords [probe evasion, activation monitor, principal components, J-space, fine-tuning]
+- Full-text grep of 2609.36490 and 2608.21664 for training method, held-out monitors, OOD, J-lens
+- Reference-list extraction of 2610.20179 and 2610.04316
+- NULL RESULT for B: none of these searches surfaced work that measures weight-training (RL or SFT) escape cost (steps, KL, capability tax) as a function of probe-direction geometry (variance rank, J-space membership, causal vs correlational). The closest are in-context analogues (2505.13763 PC rank; 2610.20179 PC bands; workspace Fig 67 J vs J-orthogonal; 2609.36490 concept vs random directions) and weight-training on a single direction (2610.04316 J-penalized DPO; 2611.28314 INSEP).
+- arXiv API id_list=2610.04183,2602.11729,2512.15674,2606.00926 (verify seeds)
+- arXiv API search_query=ti:"narrow" AND ti:"readable" AND au:Minder -> 2510.13900
+- OpenAlex filter=doi:10.48550/arxiv.<id> for all 5 seeds (Minder not indexed by DOI; resolved as W7092295448 via the AO reference list)
+- OpenAlex search='Narrow Finetuning Leaves Clearly Readable Traces'
+- OpenAlex filter=cites:W7092295448 (Minder, 46 results)
+- OpenAlex filter=cites:W7116043699 (Activation Oracles, 92 results)
+- OpenAlex filter=cites:W7128766946 (crosscoder 2602.11729, 22 results)
+- OpenAlex cites for Finlayson W7220714452 and Refit W7163201986: 0 citations each
+- OpenAlex /works/W7116043699?select=referenced_works (AO references)
+- arXiv API abs:obfuscat* AND abs:probe* AND abs:activation* (0 results returned)
+- arXiv API abs:"model diffing" AND (abs:evasion OR abs:obfuscation OR abs:evade)
+- arXiv API abs:probe AND abs:"reinforcement learning" AND (abs:evade OR abs:evasion OR abs:obfuscat*)
+- alphaXiv discover: detecting that a finetuned model learned to evade activation probes, label-free forensics, model diffing to localize moved concept
+- alphaXiv discover: after training against a linear probe, is the concept still decodable by a retrained probe / representation drift
+- alphaXiv discover: obfuscation leaves detectable traces, anomaly detection, Mahalanobis OOD, natural vs steered activations
+- alphaXiv answer_pdf_queries on 2609.36490 and 2609.38645 (training method, held-out monitors, refit probes)
+- WebSearch: lesswrong OR alignmentforum probe evasion RL retrained/refit probe concept still decodable (returned only RL-Obfuscation and Obfuscation Atlas)
+- grep in seed full texts: synthetic\|detect\|probe\|finetun\|OOD\|monitor\|adversar\|evasion (Finlayson); reinforcement\|RL\|GRPO\|DPO\|probe\|evasion\|obfusc\|mix\|CAFT (Minder); backdoor\|finetun\|probe\|evasion\|limitation (crosscoder); adversar\|evasion\|obfusc\|robust\|probe\|diffing\|RL (AO); adversar\|obfusc\|monitor\|nonlinear\|MLP probe\|retrain (Refit)
+- arXiv API id_list=2608.21664,2608.01373,2605.15257,2611.38551 (seed verification)
+- Full-text pdftotext of 2608.21664, 2608.01373, 2605.15257, 2611.38551, 2507.14805, with grep for inflat\|false positive\|calibrat\|probe\|activation\|obfuscat\|layer\|frozen\|probe penalty\|refit\|code probe\|Wong
+- OpenAlex doi lookups for all 5 seeds; forward citations filter=cites: W7204192724 (Kowalski, 3), W7196982478 (Boy Who Cried Wolf, 1), W7161587834 (Haskins, 6), W7242029498 (Goodhart, 0), W7154461809 (Subliminal/Nature, 214 citing works filtered by keyword regex probe\|activation\|monitor\|evad\|obfusc\|chameleon\|steer\|latent\|represent\|distill\|detect\|interpret\|auditing\|internal)
+- OpenAlex search: 'subliminal learning language models transmit behavioral traits'
+- Reference-list skims: 2611.38551 (full), 2605.15257 (partial), 2608.21664 (full), 2608.01373 (partial)
+- alphaXiv discover: 'attacks that raise activation probe scores on benign inputs to cause false positives...'
+- alphaXiv discover: 'does synthetic document finetuning on documents describing activation probes or white-box monitoring make models evade activation monitors'
+- alphaXiv discover: 'distillation from a probe-evading teacher (neural chameleon) transfers activation monitor evasion via subliminal learning'
+- alphaXiv discover: 'model or adversary deliberately inflates activation monitor scores on benign traffic ... per-conversation normalization'
+- alphaXiv discover: 'training for evaluation awareness or with an LLM judge causes models to suppress internal representations detected by probes'
+- alphaXiv answer_pdf_queries on 2609.36490 (training method, held-out monitors, mechanism) and 2609.03035 (awareness/feedback conditions)
+- arXiv API: abs:subliminal AND abs:probe (returned only subliminal-mechanism papers; none on probe evasion)
+- arXiv API: abs:"synthetic document" AND abs:"activation" AND abs:monitor (2 irrelevant hits)
+- arXiv API: abs:"false alarm" AND abs:monitor AND abs:activations
+- arXiv API attempts that failed (503 / rate limit): abs:"synthetic document" AND abs:probe; abs:"false positive" AND abs:probe AND abs:activation; abs:chameleon AND abs:distill
+- WebSearch: subliminal learning transfer probe evasion obfuscated activations student teacher distillation activation monitor (no paper combining them found)
+- WebSearch: site:lesswrong.com probes false positives attack inflate probe scores benign activation monitor (no post on model-side baseline inflation found)
+- WebSearch: synthetic document finetuning documents about linear probes model evades activation probes white-box monitoring awareness (no SDF-to-activation-evasion paper found)
+- arXiv API id_list=2611.09945,2612.02221 ; id_list=2509.15541
+- pdftotext grep '20.6' in 2509.15541 (Fig 15)
+- arXiv API ti:steering AND ti:evaluation AND ti:aware
+- arXiv API ti:Probe AND ti:Rewrite AND ti:Evaluate
+- arXiv API ti:natural AND ti:language AND ti:autoencoders
+- arXiv API all:EvalAwareBench (503) ; all:EvalDetectBench
+- alphaXiv discover: 'evaluation awareness increases during capability RL (RLVR)'
+- alphaXiv discover: 'white-box detection of evaluation awareness (probes, J-lens, AOs, NLAs) generalizes poorly to realistic contexts' (after 2026-01-01)
+- alphaXiv discover: 'Jacobian lens J-space evaluation awareness ablation or steering in open-weight models' (after 2026-03-01)
+- alphaXiv discover: 'which RL training ingredients cause evaluation awareness to increase during RLVR; reward hacking; grader awareness' (after 2026-01-01)
+- WebSearch: Anthropic 'natural language autoencoders' transformer-circuits
+- WebSearch: EvalAwareBench evaluation awareness benchmark
+- WebSearch: 'EvalAwareBench' generator harmonisation probe calibration Inspect
+- WebSearch: 'Revisiting Verbalized Eval Awareness in OLMo' tracing it to the training data
+- WebSearch: Goodfire 'Verbalized eval awareness inflates measured safety'
+- OpenReview search: EvalAwareBench ; EvalAwareBench benchmark measuring evaluation awareness frontier ; EvalDetectBench ; Content-Matched Is Not Lexically Matched ; WARP evaluation awareness browser-agent ; Towards measuring and detecting unverbalized evaluation awareness ; eval awareness reinforcement learning emergence ; evaluation awareness probe RL training
+- LessWrong GraphQL: post c2tqL9xPbttisAHtt (+ top comments), ivKSFzBZwfadTcEfv, dbBeff68R4toeegyw, mDriHK4beN5rq2tAA
+- OpenAlex: resolve DOIs for 2509.15541, 2510.20487 (not indexed by DOI; title search), 2605.23055, 2509.00591, 2612.02221, 2611.09945, 2609.01611
+- OpenAlex forward citations: cites:W4414697811 (Schoen, 172 rows, filtered), cites:W7162339950 (Li et al.), cites:W4415314106 (PRE), cites:W7242192076 (Geodesic), cites:W7207546818 (EvalDetectBench)
+- OpenAlex abstracts for 2612.04323, 2610.26551, 2602.12124, 2608.21766, 2609.36316, 2611.27032, 2609.19101, 2605.26438, 2603.03824, 2605.28591, 2605.05835, 2609.01611, 2606.23583, 2608.13329, 2611.19507, 2608.21664, 2610.33180, 2603.19426, 2607.15495, 2611.09828
+- alphaXiv answer_pdf_queries on 2608.21766 (Olmo checkpoints/probe details) and 2609.36316 (latent-EA probe readouts before/after VT)
+- curl transformer-circuits.pub/2026/nla/index.html + grep for evaluation awareness/steer/probe/open model/limitations
+- arXiv API id_list=2602.22755,2610.10203,2608.25460,2607.01033,2604.11061,2603.20101 (metadata verify)
+- pdftotext full text of all 7 arXiv seeds; grep for KTO\|DPO\|reinforcement\|RL\|GRPO\|on-policy\|SAE\|probe\|verbaliz\|activation oracle\|J-lens\|distill\|RLVR
+- LessWrong GraphQL post Zeg2JztbdhguL48uH (WorkspaceBench) full htmlBody
+- LessWrong GraphQL post WmEcgcstzYCcMpc7z (Your Model Organisms Might Be Fried)
+- WebSearch: WorkspaceBench lesswrong
+- OpenAlex forward cites: W7131883378 (AuditBench), W4416098779 (Marks, from 2026-03-01), W7167091017 (Lottery), W7154351022 (Pando), W7140076560 (Haklay); W7221062597 and W7204463329 have 0 cites
+- OpenAlex search: 'model organism reinforcement learning interpretability' (from 2025-06)
+- OpenAlex search: 'hidden behavior implanted reinforcement learning auditing'
+- OpenAlex search: 'model organisms GRPO hidden objective'
+- OpenAlex search: 'RL-trained model organism SFT comparison interpretability'
+- OpenAlex search: 'verbalization model organisms interpretability benchmark black-box baseline'
+- alphaXiv discover: model organisms implanted via on-policy RL vs SFT, interpretability detectability
+- alphaXiv discover: procedurally generated model organisms varying verbalization, white-box vs black-box with auditing agent
+- alphaXiv answer_pdf_queries: 2611.20459 (training method, whitebox evasion, held-out monitors)
+- alphaXiv answer_pdf_queries: 2608.29461 (RL lock training, mechanism comparison)
+- WebSearch: model organism hidden behavior trained with on-policy RL instead of SFT interpretability harder to detect lesswrong 2026
+- arXiv API search abs:'model organism' AND (GRPO OR 'reinforcement learning'): rate-limited, returned nothing
+- arXiv API id_list=2610.12445,2507.05246 (HTTP 429 rate-limited; fell back to arxiv.org/abs pages)
+- arxiv.org/abs metadata for 2610.12445, 2507.05246, 2503.11926, 2607.15495
+- pdftotext full text + grep (CoT\|evasi\|adversar\|SAE\|J-lens\|reasoning\|monitor) for 2610.12445, 2507.05246, 2503.11926
+- transformer-circuits.pub/2026/workspace HTML full text + grep (sabotage\|CoT\|monitor\|probe\|evasion\|eval aware\|hidden)
+- alphaXiv discover: 'Gurnee et al. 2026 Jacobian lens / J-space' (keywords Jacobian lens, J-space, Gurnee)
+- WebSearch: Gurnee 2026 "Jacobian lens" OR "J-space" transformer-circuits
+- OpenAlex doi filter for 2610.12445 (W7221102149), 2507.05246 (W4415971848), 2607.15495 (W7169817809), 2503.11926 (no result)
+- OpenAlex search/title.search for Baker et al. 'promoting obfuscation' (not indexed)
+- OpenAlex cites:W7221102149 (3 results), cites:W4415971848 (130), cites:W7169817809 (~200), filtered by keyword
+- alphaXiv discover: head-to-head activation/J-lens monitors vs CoT monitors for sabotage/hidden intent under evasion pressure (recency)
+- alphaXiv discover: does training against CoT monitor evade probes or vice versa (recency)
+- alphaXiv answer_pdf_queries on 2611.38551, 2610.04316, 2611.02153, 2606.17478, 2610.03458, 2611.09828
+- WebSearch: J-lens monitor versus chain-of-thought monitor sabotage detection open-weight model lesswrong OR alignmentforum 2026 (no J-lens-vs-CoT results)
+- arxiv.org/abs abstracts for ~24 candidate IDs from forward citations/references
+- alphaXiv: RL against probes transfer
+- alphaXiv: probe penalty representation drift black-box
+- alphaXiv: held-out probes layers SAE transfer
+- alphaXiv: most forbidden technique probe-based reward
+- alphaXiv: lie detector preference learning DPO GRPO
+- alphaXiv: obfuscated activations latent defenses
+- alphaXiv: self-obfuscation Neural Chameleons
+- alphaXiv: where the concept goes refit probes
+- alphaXiv: rejection sampling screening
+- alphaXiv: circuit breakers
+- alphaXiv: steganographic activations activation oracle SAE
+- alphaXiv: RLFR feature rewards
+- alphaXiv: justified organisms honesty race
+- alphaXiv: reward hacking internal representations
+- alphaXiv: probe DPO toxicity sycophancy
+- alphaXiv: SAE activation-oracle evasion
+- alphaXiv: J-space Jacobian lens obfuscation
+- alphaXiv: RL (not gradient) evasion of unseen activation monitors / SAEs / activation oracles
+- arXiv HTML: "probe evasion" reinforcement
+- arXiv HTML: "obfuscated activations"
+- arXiv HTML: "latent-space monitors"
+- arXiv HTML: "activation monitors" evade
+- arXiv HTML: "deception probes" training
+- arXiv HTML: "training against probes"
+- arXiv HTML: "probe penalty"
+- arXiv HTML: "representation drift" probe
+- arXiv HTML: "white-box monitors"
+- arXiv HTML: "lie detector" preference
+- arXiv HTML: "most forbidden technique"
+- arXiv HTML: "activation monitoring" robustness
+- arXiv HTML: probes obfuscation reinforcement learning
+- arXiv HTML: "latent monitors"
+- arXiv HTML: "probe-based" reward
+- arXiv HTML: "self-obfuscation"
+- arXiv HTML: "monitor evasion"
+- arXiv HTML: probe evade fine-tuning held-out probes
+- arXiv HTML: probes GRPO penalty activations (429)
+- arXiv HTML: linear probe reward hacking reinforcement learning penalty
+- arXiv HTML: deception detector reinforcement learning obfuscation
+- arXiv HTML: interpretability training signal goodhart probe
+- arXiv HTML: activation probe adversarial robustness fine-tuning
+- arXiv HTML: "latent adversarial training"
+- arXiv HTML: "circuit breakers" evasion
+- arXiv HTML: probe screening rejection sampling activations
+- arXiv HTML: obfuscation sparse autoencoder probes evade
+- arXiv HTML: honesty probe reward
+- arXiv HTML: "neural chameleons"
+- arXiv HTML: evade probes unseen generalize
+- arXiv HTML: representation rerouting attack probes
+- arXiv HTML: monitorability probes after training refit
+- arXiv HTML: training against white-box detector
+- arXiv HTML: "reinforcement learning" probes evade "held-out"
+- arXiv HTML: obfuscation probes "sparse autoencoder" reinforcement
+- arXiv abs version check: 2512.11949 v2/v3 (404, only v1 exists)
+- alphaXiv answer_pdf_queries full reads: 2611.09828, 2602.15515, 2512.11949, 2506.14261, 2611.07071, 2510.21531, 2505.13787, 2605.11467
+- alphaXiv discover: probe evasion reinforcement learning obfuscated activations
+- alphaXiv discover: cost of evading probe vs direction variance / causal importance
+- alphaXiv discover: model diffing crosscoder diff-SAE finetuning
+- alphaXiv discover: probe staleness across checkpoints / model updates
+- alphaXiv discover: detecting obfuscation finetunes label-free
+- alphaXiv discover: where does the concept go / concept erasure / nonlinear encoding
+- alphaXiv discover: relearning after unlearning / quirk removal
+- alphaXiv discover: neural manifold intrinsic dimension finetuning
+- alphaXiv discover: Mahalanobis OOD activation norm detection
+- alphaXiv discover: DAS causal probes necessity
+- alphaXiv discover: crosscoders over checkpoints
+- alphaXiv discover: RL-Obfuscation pooling
+- alphaXiv discover: Obfuscation Atlas
+- alphaXiv discover: Jacobian lens / J-space
+- alphaXiv discover: BCI within-manifold learning analogy
+- alphaXiv discover: low-variance principal components probe adversarial fine-tuning
+- alphaXiv discover: model diffing adversarial evasion
+- alphaXiv discover: activation norm circuit breakers
+- alphaXiv discover: SAE transfer base to finetune
+- alphaXiv discover: unsupervised concept tracking across checkpoints
+- alphaXiv discover: steering vs finetuning off-manifold
+- alphaXiv discover: LoRA implanted behavior re-emergence
+- arXiv API: all:"probe" AND all:"evasion" (completed); about 29 further queries (obfuscated activations, model diffing, crosscoder, activation difference lens, distributed alignment search, intrinsic dimension fine-tuning, neural manifold, probe drift, sleeper agents probe, relearning, Mahalanobis, representation similarity, concept drift, quirk model organism, hidden objective auditing, diff-SAE, BatchTopK, stage-wise model diffing, activation monitor evade, norm growth, low-rank subspace, neural chameleons, ...) were rate-limited and did not complete
+- OpenAlex forward citations: W7130413381 (Obfuscation Atlas), W4417447071 (Neural Chameleons), W4405355489 (Obfuscated Activations)
+- WebSearch: lesswrong probe evasion refit
+- WebSearch: alignmentforum model diffing obfuscated
+- WebSearch: site:lesswrong.com low-variance directions probe
+- WebSearch: DAS causally necessary probe evasion
+- WebSearch: "Pressure-Testing Deception Probes"
+- LessWrong GraphQL: posts on training against probes / obfuscation (2026)
+- NULL RESULT (B): no paper found that measures the weight-training cost of escaping a probe as a function of the direction's variance, J-space membership, or DAS-causal necessity. Closest: 2606.15980 (speculates low-variance directions are more fragile), 2506.14261 App. G (layer dependence), 2611.23880 (rank-one bypass budget), 2609.18989, 2605.11685, 2610.04316, and the LessWrong necessity-check post
+- NULL RESULT (G, strict): no label-free method validated against ground truth for tracking a concept pushed off a probe by evasion training. Closest: 2606.15980 (label-free realignment, but for benign updates), 2611.07071 (supervised refit with rotation analysis), 2609.38645 (supervised continual probe updates), 2611.09828 App. I (per-layer drift)
+- NULL RESULT (BCI analogy): no LLM paper applying the within-manifold vs. outside-manifold learning-cost result from neural BCI to probe evasion
+- arXiv API: all:"probe" AND all:"false positive" AND all:"adversarial" (sorted by date)
+- arXiv API: abs:"deception probe"; abs:"deception probes"
+- arXiv API: abs:"activation monitor"; abs:"activation monitors"
+- arXiv API: abs:"latent space monitor"; abs:"latent-space monitors"
+- arXiv API: abs:"subliminal learning" (46 results, read all titles; abstracts for ~20)
+- arXiv API: abs:"subliminal" AND abs:"distillation" AND abs:"trait" (failed / 0)
+- arXiv API: abs:"synthetic document" AND abs:"monitor"
+- arXiv API: abs:"synthetic document finetuning"
+- arXiv API: abs:"out-of-context reasoning"
+- arXiv API: abs:"evaluation awareness"; abs:"eval awareness" OR abs:"eval-awareness"
+- arXiv API: abs:probe AND abs:"denial-of-service" (only networking results)
+- arXiv API: abs:"probes" AND abs:"false alarms"
+- arXiv API: abs:probe AND abs:obfuscat* AND abs:distill* (0 results)
+- arXiv API: abs:"activation probes" AND abs:"distillation" (irrelevant)
+- arXiv API: abs:"probes" AND abs:"synthetic documents" (rate-limited, failed)
+- arXiv API: abs:"white-box" AND abs:monitor* AND abs:"situational awareness" (0)
+- arXiv API: abs:"obfuscated activations"
+- arXiv API: abs:"probe" AND abs:"reward model" AND abs:"evade" (0)
+- arXiv API: abs:"lie detector" AND abs:"preference"
+- arXiv API id_list lookups for ~65 IDs (abstracts + author verification of seeds 2602.15515, 2512.11949, 2611.09828)
+- alphaXiv: false positives / DoS on activation probes and latent monitors
+- alphaXiv: SDF on documents about probes/interpretability -> activation-monitor evasion
+- alphaXiv: subliminal learning / distillation transferring traits, backdoors, obfuscation
+- alphaXiv: eval-awareness training effects on internal representations / probes
+- alphaXiv: adversarial triggering of deception probes / probe poisoning
+- alphaXiv: models learning about their own monitors from training data / situational awareness about white-box monitoring
+- alphaXiv: knowledge of probes via fine-tuning lets model evade linear probes
+- alphaXiv: distillation of probe evasion / Neural Chameleons teacher
+- alphaXiv: alert fatigue / flooding attacks on AI control monitors
+- alphaXiv: inflate probe scores on benign text, miscalibrate thresholds
+- alphaXiv: training against LLM judge/reward model causes probe evasion without probe in loop
+- alphaXiv: instructed concept suppression; justified model organisms evading deception probes
+- alphaXiv: suppressing verbalized eval awareness -> unverbalized representations probes miss
+- alphaXiv: CoT-monitor penalty spillover to activation-level obfuscation
+- alphaXiv: out-of-context reasoning about interpretability tools changes activations
+- alphaXiv: poisoning/backdooring activation probes
+- alphaXiv: distillation transferring internal representation changes / steering vectors
+- alphaXiv PDF Q&A: 2605.15257, 2609.36490, 2610.20179, 2611.38551, 2512.07810, 2611.09945, 2611.20459, 2512.11949, 2602.15515
+- WebSearch: lesswrong probe evasion synthetic document finetuning probes activation monitoring
+- WebSearch: subliminal learning transfer probe evasion obfuscated activations distillation alignment forum
+- WebSearch: "detect whether a probe is attached" OR "know when they are being probed" lesswrong
+- WebSearch: deception probe false positives attack benign inputs inflate scores lesswrong/alignmentforum 2026
+- WebSearch: "activation probe" OR "linear probe" "false positive" attack "denial of service" LLM monitor 2026
+- WebSearch: AI control untrusted model triggers monitor false alarms crying wolf / alert fatigue / desensitize
+- LessWrong GraphQL: posts c4utcmnHJ8trf7wxi, moDKmh4GerCjfB5mM, adZq8a5s5K3FomyHC, gZh6txHhp8sm832sE, mDriHK4beN5rq2tAA; comment threads for vmR9BZmyeFZCihbyx, PhTJC5kDcGr6CZA87, adZq8a5s5K3FomyHC
+- GitHub API: probe+evasion+distillation; neural+chameleons; obfuscated+activations+subliminal; probe+false+positive+attack+llm; synthetic+document+finetuning+probe (mostly empty or rate-limited)
+- alphaXiv: evaluation awareness increases during RL / RLVR training
+- alphaXiv: steering or ablating evaluation awareness directions with probes
+- alphaXiv: auditing benchmark model organisms white-box vs black-box agent
+- alphaXiv: implanting hidden behaviors via on-policy RL vs SFT model organisms
+- alphaXiv: activation probes vs chain-of-thought monitors for sabotage / scheming
+- alphaXiv: Jacobian lens / J-space
+- alphaXiv: J-lens / J-space to detect deception, sabotage, evaluation awareness vs CoT
+- alphaXiv: procedurally generated model organisms varying verbalization
+- alphaXiv: white-box vs black-box for hidden objectives
+- alphaXiv: model organisms trained with RL (reward hacking / sandbagging) audited with interpretability
+- alphaXiv: probes detect reward hacking / sandbagging better than CoT monitors
+- alphaXiv: realism of evaluation prompts
+- alphaXiv: J-lens evaluation awareness on open-weight models
+- alphaXiv: natural language autoencoders for latent evaluation awareness
+- alphaXiv: white-box vs CoT monitors under obfuscation pressure
+- alphaXiv: automatically generating many model organisms (model diffing, LoRA)
+- alphaXiv: RL vs SFT internal / weight-diff traces
+- alphaXiv: backdoors / sleeper agents implanted via RL / GRPO
+- arXiv API: all:"evaluation awareness" (HTTP 429)
+- arXiv API: all:"evaluation awareness" AND all:reinforcement (HTTP 429, retried)
+- WebSearch: "Revisiting Verbalized Eval Awareness in OLMo" lesswrong
+- WebSearch: lesswrong eval awareness RL training open model steering probe 2026
+- WebSearch: site:lesswrong.com eval awareness RLVR open model ablation environment KL
+- WebSearch: site:lesswrong.com Jacobian lens open-weight model eval awareness steering Qwen
+- WebSearch: site:lesswrong.com model organism trained with RL instead of SFT hidden behavior auditing interpretability
+- OpenAlex: DOI resolution + cites: for Pando, Model Organism Lottery, AuditBench, Global Workspace, Geodesic 2612.02221, FIBS
+- LessWrong GraphQL: fetch of posts c2tqL9xPbttisAHtt, ivKSFzBZwfadTcEfv, mDriHK4beN5rq2tAA, dbBeff68R4toeegyw, uRs5ebXKYLQyvJa2Q, 9fzCgd3cDg22bhy9P, YXPAjK6keLuebpjz2, BnKPoJDiyq5oTESqg, uvgw5FTS2RXgFFFii
+- OpenReview api2 search: evaluation awareness
+- OpenReview api2 search: model organisms auditing
+- OpenReview api2 search: probe chain-of-thought monitor sabotage
+- OpenReview api2 search: Jacobian lens
+- OpenReview api2 search: model organisms reinforcement learning interpretability
+- OpenReview api2 search: activation monitor chain-of-thought monitor evasion
+- OpenReview api2 search: white-box black-box auditing agent
+- OpenReview api2 search: verbalization model organism auditing
+- OpenReview api2 search: evaluation awareness RLVR
+- OpenReview api2 title searches: Telltale Circuits; RealAudit; Toward a Science of Model Organisms; Model Diffing auditing; Dissociating EA from Sandbagging; Attributing EA; Drop the Act; Verbalizable Workspace Band; Automating Auditing Games; What Do EA Metrics Measure; Mapping Behavior to Mechanism; Detecting Unverbalized EA; LLM Judges Punish VEA; Verbalization Gap; Beyond Black-Box Obfuscation; Instrumental Monitor Evasion; Activation-Monitor Staleness; Narrow Secret Loyalty
+- Checked all 15 seed IDs on arxiv.org/abs: every ID matches its described title. 2611.09828 is 'Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL' by Aria Wong, Joshua Engels and Neel Nanda, as the memo said. 2505.13763 is Ji-An et al. 'Metacognitive Monitoring and Control of Their Internal Activations'. 2506.14261 is RL-Obfuscation.
+- Resolved seeds to OpenAlex works via filter=doi:10.48550/arxiv.<id>. Mapping: 2512.11949=W4417447071, 2611.09828=W7225662314, 2602.15515=W7130413381, 2412.09565=W4405355489, 2611.07071=W7225382828, 2602.10067=W7128638773, 2609.38645=W7215043277, 2609.36490=W7214888684, 2608.21664=W7204192724, 2606.15980=W7164942170, 2505.13763=W7196935144 (venue DOI 10.52202/085713-2009), 2512.15674=W7116043699, 2605.15257=W7161587834, 2507.05246=W4415971848, 2506.14261=NOT IN OPENALEX.
+- Pulled all forward citations with filter=cites:<Wid> and cursor pagination. Counts: 2512.11949:18, 2611.09828:3, 2602.15515:24, 2412.09565:78, 2611.07071:3, 2602.10067:13, 2609.38645:3, 2609.36490:3, 2608.21664:3, 2606.15980:8, 2505.13763:21, 2512.15674:92, 2605.15257:6, 2507.05246:130.
+- Co-citation (works citing at least 2 seeds), 41 in total. Non-seed co-citers that ARE in the candidate list: 2611.37159 (7 seeds), 2602.08877 (4), rs-11415633 'When measurements disagree' (4), 2611.38551 (4), 2610.20179 (3), W7225435041 Governing Inferential Agents (3), 2611.19216 (3), 2608.00583 (3), 2607.13087 (3), 2607.20379 (3), blackboxnlp-1.30 (3), 2604.14865, 2607.01854, 2606.09411, 2610.29129, 2611.14950, 2610.03458, 2610.33180, 2605.18549, 2610.12445, 2610.03055, 2611.15779, 2511.22662, 2611.23365, 2609.24243, 2611.21799 (2 each). Seeds that co-cite other seeds: 2611.07071 (5), 2608.21664 (4), 2609.36490 (3), 2609.38645 (3), 2611.09828 (2), 2605.15257 (2).
+- Co-citers left out of candidates as low relevance, each citing 2 seeds: 10.2139/ssrn.7291339 'Predicting an AI Agent's Next Action From Its Internal State' (2412.09565, 2602.15515); 2511.22619 'AI Deception: Risks, Dynamics, and Controls' (2412.09565, 2507.05246); EMNLP 'PRISM: Recovering Instruction Sets from Activations' (2412.09565, 2512.15674); CISPA 'Position: Preparing for AI Systems That Deceive Developers' (2412.09565, 2507.05246); 2611.24793 'The Elephant in the Question' (2512.15674, 2608.21664); 2610.38911 'Interventional Training Reduces Causal Bypass in In-Context Introspection' (2505.13763, 2512.15674); 2606.20560 'How Transparent is DiffusionGemma?' (2507.05246, 2512.15674); 2609.38107 'Correct Answers, Invalid Traces' (2507.05246, 2605.15257); 2610.40939 'The First Few Tokens Matter: CoT Controllability' (2507.05246, 2605.15257); 2610.29129 (listed at priority 3). Only the titles of these were seen, except 2610.29129, whose abstract was read.
+- Reference scan with /works/<Wid>?select=referenced_works on 5 central seeds (2512.11949, 2602.15515, 2412.09565, 2609.36490, 2611.09828), 174 unique references. The main older prior art it surfaced: Cundy & Gleave 2505.13787 (cited by 3 seeds), Linear Probe Penalties Reduce Sycophancy 2412.00967, Circumventing interpretability 2212.11415, Building Production-Ready Probes for Gemini 2601.11516, Endogenous Resistance to Activation Steering 2602.06941.
+- Forward citations of reference-derived works: Cundy & Gleave W4415020511 (25 citers), Sharkey 2212.11415 (9), Papadatos 2412.00967 (49), Gemini production probes 2601.11516 (71).
+- Semantic Scholar /paper/arXiv:{2506.14261, 2512.11949, 2602.15515}/citations: 429 for the first two, success for 2602.15515.
+- OpenAlex fulltext.search phrases (each up to 200 results, compared against the forward-citation set): "RL-Obfuscation" (43), "Neural Chameleons" (25), "Obfuscation Atlas" (30), "obfuscated activations" (101), "activation obfuscation" (22), "probe evasion" (32), "evade probes" (32), "training against probes" (7), "against linear probes" (49), "probe penalty" (76), "representation drift" probe (575), "held-out monitors" (89), "held-out probes" evasion (21), "unseen monitors" (61), "probe-based reward" (3), "deception probe" GRPO (16).
+- OpenAlex search for 'RL-Obfuscation evade latent-space monitors' surfaced 2610.04316 (J-space). Title searches 'RL-Obfuscation', 'learn to evade latent-space monitors' and 'metacognitive monitoring internal activations' found nothing new.
+- Full-text greps of the PDFs (held-out, transfer, frozen, refit, layer, pool, penalty, screening, SAE, obfusc): 2611.38551, 2611.37511, 2610.03458, 2605.11467, 2606.09411, 2610.04316, 2611.14950, 2603.25861, 2609.36490, 2611.09828, 2609.38645, 2611.07071 (downloaded only), 2610.03055, 2611.19216.
+- GitHub repository search sorted by updated: 'probe evasion llm', 'rl-obfuscation', 'neural chameleons', 'obfuscation atlas', 'training against probes', 'activation monitor evasion'. READMEs read via raw.githubusercontent.com for redwoodresearch/neural-chameleons-revisited, ceselder/neural_chameleons_activation_oracles, danielgaskins/rlvr-latent-obfuscation, Yilin1010/honesty-vs-obfuscation-probe-rl, OzAmram/activation-monitor-evasion.
+- LessWrong GraphQL post fetch: 2qnLtNiBph5EjBf6c (Someya, 2026-10-19) and wfGYMbr4AMcH2Rv68 (ceselder, 2026-01-22).
+- Null or near-null results in this sweep. No paper in the citation graph trains a policy with RL against a black-box probe and then evaluates held-out monitors of a different concept, pooling, SAE features, J-lens, AOs or NLAs. The closest are 2611.09828 Appendix I (other layers, same concept) and two WIP repos (Yilin1010: other-layer, other-data probe plus frozen-copy rescoring; danielgaskins: frozen vs fresh probe with rotation angle). No RL reproduction of Neural Chameleons was found (A.rlchameleons). No baseline-inflation attack on activation monitors was found beyond in-context score raising (2610.20179) and poisoning of the benign recalibration set (2611.19216). For E1, E2, F and the RL-only part of H the graph holds only adjacent work (2610.33180, 2611.21799, 2611.09945, 2607.01033).
+- api2 notes/search (global, content=all): probe evasion; obfuscated activations; training against probes; activation monitor; latent monitor; white-box monitor; representation drift; deception probe; lie detector; model diffing; evaluation awareness; auditing model organisms; chain-of-thought monitor
+- api2 notes/search (global) extra: neural chameleons; obfuscation probes; evade probes; evade monitors; probe penalty; monitorability; obfuscated reasoning; steganography reasoning; subliminal learning; synthetic document finetuning; hidden behaviors auditing; auditing game; Jacobian lens; activation oracle; natural language autoencoder; crosscoder fine-tuning; unverbalized; sandbagging detection probes; adversarial robustness probes; latent adversarial training; monitor evasion reinforcement learning; eval awareness reinforcement learning; verbalization faithfulness model organism; sabotage detection white-box; probes reinforcement learning deception; linear probe robustness fine-tuning; concept erasure probe; representation rerouting; circuit breakers; deceptive alignment detection
+- api2 notes/search group=ICML.cc/2026/Workshop/Mech_Interp and group=NeurIPS.cc/2025/Workshop/MechInterp x 21 terms (probe, probes, monitor, obfuscation, evasion, evade, awareness, diffing, crosscoder, auditing, deception, model organism, reinforcement learning, Jacobian, steganography, chameleon, monitorability, hidden, activation, white-box, latent)
+- api2 notes/search group=ICLR.cc/2027/Conference x 28 terms (partial; later batch challenged), including lie detector, model diffing, natural language autoencoder
+- api2 groups?parent= for ICML.cc/2026/Workshop, NeurIPS.cc/2026/Workshop, NeurIPS.cc/2025/Workshop, ICLR.cc/2026/Workshop, ICLR.cc/2027
+- arXiv export API title lookups for seed verification (2611.09828, 2602.15515)
+- alphaXiv discover_papers: probe evasion / latent-space monitors / obfuscated activations / held-out probes
+- alphaXiv PDF queries: 2611.09828, 2609.36490, 2611.38551
+- WebSearch: site:lesswrong.com training against probes RL obfuscation
+- WebSearch: site:lesswrong.com "most forbidden technique"
+- WebSearch: site:alignmentforum.org probe evasion reinforcement learning activation monitor
+- WebSearch: site:lesswrong.com obfuscated activations probes held-out monitors transfer
+- WebSearch: site:lesswrong.com neural chameleons activation monitors
+- WebSearch: site:lesswrong.com Obfuscation Atlas FAR probe penalty RLVR
+- WebSearch: lesswrong concealment features "Obfuscation Atlas" different results
+- WebSearch: site:lesswrong.com RL against probe evasion generalizes held-out probes SAE
+- WebSearch: site:lesswrong.com Wong Engels Nanda black-box probe penalty representation drift
+- WebSearch: site:lesswrong.com "interpretability in the loop" training probes 2026
+- WebSearch: site:lesswrong.com eval awareness increases during RL training open model OLMo
+- WebSearch: site:lesswrong.com J-lens monitor versus chain-of-thought monitor sabotage detection
+- WebSearch: site:lesswrong.com model organism hidden behavior trained with reinforcement learning auditing game
+- WebSearch: lesswrong November 2026 training against probes with RL causes representation drift Engels Nanda
+- WebSearch: site:lesswrong.com model diffing detect finetune evades probes crosscoder
+- WebSearch: site:lesswrong.com activation probes false positives inflate benign probe scores attack monitor threshold
+- WebSearch: site:lesswrong.com subliminal learning transfer probe evasion distillation teacher activations
+- WebSearch: site:lesswrong.com activation oracle evade adversarial training model hides from activation oracle
+- WebSearch: site:lesswrong.com benchmark procedurally generated model organisms verbalize behavior white-box vs black-box auditing agent
+- WebSearch: site:lesswrong.com J-space monitor sabotage hidden intent reasoning model evasion
+- WebSearch: site:lesswrong.com Goodfire training on interpretability "features as rewards" criticism
+- WebSearch: site:lesswrong.com natural language autoencoder robustness model trained to evade NLA probes
+- WebSearch: site:lesswrong.com MATS SPAR project probes RL policy evade deception probe GRPO results
+- WebSearch: lesswrong detecting probe-evading finetune neural chameleon model diffing activation statistics
+- WebSearch: alignmentforum.org activation probe versus chain-of-thought monitor head-to-head reasoning model sabotage 2026
+- WebSearch: policy trained to fool reasoning monitor linear probes reasoning-position residual stream maintain high recall ICML 2026
+- LW GraphQL: tag lookup (tagBySlug) for interpretability-ml-and-ai (56yXXrcxRjrQs6z9R), ai-control (F5gRQdEQHzi3tQ5Ay), probing (none)
+- LW GraphQL: all posts in Interpretability (ML & AI) and AI Control tags since 2025-10-01 (350 + 276), grepped titles for probe/obfusc/evas/chameleon/monitor/J-lens/NLA/oracle/eval-aware/diff/audit/model organism/subliminal etc.
+- LW GraphQL: full monthly dump of all LW posts (view:new) 2025-06 to 2026-12 (~11k titles), grepped for probe\|obfusc\|evade\|evasion\|chameleon\|forbidden\|training against\|latent monitor\|white-box\|held-out monitor\|lie detector; J-lens\|J-space\|NLA\|activation oracle\|eval aware\|model diff\|auditing\|model organism\|quirk\|subliminal\|phantom\|realism\|crosscoder\|forensic\|sabotage; rejection\|best-of\|filtering\|screening\|drift\|spillover\|monitorab\|steganograph
+- LW GraphQL: userPosts for ariaw, joshengels, neel-nanda-1, chriscundy, taufeeque, williawa, rauno-arike, joey-yudelson
+- LW GraphQL: post bodies + postCommentsTop for ~70 posts (incl. gHFCgrvfxQtaEnJye, HGfMBEFnsXYkKvbRo, tEFD2bgNWZ6XcurKA, iDsrStnhFmQwEn8tL, moDKmh4GerCjfB5mM, R5MdWGKsuvdPwGFBG, G9HdpyREaCbFJjKu5, B3DQvjCD6gp2JEKaY, mpmsK8KKysgSKDm2T, APkFfRp2AicL9RqvT, tEMHHpZmxK95Nvd2d, DzKhPKjyYSy5oih2u, adZq8a5s5K3FomyHC, wfGYMbr4AMcH2Rv68, 2qnLtNiBph5EjBf6c, TpjpTxfswnBaXPbEn, sKL52JbkAx2Z2e2iW, c2tqL9xPbttisAHtt, ivKSFzBZwfadTcEfv, PhTJC5kDcGr6CZA87, frvmrrND28SxZnkEy, RQadLjnmBZtvg7p8W)
+- arXiv API id_list verification: 2611.09828, 2602.15515, 2512.11949, 2609.36490, 2607.23379, 2607.01033, 2510.21531, 2612.02221, 2610.11012, 2610.10203, 2606.02211
+- arXiv API: ti:"When Monitors Fail" (no hit); OpenAlex search 'When Monitors Fail the Model Still Knows' (no hit)
+- curl index pages: transformer-circuits.pub, alignment.anthropic.com, www.anthropic.com/research (+ /research/team/interpretability, /alignment), alignment.openai.com -> openai.com/safety-alignment, www.apolloresearch.ai/research + sitemap.xml, blog.redwoodresearch.org archive API (132 posts back to 2024-12, titles grepped for probe\|activation\|white-box\|interp\|obfusc\|evad\|eval-aware\|against\|steg\|chameleon\|lie detect\|monitor), www.redwoodresearch.org/research, www.aisi.gov.uk/research + /blog, transluce.org + /research, metr.org/research, www.matsprogram.org/research, sparai.org
+- Full text fetched and grepped (probe\|obfusc\|evad\|train against\|held-out\|frozen\|SAE\|J-lens) for alignment.anthropic.com 2026 posts: hhh-robots, neuron-basis-applications, neuron-basis-theory, graft, training-alignment-auditors, reward-seeker, automated-alignment-researchers, lie-detectors, diffuse-ai-control, sleight-bench, red-teaming-auto-mode, teaching-claude-why, introspection-adapters, coding-audit-realism, auditbench, auditing-overt-saboteur, petri-v2, automated-em-search, homeopathic-learning, challenges-hopes, msm, agentic-misalignment-summer-2026; 2025: activation-oracles, alignment-faking-mitigations, honesty-elicitation, subtle-reasoning, cheap-monitors, auditing-mo-replication
+- transformer-circuits.pub 2026: workspace (J-lens), nla, priorities-update, october-update (J++), june-update (turn-averaged SAEs)
+- openai.com/safety-alignment: training-activation-classifiers, metagaming-latents, cot-monitorability-model-lifecycle, eval-production-behavior-gap, how-we-detect-frontier-model-misalignment, beyond-gmean-squared
+- apolloresearch.ai/science: metagaming-matters..., rl-dynamics-trait-selection-decomposition, toward-a-science-of-rl-dynamics, update-aware-reasoning-glm-5-3, measuring-reward-seeking-via-contrastive-belief-updates
+- aisi.gov.uk: evidence-trends-in-ai-monitorability, white-box-control (sandbagging update), did-you-lie lie detectors, loss-of-oversight, how-ai-systems-are-becoming-harder-to-monitor, control red team, auditing-games-for-sandbagging, investigating-models-for-misalignment, consistency-training-can-entrench-misalignment
+- transluce.org: pcd, introspective-oversight, scaling-activation-oracles, finetuning-effect-prediction, mass-producing-dsses, foundation-models-for-oversight, user-awareness
+- metr.org: 2026-01-19 early-work-on-monitorability-evaluations (no probe/activation content)
+- Redwood posts via Substack API: continual-learning-might-make-your, proposal-for-tracking-the-effects, anthropic-repeatedly-accidentally, logit-rocs-monitor-tpr-is-linear
+- WebSearch: 'Goodfire research training with interpretability probes in the loss obfuscation 2026'
+- WebSearch: 'goodfire.com research "Features as Rewards" RLFR Prasad 2026 arXiv probes frozen'
+- WebSearch: 'goodfire research blog 2026 reward hacking probe reward shaping Bergen "mechanistic shaping" circumvention monitorability'
+- WebSearch: 'far.ai blog 2026 training against lie detectors probes obfuscation honesty RL'
+- WebSearch: 'deepmindsafetyresearch medium 2026 probes training against monitors activation obfuscation Gemini'
+- WebSearch: 'site:lesswrong.com RL against probe evasion generalizes held-out probes other layers SAE 2026'
+- WebSearch: 'J-lens monitor versus chain-of-thought monitor sabotage detection open-weight reasoning model 2026'
+- WebSearch: 'activation probe false positive inflation attack raise probe scores benign inputs threshold calibration monitor alarm fatigue LLM'
+- LessWrong GraphQL posts read: APkFfRp2AicL9RqvT, 2qnLtNiBph5EjBf6c, tEFD2bgNWZ6XcurKA, R5MdWGKsuvdPwGFBG, wASHN8guJag7NhhJJ, ZTdRtSWaw7JgqEtfa, GgCgRqKkkqsrxZFu5, nc9dHfcB22JdMzGbr, nv8oedrnLXKRzNEL9
+- arXiv API id_list verification: 2612.02221, 2612.04323, 2605.15257, 2602.15515, 2611.09828, 2512.11949, 2611.07071, 2609.38645, 2606.12360, 2610.12445, 2505.13787, 2609.36490, 2609.03035, 2608.00583, 2603.23171
+- PDF full-text grep: 2611.07071 (GRPO/frozen/gradient/held-out/L1-L5/drift/erase/product code), 2602.10067 (frozen/obfusc), 2610.12445 (CoT monitor/evasion), 2612.02221 (environment/generation budget/KL/probe)
+- GitHub repo search (sort=updated): probe+evasion; obfuscated+activations; rl+obfuscation; neural+chameleons; probe+reward+grpo
+- GitHub repo search: deception+probe; white-box+monitor; obfuscation+atlas; train+against+probe; activation+monitor; probe+evasion+rl (0); linear+probe+obfuscation (0); probe+penalty; monitor+evasion+activations; obfuscation+probes+llm
+- GitHub repo search: evade+probes; probe+obfuscation; rl-obfuscation; obfuscated+policy; evade+activation+probes; latent+space+monitor; sae+evasion; probe+evasion+transfer (0); training+against+deception+probe (0); obfuscation+grpo
+- GitHub repo search: jacobian+lens; j-space; eval+awareness+probe; evaluation+awareness+rl; auditing+game+model+organisms; hidden+behavior+rl+model+organism (0); model+diffing+lora; crosscoder+finetune (0); probe+false+positive+inflation; chameleon+distillation (0)
+- GitHub repo search: jacobian+lens+sabotage (0); jlens+monitor; jacobian+lens+monitor; jlens+cot (0); probe+evasion+sae (0); white-box+sabotage+detection (0)
+- GitHub repo search: deception+detector+grpo (0); probe+robustness+rl; honesty+probe+grpo (0); probe+rl+reward+hacking; monitor+evasion+rl; white-box+deception+rl (0); chameleon+probe; rl+probe+evade
+- raw.githubusercontent README reads: ~35 repos listed in wip/candidates, plus ChameleonBench REPLICATION.md and configs/experiment/grpo_probe_reward.yaml, rhscope docs/research/evasion_demo.md, OzAmram SPEC.md
+- matsprogram.org/research pages 1-12 (keyword filter: probe\|obfusc\|evad\|monitor\|diff\|aware\|chameleon\|activation\|audit\|lens\|deception)
+- sparai.org/projects (Fall 2026) keyword grep: probe\|obfusc\|evad\|chameleon\|model diff\|eval awareness\|white-box\|activation monitor\|train against\|jacobian\|j-space\|subliminal\|synthetic document\|crosscoder\|robust monitor
+- LessWrong GraphQL posts: 2qnLtNiBph5EjBf6c, wfGYMbr4AMcH2Rv68, c4utcmnHJ8trf7wxi, Kmq59dMzKsxFTWAHd, tEFD2bgNWZ6XcurKA (+comments), NzzmNREX4qR54q33j, R5MdWGKsuvdPwGFBG, moDKmh4GerCjfB5mM, adZq8a5s5K3FomyHC, gHFCgrvfxQtaEnJye
+- arXiv API id_list checks: 2611.09828, 2602.15515, 2512.11949, 2609.38645, 2512.15674, 2505.14300, 2610.04316, 2506.14261, 2609.24243, 2611.41870, 2609.10739, 2602.10067, 2609.36490, 2610.29129, 2609.19101, 2610.03458, 2610.03055, 2611.19216, 2511.00554, 2606.15980, 2610.11012, 2611.30672, 2608.25460, 2605.15257, 2611.02153
+- arXiv API title searches: 'Probes as Training Signals' (none), 'Near-Zero Monitor Readout', 'When Monitors Fail' (none), 'Out of Context Obfuscation' (none), 'Deployment Shifts and Adaptive Evasion' (none), 'Drop the Act', 'Fighting the Drift' (none), 'The Second Bill' (none), 'Verbalization Gap', 'ProbeFool' (none), 'Monitor-Based Interventions'
+- OpenReview api2 notes/search terms: 'probe evasion'; 'Out of Context Obfuscation probe evasion'; 'obfuscated activations'; 'probe penalty'; 'activation monitor'; 'neural chameleons'; 'deception probe reinforcement'; 'evade probes'; 'representation drift probe'; 'white-box monitor'; 'latent space monitor'; 'training against probes'; 'linear probe evasion'; 'obfuscation atlas'
+- WebSearch: RL against probes obfuscation held-out probes transfer 2026 lesswrong
+- WebSearch: "geometry in probe robustness" OR "Mercial Research Fellowship" probe evasion reward hacking Qwen3-4B
+- WebSearch: neural chameleons reinforcement learning GRPO probe evasion without gradients reproduction 2026
+- WebSearch: "Designing Effective Monitor-Based Interventions" reward hacking probe evasion representation drift Wong Engels Nanda
+- WebSearch: activation probe evasion RL transfer SAE features held-out monitors workshop 2026 obfuscation
+- WebSearch: "Probes as Training Signals" iterative retraining overcomes evasion reverses reward hacking
+- WebSearch: "Fine-Tuning Silently Breaks Linear Safety Monitors" Iyer
+- WebSearch: activation probe false positive inflation attack benign inputs raise probe scores threshold calibration monitor LLM
+- WebSearch: synthetic document finetuning about probes interpretability monitoring model evades activation probes out-of-context
+- WebSearch: distillation transfers probe evasion obfuscated activations student model subliminal learning activation monitor
+- WebSearch: auditing benchmark hidden behaviors implanted via on-policy reinforcement learning model organisms vs SFT synthetic documents internal traces 2026
+- WebSearch: x.com thread "training against probes" RL obfuscated activations held-out probe 2026
+- WebSearch: ICLR 2027 workshop OR "mech interp workshop" probe obfuscation RL penalty "representation drift" poster 2026 frozen probe live policy
+- WebSearch: "When Monitors Fail, the Model Still Knows" probing obfuscated reasoning
+- WebSearch: Jacobian lens J-space monitor versus chain-of-thought monitor sabotage hidden intent open reasoning model comparison
+- WebSearch (extended): "Probes as Training Signals" iterative retraining overcomes evasion reverses reward hacking
+- WebSearch: "Probes as Training Signals" NeurIPS 2026
+- WebSearch (extended): "Iterative Retraining Overcomes Evasion"
+- WebSearch (extended, allowed_domains neurips/openreview/arxiv/lesswrong/AF/github): "Probes as Training Signals" authors iterative retraining probe reward hacking
+- WebSearch (extended): probe iterative retraining on-policy data reverse reward hacking 86% to 3% code generation probe evasion adaptive retraining
+- WebSearch: "probe" "reward hacking" "86%" "3%" retraining probes on-policy evasion arXiv 2026
+- WebSearch: Jan Wehner Mario Fritz probes training signal reward hacking 2026
+- WebSearch: site:lesswrong.com probe retraining evasion reward hacking on-policy probe retrain adaptive
+- alphaXiv discover_papers: probes as training signals / iterative retraining / reward hacking / probe evasion
+- alphaXiv answer_pdf_queries exact title 'Probes as Training Signals: ...' (no index match)
+- WebFetch neurips.cc/virtual/2026/166021 (DNS blocked)
+- OpenAlex title.search 'probes as training signals'; OpenAlex fulltext search '"iterative retraining" probe evasion reward hacking' (0 results)
+- Semantic Scholar paper/search exact title (429)
+- OpenReview api2 notes/search: 'Probes as Training Signals'; 'iterative retraining evasion'; 'reverses reward hacking'; 'probe retraining reward hacking'; 'Iterative Retraining Overcomes Evasion'; 'probes training signals evasion'; 'probe retraining'; 'retrained probes RL'; 'probe penalty reward hacking'; 'training against probes'; 'probe-based reward'; 'harmlessness without refusals'; 'Libon Panfilov Geiping probes'; 'probes training signals reward hacking retraining'; 'on-policy probe retraining reward hacking code'; 'probe evasion retraining schedule'; 'probe penalty RL frozen probe live policy activations evasion'; 'obfuscation probe GRPO held-out probes layers'; 'Drop the Act probe-filtered RL'; 'Instrumental Monitor Evasion...'; 'Mitigating Reward Hacking via Task Representations'; 'Replication Is Not Specificity negative controls'; 'Evaluating Activation Probes for Reward Hacking...'
+- OpenReview venue listing NeurIPS.cc/2026/Conference (blocked by ChallengeRequiredError; not bypassed)
+- arXiv API: au:Libon; ti:"training signals" AND ti:probes; all:"harmfulness probes"; abs:retraining AND abs:probe AND abs:"reward hacking"; abs:probe AND abs:evasion AND abs:"reward hacking"; au:Wehner AND abs:probe; id_list=2609.38645; id_list=2606.10456; id_list=2611.15779; au:Haralambiev; ti:"Shaping & monitoring models"; id_list=2608.21919; all:ProFIL AND all:theater; ti:"Drop the Act"; ti:"reasoning theater"; ti:"Replication Is Not Specificity"; all:"scorer swap"; ti:ProbeFool; ti:"Instrumental Monitor Evasion"; ti:"Evaluating Activation Probes for Reward Hacking"; id_list=2606.09711,2611.38620
+- Full-text pdftotext + grep: 2603.29038 (probe\|Appendix I\|Figure 10\|SWiM\|softmax\|Cunningham\|AUC\|reward\|GRPO); 2601.04603 (adversar\|evasion\|fine-tun\|robust\|SWiM\|pool\|layer\|calibrat\|threshold\|adaptive\|static); 2606.10456 (probe\|activation\|LLM\|synthetic\|limitation); 2603.25861 (GRPO\|RLOO\|reward\|layer\|calibration\|static\|live); 2611.15779 (probe; App. I; related work); 2608.21919 (checkpoint\|frozen\|transfer\|limitation); 2611.38551 (Haralambiev citation check)
+- alphaXiv answer_pdf_queries 2412.00967 (probe penalty use, evasion/held-out eval, layer/pooling)
+- LessWrong GraphQL: post wASHN8guJag7NhhJJ; post APkFfRp2AicL9RqvT (author); user slug joey-yudelson; posts view userPosts userId DAtyunnYpc88fS3do; comments view profileComments (60); comment tKtZ8QQwkcgPABQdv full html; comments postCommentsTop on APkFfRp2AicL9RqvT (none); post NzzmNREX4qR54q33j
+- GitHub: 082T/rhscope README (WebFetch) and raw docs/research/evasion_demo.md
+- OpenReview api2 notes?id= for b7wX36ziiz, VaehC0ESRS, MMkYLPv7YO, PjOwhIzR2z, eckQoUDCSm, LHpYWmI7nr, sQHKfxuDbP, LHVG1HENCR, zGmgeR0f4D -> 403 ChallengeRequiredError (not bypassed)
+- OpenAlex search= for each title: 'How Robust Are Activation Probes for LLM Monitors', 'Read It and It's Gone', 'Out of Context Obfuscation', 'When Monitors Fail, the Model Still Knows', 'Telltale Circuits', 'Fighting the Drift' -> no matches
+- OpenAlex filter=title.search: 'Deployment Shifts and Adaptive Evasion', 'Probing Obfuscated Reasoning', 'What Facts Matter for Probe Evasion', 'Probe transfer across post-training stages', 'Monitor's Accuracy When You Train Against It' -> none
+- OpenAlex works/doi:10.5281/zenodo.24661949 and 24624687 (metadata + abstract_inverted_index + best_oa_location)
+- WebSearch: "How Robust Are Activation Probes for LLM Monitors" deployment shifts adaptive evasion
+- WebSearch: "Deployment Shifts and Adaptive Evasion" activation probes
+- WebSearch: "How Robust Are Activation Probes" LLM monitors
+- WebSearch: "Read It and It's Gone" probe activation monitor obfuscation
+- WebSearch: "Read It and It's Gone" LLM
+- WebSearch: "Read It and It’s Gone" activation OR probe OR monitor OR language model 2026
+- WebSearch: "Out of Context Obfuscation" probes language model
+- WebSearch: "What Facts Matter for Probe Evasion" Qwen-3-14B synthetic documents
+- WebSearch: "Out of Context Obfuscation" probe evasion fictitious monitor adverse drug lie detection probe recall
+- WebSearch: "When Monitors Fail, the Model Still Knows"
+- WebSearch: "Probing Obfuscated Reasoning" linear probes joint task monitor reward github OR arxiv
+- WebSearch: "Largest Island" MBPP honeypot obfuscated reasoning linear probes residual stream monitor reward
+- WebSearch: "Telltale Circuits" language model probe
+- WebSearch: "Telltale Circuits" reward hacking OR deception OR monitoring workshop 2026
+- WebSearch: "Fighting the Drift" probes activation monitor reinforcement learning
+- WebSearch: "Fighting the Drift" language model 2026 probe OR monitor OR RL
+- WebSearch: "Probe Transfer Across Post-Training Stages"
+- WebSearch: openreview zGmgeR0f4D; "zGmgeR0f4D"; "sQHKfxuDbP"; openreview sQHKfxuDbP evaluation awareness probe RLVR; combined OR query of remaining forum IDs
+- WebSearch: evaluation awareness probe RLVR training checkpoints workshop 2026 ...
+- WebSearch: "What Happens to a Monitor's Accuracy When You Train Against It"
+- WebSearch: NeurIPS 2026 workshop paper probe penalty RL evasion transfers held-out probes SAE features "obfuscation"
+- alphaXiv discover: linear probes still detect obfuscated reasoning after RL with CoT monitor penalty
+- alphaXiv discover: Out of Context Obfuscation / facts about white-box monitors / SDF
+- alphaXiv discover: robustness of activation probes under deployment shift and adaptive evasion
+- alphaXiv discover: monitor accuracy when trained against
+- alphaXiv discover: probe evasion fine-tuning mean vs max pooling, retrained probes
+- alphaXiv discover: eval-awareness probe across RLVR checkpoints (OLMo)
+- alphaXiv discover: fighting representation drift of probes during RL
+- alphaXiv discover: telltale circuits / attribution graphs for hidden behavior
+- alphaXiv discover: malign initialization adverse drug lie-detection probe
+- alphaXiv discover: 'Read It and It's Gone' in-context probe concept vanishes
+- alphaXiv discover: ProFIL frozen probe GRPO reward
+- alphaXiv answer_pdf_queries exact-title lookups (Monitor's Accuracy; When Monitors Fail; Out of Context Obfuscation; How Robust Are Activation Probes) -> not indexed
+- alphaXiv answer_pdf_queries 2609.24243 (TAME) full text
+- arXiv API (https export): abs:probe AND abs:evade; probe AND obfuscation (cs.LG/CL/AI); probes AND evasion; "held-out probes"; "latent-space monitor"; "deception probe"; ti:"Monitors Fail"
+- arXiv abs pages: 2606.29699, 2609.05797, 2607.23379, 2611.26584, 2612.00967, 2611.14996, 2612.00347
+- GitHub repo search: activation probes adaptive evasion; probe evasion RL; out-of-context obfuscation; probing obfuscated reasoning; probe transfer post-training; neural chameleons; obfuscation probe GRPO; monitors fail model still knows; probe-blindness; coupling width monitor; deception probe hardcode GRPO; pooled monitor evasion; largest island reward hacking; cot obfuscation probe; adaptive evasion probes
+- GitHub READMEs: Abraham-y/reader-writer-probe-rl (+ writeup_interpscience.txt), redwoodresearch/neural-chameleons-revisited, ceselder/neural_chameleons_activation_oracles, Yaomister/neural-chameleon-reproduction, hekatonsure/neuralpoisonfrogs, SauersML/watching, mikemarshall01/safety-replications
+- LessWrong GraphQL: fX3FA4ensmsdcZfcD, 5YxxKgd7XLeStyT5n, o5iqyjrsy6JJdmMvG, u67JAa6FKKpQJPp3m
+- sparai.org/projects/f26/ listing grep for probe/obfuscation/evasion/monitor/eval-awareness, then 10 project pages
+- arXiv 2611.19216 pdftotext grep for reference [16] 'Fighting the drift' description
+- git ls-remote / blobless git clone + README, commit logs and docs for: Xarangi/ChameleonBench (all 20 branches), Tyler-Simas/Training-With-Probes, LeaderOfQUOM/Improved_training_against_probes, Yaomister/neural-chameleon-reproduction, SaiNikhilTadepalli/geometry-in-probe-robustness, sagnikc395/obsfucation-tax (clone failed: auth prompt / not public), redwoodresearch/neural-chameleons-revisited, JYudelson1/MonitorDecorrelation (all branches), ariahw/rl-rewardhacking-ext, C-J-Cundy/rl-rewardhacking-beliefs
+- git grep/log in ChameleonBench for grpo\|rl arm\|mathrl\|policy gradient\|rlobf\|reward across tamia, llama, tica-v3, dodgescope branches
+- GitHub search API (sort=updated): 'chameleon grpo' (0), 'neural chameleons', 'neural chameleon', 'probe penalty grpo' (0), 'rl obfuscation probe', 'rl-obfuscation', 'activation oracle evasion' (0), 'train against probes', 'training against probes', 'obfuscated activations rl' (0), 'obfuscated activations', 'probe evasion', 'probe evasion rl' (0), 'evade probes', 'probe obfuscation', 'activation monitor evasion', 'chameleon probe', 'obfuscation atlas'
+- GitHub search API batch 2: 'grpo probe', 'probe reward rl', 'probe penalty', 'obfuscation tax', 'activation oracle', 'activation oracles', 'sae evasion', 'evade sae' (0), 'latent obfuscation', 'monitor decorrelation', 'held-out monitors', 'probe robustness rl', 'white-box monitor rl' (0), 'deception probe rl' (0), 'obfuscated reasoning probe' (0), 'probe gaming', 'chameleon rl' (0), 'chameleons'
+- raw.githubusercontent README fetch for: danielgaskins/rlvr-latent-obfuscation (+ paper PDF), Yilin1010/honesty-vs-obfuscation-probe-rl, ceselder/neural_chameleons_activation_oracles, OzAmram/activation-monitor-evasion, aisa-group/training_against_probes, juneejun23/training_against_probes (identical fork), PR0VIDENCE/emergent_probe_evasion, lijuliana/distillation-awareness, jerrenwong/Activation-Steganography, venkycdmbrm98/obfuscated-activations-llama32, jesse-li-agent-projects/toy_model_activation_obfuscation, 082T/rhscope (+ docs/research/evasion_demo.md), brwjf4y9hz-collab/ProbeGRPO, ha2112/probed-grpo, jacksonhmg/neural-chameleon-circuit, BerTobi/crossmodel-activation-oracles, redwoodresearch/probe-evasion, tyagiabhishek/LLMObfuscation, Yuki-zik/intent-before-action
+- LessWrong GraphQL posts(view:new, after:2026-09-01, limit 3000) -> all 2,568 titles, regex-filtered for chameleon\|probe\|obfusc\|evad\|evasion\|monitor\|activation\|oracle\|latent\|white-box\|hide\|conceal\|steganog\|goodhart\|training against\|sae\|jacobian\|workspace\|nla\|reward hack
+- LW GraphQL full text: YRE7Chpfnmp2rknh2, 7k3xBdhHb546oLBv4, nEKcnSjKbHXGouens, HGfMBEFnsXYkKvbRo, iXKhtYuXtneXzw9fN, 2maYXkEgnfJHPAkxh, fQKK4Hxs6cheTKFb6, uKFrPK2oQo8LECrbh, erwxQSF2D6naAcoEz, adZq8a5s5K3FomyHC, ZSEcc8Lo2MZP4fkiJ, c4utcmnHJ8trf7wxi, NzzmNREX4qR54q33j
+- WebSearch: '"geometry in probe robustness" OR "Mercial Research Fellowship" probe evasion RL reward hacking Qwen3-4B'
+- WebSearch: 'MATS 10.0 OR "MATS 9.0" project RL probe evasion held-out monitors chameleon'
+- WebSearch: 'sparai.org project probe evasion reinforcement learning activation monitors 2026'
+- arXiv API: ti:"Monitor-Based Interventions"; all:"neural chameleons"; abs:probe AND evasion AND reinforcement; abs:"held-out probes"; abs:"latent-space monitors" (all returned empty bodies)
+- alphaXiv discover_papers: probe penalty GRPO held-out probes obfuscated activations Neural Chameleons, published after 2026-09-01, recency
+- arXiv id_list verification: 2410.03768, 2506.01926, 2210.10760, 2406.04313, 2407.15549, 2502.03407, 2506.10805 (all match the described papers)
+- arXiv: ti:"reward model ensembles" AND ti:overoptimization -> 2310.02743 (Coste et al.)
+- arXiv: ti:"constitutional classifiers" -> 2601.04603 (CC++), 2603.29038 (Trojan-Speak), 2501.18837, 2607.02079
+- arXiv: all:production AND probes AND Gemini AND cyber -> 2601.11516
+- arXiv: ti:"circuit breakers" -> 2407.15902
+- arXiv: au:MacDermott AND all:monitor -> 2512.00218
+- arXiv: ti:"Adversarial Removal of Demographic Attributes" -> 1808.06640
+- arXiv: ti:"relearn removed concepts" -> 2401.01814
+- arXiv: ti:"multi-turn human jailbreaks" -> 2408.15221
+- arXiv: ti:"Kernelized Concept Erasure" -> 2201.12191 (not opened)
+- anthropic.com/research/probes-catch-sleeper-agents (fetched full text)
+- alphaXiv discover: circuit breakers / LAT / transfer of evasion across latent-space defenses
+- alphaXiv discover: RL-trained steganography vs monitor and held-out monitors
+- alphaXiv discover: overoptimization against activation probes with held-out gold detectors / probe ensembles
+- alphaXiv discover: adversarial/linear concept erasure recoverable by post-hoc or nonlinear probes
+- OpenAlex forward citations of Trojan-Speak (W7147737292) and Building Production-Ready Probes (W7124717434), filtered for evasion/adaptive/fine-tune/pooling/threshold
+- arXiv abstracts: 2609.27593, 2610.30363, 2610.19832, 2610.30678, 2604.14865, 2605.22373
+- Full-text greps for held-out/transfer/probe/pool/threshold/FPR/fine-tune/adaptive in all opened PDFs
+- OpenReview api2 notes/search term='probe evasion' group=ICLR.cc/2027/Conference (OK, 50 hits)
+- OpenReview api2 notes/search term='obfuscat' group=ICLR.cc/2027/Conference (OK)
+- OpenReview api2 notes/search term='activation monitor' group=ICLR.cc/2027/Conference (OK)
+- OpenReview api2 /pdf?id=MEbLLqrHLy -> ChallengeRequiredError; OpenReview sweep stopped as instructed. Not run: 'latent monitor', 'chameleon', 'training against probes', 'representation drift', 'white-box monitor', 'deception probe', 'held-out monitor'
+- arXiv API title lookups: ti:'Drop the Act' (=2605.11467, already covered), ti:'Uncommitted Drafts' (none), ti:ProbeFool (none), ti:Neurofeedback (=2610.20179, covered), ti:'Balanced Perturbation' (none), ti:'Original Model Computations' (=2610.24613, covered), ti:'Taming CoT Obfuscation' (=2609.24243)
+- WebSearch: site:neurips.cc/virtual/2026 probe evasion reinforcement learning activation
+- WebSearch: site:neurips.cc/virtual/2026 obfuscated activations probes
+- WebSearch: site:neurips.cc/virtual/2026 neural chameleons latent monitor
+- WebSearch: site:neurips.cc 2026 workshop poster probe evade language model activations RL
+- WebSearch: neurips.cc/virtual/2026 poster deception probe OR white-box monitor OR activation monitor
+- WebSearch: NeurIPS 2026 workshop paper representation drift probe reinforcement learning monitor evasion
+- WebSearch: "What Happens to a Monitor's Accuracy When You Train Against It" (+ extended variant)
+- WebSearch: NeurIPS 2026 workshop accepted paper probes trained against activations RL obfuscation
+- WebSearch: "NeurIPS 2026" workshop linear probe penalty GRPO evasion held-out probe
+- WebSearch: NeurIPS 2026 Mechanistic Interpretability Workshop accepted papers list probes obfuscation
+- WebSearch: neurips.cc/virtual/2026 activation probes monitor training evade OR obfuscate OR trained against
+- WebSearch: "Uncommitted Drafts Track Words" diffusion language model monitor
+- WebSearch: "Instrumental Monitor Evasion" EvasionBench
+- arXiv API submittedDate 2026-11-15..2026-12-05, cats cs.LG/CL/AI/CR: all:probe; all:obfuscat*; all:obfuscation; all:obfuscated; all:"activation monitor"; all:"activation monitoring"; all:chameleon; all:monitorability; all:"latent-space monitor"; all:"latent monitor"; all:"white-box" AND monitor; all:"linear probe"; all:probes AND evade; all:"probe penalty"; all:"deception probe"; all:"training against"; all:evasion AND monitor
+- arXiv API submittedDate 2026-11-10..2026-12-05 (all cats): abs:probe AND abs:reinforcement; abs:probes AND abs:penalty; abs:activations AND abs:evade; abs:probe AND abs:GRPO; abs:"sparse autoencoder" AND abs:reinforcement; abs:monitor AND abs:activations AND abs:training
+- alphaXiv discover (recency, after 2026-10-15): probe evasion / obfuscated activations / RL-Obfuscation / Neural Chameleons / latent-space monitor / representation drift
+- alphaXiv discover (recency, after 2026-09-01): training against probes / white-box monitor / activation oracle / SAE / monitorability
+- WebSearch: site:far.ai obfuscation atlas probes RL deception detector
+- WebSearch: far.ai research 2026 Cundy Taufeeque probes follow-up obfuscat OR deception probe OR white-box training
+- arXiv API author queries: au:Cundy, au:Cundy_C, au:Taufeeque, au:Heimersheim, au:Gleave (no new post-Atlas FAR paper on RL-vs-probe beyond already-covered 2607.01567, 2610.12445)
+- curl alignment.anthropic.com index: scanned 2026 posts; opened graft (paper = 2610.17062, covered), lie-detectors, neuron-basis-applications, reward-seeker, hhh-robots, diffuse-ai-control; grepped for probe/obfusc/evad/held-out/activation
+- curl deepmindsafetyresearch.medium.com/feed (RSS): latest posts 2026-05-29 and 2026-04-01; nothing on activation-monitor evasion
+- WebSearch: deepmindsafetyresearch.medium.com probes activation monitoring 2026
+- WebSearch: lesswrong 2026 RL against probe held-out probes obfuscation transfer GRPO probe penalty
+- LessWrong GraphQL: posts u3EW4YtRqQ9Z6kQFF, NzzmNREX4qR54q33j (OK); g8by3avjatXnpvM4A (blocked by Vercel checkpoint)
+- curl openai.com/safety-alignment/training-activation-classifiers/
+- Full-text grep of 2506.14261v4: held-out\|unseen\|other layer\|Figure 5\|Table 4\|SAE\|attention\|max\|aggregat\|generaliz\|transfer\|oracle; read Sec 2, 3, 5 and App F, G, H, K, L, M, N
+- Full-text grep of 2611.09828v1: atlas\|taufeeque\|frozen\|live\|held-out\|layers 9/18/27/35\|drift\|gradient\|copy\|contrary\|pool\|SAE; read Sec 2.3, 3.1.1, 3.3, 4, 7 and App E, I
+- Full-text grep of 2611.07071v1: frozen\|no-gradient\|detach\|DoM\|rotat\|refit\|evasion; read Sec 1 Eq. 2-3, Sec 2.1, Sec 4, Sec 5 and Figs 17, 19, 20, 21
+- Full-text grep of 2610.03055v2: 71\|J-lens\|jacobian\|penal\|evasion\|lens\|replay\|on-policy AUC; read Sec 4.4 and App G
+- Full-text grep of 2611.37159v1: gradient\|held-out\|probe\|reward shaping; read Sec 6 and App J.2-J.5, Figs 39-40
+- Targeted grep of 2602.15515v2 for frozen\|current policy\|original model\|stop-grad\|gradients through (to resolve A.reconcile)
+- arXiv API (https): all:probe AND all:evasion (sorted by date, filtered to >=2026-08)
+- arXiv API: all:obfuscation AND all:probes
+- arXiv API: all:"latent-space monitors"
+- arXiv API: all:"representation drift"
+- arXiv API: all:"activation monitors" AND all:RL
+- arXiv API: all:"probe penalty"
+- OpenAlex forward citations of W7130413381 (Obfuscation Atlas), W7225662314 (Wong et al.), W4417447071 (Neural Chameleons)
+- arXiv API id_list abstracts: 2611.15779, 2611.12865, 2610.35716, 2610.28707, 2610.06576, 2610.33180, 2609.30557, 2611.21348, 2609.24243, 2610.35586, 2611.24619
+- alphaXiv discover_papers: RL-trained probe evasion transfer to held-out SAE / other-layer / other-pooling monitors (recency)
+- WebSearch: RL training against probe penalty evasion transfers held-out probes SAE layers 2026
+- WebSearch: site:lesswrong.com training against probes RL evasion held-out probes generalize obfuscation 2026
+- WebSearch: "Obfuscation Atlas" "frozen" probe "representation drift" disagreement gradients penalty
+- WebSearch: "activation oracle" OR "Jacobian lens" evaluate model trained to evade probe reinforcement learning obfuscated activations
