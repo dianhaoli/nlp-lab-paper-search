@@ -2,6 +2,8 @@
 
 > **Status: draft, fact-check pending.** Synthesized from the six family surveys in `CATCHING_SCHEMING_SURVEYS.md`. An adversarial fact-check pass is running; a corrected version will replace this file.
 
+> **Primary-source check:** The 2026 Anthropic system cards were read directly in `SYSTEM_CARDS_ANTHROPIC_2026.md`. Where a number here conflicts with that file, the system-card file wins. Main corrections: the Opus 5.5 audit used about 4,000 investigations, not about 2,900; the 6% vs 49% covert-success figures are from LinuxArena, not SHADE; Mythos Preview's 7.6% eval-awareness figure came from activation-verbalizer explanations, not linear probes; the tool in the Opus 4.6 audit was called an "activation oracle" (the "NLA" label first appears in Opus 4.8); "NLA-probe r = 0.16" was not found.
+
 
 *As of 2026-12-05. This document condenses six family surveys (pre-deployment evals, alignment auditing, CoT monitoring, white-box detection, runtime control, and training-time interventions) into one reference. It is written for one reader: an undergraduate AI-safety researcher whose strengths are RL environments, GRPO/RLVR, model diffing, SAEs and LoRA quirk unplanting, with a budget of about 3-4k H100-h, models of 14B or smaller, and 4-8 week projects. His flagship project is "evasion forensics": label-free detection of RL-learned activation evasion, plus transfer to held-out monitors (see `ai_safety/lit_review/REPORT.md`).*
 
