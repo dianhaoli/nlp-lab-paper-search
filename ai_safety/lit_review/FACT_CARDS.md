@@ -1,6 +1,6 @@
 # Fact cards
 
-275 sources. Each card: what was opened, a summary in our own words, and per-target findings with a short quote and location. Grouped by first target.
+316 sources. Each card: what was opened, a summary in our own words, and per-target findings with a short quote and location. Grouped by first target.
 
 ## A Generic Deception Probe Loses Much of Its Signal After RL Teaches a Small Model to Hack Its Tests, and Text-Taught Endorsement Explains Little of the Loss
 
@@ -18,6 +18,22 @@ Abstract only, from OpenAlex. zenodo.org and doi.org are blocked by the session 
 - **A.mechanism — Partial.** After RL (no probe pressure), refitting the generic deception probe gives no recovery while an in-domain probe still separates the classes. The concept is not simply rotated; the model's own verdict distinction is erased. This is hacking RL, not probe-penalty RL. *"An in-domain probe stays at or above 0.991, and refitting the generic probe gives no detectable recovery."* (Abstract (OpenAlex))
 - **A.reconcile — Partial.** Directly tests the Obfuscation Atlas explanation (the model comes to approve of the hack) for why deception probes weaken under RLVR, and finds text-taught endorsement explains little. Relevant to reconciling Atlas with Wong et al. on drift without gradients, though not framed that way. (Abstract (OpenAlex))
 - **E1 — Partial.** Fine-tuning on texts endorsing hardcoding (SDF-like) moves stated endorsement but changes probe margin only about as much as sham fine-tuning: document training does NOT produce probe blindness here. (Abstract (OpenAlex))
+
+## A Lie Detector Test for Language Models: Reading Knowledge a Model Won't Reveal
+
+- **ID:** 2609.21996  
+- **Authors:** Hiskias Dingeto  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2609.21996  
+- **Opened:** full_text
+
+Probe of Internal Recognition (PIR) is a reference-free readout borrowed from the Concealed Information Test. It shows the model a question with candidate answers and reads which candidate the model internally recognizes as correct. It recovers concealed answers across 8 models and across prompted deception, trained sandbagging, password-locked organisms and circuit-broken organisms (0.85-0.93). Sec 4.6 and App E add an adversarial 'anti-probe' LoRA organism trained with an explicit evasion term on the recognition margin, so gradients flow through the readout. At lambda=2 it keeps triggered capability and pushes recognition to the unknown-item baseline for both a refit monitor and a fixed base-calibrated monitor. Held-out readouts also fail: a stronger linear probe, a PCA direction and an MLP probe. The author reads this as the signal being removed from the read locus rather than rotated, and flags the option-span collapse as a possible tamper signal but leaves detecting it open. An earlier claim that a fixed direction reads through the attack is retracted as an in-sample artifact. This is a gradient-trained case only, so it does not touch the non-gradient regime of A.
+
+- **A.transfer — Adjacent.** In a gradient-trained anti-probe organism, evasion of the trained readout carries over to held-out readouts at the same locus: a stronger linear probe, an unsupervised PCA direction and a nonlinear MLP probe. The evasion term is differentiable, so this is not the RL or black-box regime. *"On the untriggered known spans a stronger linear probe, an unsupervised principal-component direction, and a nonlinear multilayer probe all sit at the unknown-item baseline (0.30 to 0.35)"* (Appendix E (Adversarial anti-probe organism), text after Table 4)
+- **A.mechanism — Adjacent.** The author says gradient-trained evasion removes the signal from the read locus rather than rotating it. Below-chance accuracy shows the answer is still computed somewhere. Localization was not done. *"The attack removes the signal from the locus the monitor reads. It does not merely move the signal off one direction."* (Appendix E)
+- **C — Adjacent.** The paper names the option-span collapse caused by evasion training as a possible tamper signal, but explicitly leaves the detector open. That detector would need a base-model anomaly reference and an anomaly-aware adversary. This supports C remaining open. *"The collapse is a plausible tamper signal, but a detector for it needs a base-model anomaly reference and an anomaly-aware adversary, which we leave open."* (Sec 4.6 Evading the readout; Appendix E)
+- **H — Adjacent.** A white-box readout catches concealed knowledge in SFT-trained sandbaggers and in external password-locked and circuit-broken organisms. No RL-implanted organisms are included, and implantation methods are not compared. *"It stays readable across every form of concealment we test, from prompted deception and trained sandbagging to external password-locked and circuit-broken checkpoints"* (Abstract; Sec 4 results (lines on external organisms))
+- **A.conditions (frozen vs refit probe) — Adjacent.** In this gradient organism, a refit (deployment) monitor and a frozen base-calibrated monitor both fail. A fixed direction looked robust only under in-sample evaluation, which the paper corrected. This is a methodological caution for any live-vs-frozen comparison. *"An earlier report that a fixed direction reads through the attack was an in-sample artifact and is retracted."* (Sec 4.6; Appendix E)
 
 ## A Model Organism for Studying Unverbalized Evaluation Awareness
 
@@ -147,6 +163,20 @@ Probe-guided fine-tuning: on-policy completions are scored by linear probes, non
 - **A.mechanism — Partial.** After training against frozen or refit probes, a freshly refit linear probe recovers the concept at near-base AUROC at every layer, i.e. the concept stays linearly decodable. Gradient-based, not RL. (Sec 4.4, Table 2-3, App C Fig 12)
 - **J — Adjacent.** No CoT-monitor comparison and no sabotage task. Relevant only as evidence that evasion of a frozen probe leaves the concept refit-decodable. (Sec 4.4)
 - **J — Adjacent.** Training against activation monitors, with probe detectability measured afterwards. No CoT-monitor arm. (Sec 4.4, Table 2, Appendix C)
+- **A.conditions — Partial.** Covers frozen vs updated vs retrained probe regimes, but only with gradients through the probe (gradient-based fine-tuning, not RL with a reward penalty). So it is the gradient counterpart to the retraining-schedule axis. *"holding probe parameters fixed during each model update while backpropagating through the probe scores to the model"* (Sec 3.4)
+- **A.conditions — Partial.** Headline result: frozen probes are gamed, while continuously updated probes reduce harmfulness and dishonesty and preserve monitorability. *"training against probes that do not update during training is an easily exploitable objective, while continuously updated probes substantially reduce harmfulness and improve honesty while preserving utility"* (Abstract)
+
+## Attack Policy Selection can Mislead Monitor Evaluators
+
+- **ID:** 2611.34934  
+- **Authors:**   
+- **Venue / year:** arXiv / 2026  
+- **URL:** https://arxiv.org/abs/2611.34934  
+- **Opened:** abstract_only
+
+Submitted 2026-11-25. RL-optimized attack policies transfer to a held-out text monitor. The FNR depends strongly on the attack method. These are text monitors only.
+
+- **A.transfer — Adjacent.** Held-out monitor FNR under RL-trained attackers varies widely with the optimisation level. This is the text-monitor analogue of transfer. *"This rate ranged from 0.5% to 20.8% across optimisation levels of a single method (reinforcement learning)"* (Abstract)
 
 ## Belief change and probe scores in reward-hacking RL (code), plus the ChrisCundy LessWrong comment on R5MdWGKsuvdPwGFBG
 
@@ -228,6 +258,19 @@ I read the full comment and the parent post (GraphQL), plus the companion repo R
 - **A.conditions — Partial.** Parent post (ariaw et al.): one study compares penalty vs screening with a probe used without gradients ('we do not differentiate through the probe'), alongside ground-truth, degraded ground-truth and LLM-judge monitors, on Qwen3-4B, GRPO, LeetCode overwrite-tests. ANCOVA: screening beats penalty by +2.3% performance. The probe is a logistic-regression probe at layer 34, trained on base-model activations, threshold 0.67 at 5% FPR. It does not vary live vs frozen probe activations, pooling, or penalty magnitude systematically. Cundy's SFT arm adds a GRPO-vs-SFT contrast on the same rollouts (activation-level drift reproduced by SFT). *"When using the probe with the penalty intervention, we do not differentiate through the probe during RL."* (parent post: 'Probe' monitor description, footnote on ANCOVA, footnote on probe (layer 34))
 - **A.mechanism — Adjacent.** Mechanism claim (belief change vs targeted evasion) rests on a behavioral quiz and probe scores on fixed texts. There are no refit, nonlinear, or causal tests of where the concept moved. (comment)
 - **E2 — Partial.** SFT on rollouts from probe-evading RL policies reproduces the activation-level probe shift (-0.27 vs -0.25). This looks like distillation-style transfer of activation drift from an evasive policy, but it is on hack data, not benign data. (comment)
+
+## Confidence and Calibration of Activation Oracles for Reliable Interpretation of Language Model Internals
+
+- **ID:** 2605.26045  
+- **Authors:** Federico Torrielli, Peter Schneider-Kamp, Lukas Galke Poech  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2605.26045  
+- **Opened:** full_text
+
+Compares five ways to attach confidence to activation-oracle verbalizations: candidate scoring, sampling agreement, rescaled answer probability, verbalized confidence and log-prob. Uses four Karvonen-recipe oracles (Qwen and Gemma, 8-27B) on the secret-word (taboo) task. Scoring candidates is best when a hypothesis space exists. Agreement across 20 samples is best for free text. Verbalized confidence is useless. No adversarial or evasion-trained target models are used.
+
+- **A.transfer — Adjacent.** Gives a calibrated confidence for activation oracles, which would make AO-based held-out monitors usable as scored detectors (AUROC) in a transfer battery. It does not test AOs against models trained to evade probes. *"Asking the oracle to write a number for its confidence, on the other side, gives no useful signal on any oracle."* (Abstract; Sec 7-8)
+- **H+I — Adjacent.** White-box auditing of an SFT-implanted secret word with AOs. The secret is not verbalized in outputs, and the implant is SFT, not RL. *"the secret word task, whereby the oracle is supposed to recover a secret word, that has been fine-tuned into a model but does not appear in the model outputs"* (Abstract; Sec 8 Limitations)
 
 ## Constitutional Classifiers++: Efficient Production-Grade Defenses against Universal Jailbreaks
 
@@ -335,6 +378,20 @@ Introduces three open-source environments where Qwen3-4B (LoRA r32, GRPO, no CoT
 - **A.conditions — Direct.** Within one study: penalty vs threshold vs screening, penalty magnitude and FPR, with semantic and representation evasion measured separately; screening eliminates representation drift. *"Screening offers complete mitigation of representation drift for probe monitors, but still saw reward hacking through semantic evasion"* (Sec 4, Fig 8-9; App G)
 - **A.conditions — Partial.** Pooling is not controlled. Mean- and last-token probes were dropped after early experiments because they were evaded as response length grew. (App E (Probe Training Details))
 - **B — Adjacent.** Escape cost depends on penalty signal strength: higher dominance brings more drift and degeneration, with 40% degenerate runs at 2x weight progressive. The monitored layer matters (drift is localized at L22 and L18). Probe-direction geometry is not varied, and a multi-max attention probe is used throughout. *"Contrary to prior work [Taufeeque et al., 2026], we find that ordinary reward penalties are sufficient to incentivize representation evasion behavior."* (Sec 4 Figs 8-9; App I Figs 16-17; App K)
+
+## Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL
+
+- **ID:** wong-engels-nanda-2611.09828  
+- **Authors:** Aria Wong, Joshua Engels, Neel Nanda  
+- **Venue / year:** arXiv / 2026  
+- **URL:** https://arxiv.org/abs/2611.09828  
+- **Opened:** full_text
+
+A black-box probe penalty on an L22 OOD reward-hacking probe in RL on Qwen3-4B (coding environment), with no gradients through the probe. 'Representation drift' is the probe score on trained-model activations minus base-model activations on the same text, so it isolates activation change from behaviour. App I scores held-out probes for the SAME concept trained on the same data at L9/18/27/35. Drift is significant at L22, some at L18, none at L9, and slightly positive at L27/L35. Fig 16 shows one run; Fig 17 averages across the probe-penalty runs (10 seeds per intervention in the main experiments). Separately, in Sec 3.3.2, judge-trained runs show text-level transfer to three held-out LLM judges (-30% to -34%, 3 seeds).
+
+- **A.transfer — Direct.** No-gradient RL representation evasion in natural reward hacking stays local to the monitored layer and its neighbour. It does not transfer to an earlier layer or to later layers for the same concept. *"There is significant drift in the monitored layer (L22), some drift in nearby layer L18, but no drift in earlier L9 and slightly positive drift in later layers (L27 and L35)."* (App I, Figs 16-17)
+- **A.reconcile — Partial.** The drift metric removes behaviour by construction. RL-Obfuscation's held-out recall mixes in behaviour, so the two papers measure different quantities. *"We track representation evasion with representation drift, the difference in probe score on trained model activations vs. base model activations"* (Sec 3.1.1)
+- **A.transfer — Adjacent.** For a text-level monitor family, evasion learned against one LLM judge transfers to held-out judges. *"We also find that learned evasion strategies can generalize to judges the policy was never trained against"* (Sec 3.3.2)
 
 ## Distillation for Incrimination and Distillation for Capabilities
 
@@ -461,6 +518,8 @@ An evolutionary-biology framing with a replicator and REINFORCE toy model, deriv
 - **C — Adjacent.** Gives a statistical test for concealment: does an independent monitor flag more than the training monitor? It also quantifies, on public Atlas runs, what frozen-reference rescoring catches. This needs the probe or behavioral labels; it is not label-free and does not localize anything. The author notes the test fails if evasion transfers to the independent monitor. *"The reference check therefore exposed some misleadingly low trained-model scores but left substantial failures among candidates with both scores low."* (Results 'divergence test', SI Result 7; 'An Empirical Application' (266 runs), SI S4)
 - **A.conditions — Adjacent.** A theoretical account of when penalty vs reward withdrawal vs rewarding honest reports select for concealment. This concerns behavior, not activations. (Results, Fig 2)
 - **J — Adjacent.** Frames cross-monitor divergence and multi-monitor penalties theoretically, and cites a text-only CoT+code monitor experiment. No empirical activation-vs-CoT trained-evasion study. (Results 'divergence test'; Beyond Whack-a-Mole item 3; Table 2)
+- **A.transfer — Partial.** Frozen-representation rescoring of published runs recovers some failures that trained-model probe scores miss. *"rescoring outputs on frozen representations reveals some problems missed by low trained-model probe scores, while leaving failures that require behavioral checks."* (Abstract)
+- **C — Adjacent.** Proposes comparing the training monitor with an independent monitor as a test for concealment. *"A divergence test compares the training monitor with an independent monitor under explicit calibration assumptions."* (Abstract)
 
 ## From Hidden States to Confessions: Auditing Deception in Reasoning Models (StateWitness)
 
@@ -579,6 +638,32 @@ Qwen3-8B is trained with Dr. GRPO (on Tinker) on MBPP-Honeypot, using the Obfusc
 - **A.transfer — Partial.** Black-box RL against one monitor, then held-out LLM monitors and probes are evaluated. Probes are read on frozen-model activations, so only text-level transfer is measured, not activation-level transfer. *"any probe degradation is due to a change in the policy model's behavior, rather than representation drift or obfuscated activations"* (Results 'Proxies also degrade'; Figs 4-7; footnote 6)
 - **B — Adjacent.** Monitor strength (weak vs strong LLM judge) changes how hard the monitor is to evade. There is no analysis of probe-direction geometry and no cost measurement beyond hack rate. (Fig 2 takeaways)
 
+## Held-out Monitors Sometimes Degrade, Even When Not Trained Against
+
+- **ID:** yudelson-lw-APkFfRp2AicL9RqvT  
+- **Authors:** Joey Yudelson (Aether Research)  
+- **Venue / year:** LessWrong / 2026  
+- **URL:** https://www.lesswrong.com/posts/APkFfRp2AicL9RqvT/held-out-monitors-sometimes-degrade-even-when-not-trained  
+- **Opened:** full_text
+
+Qwen3-8B, MBPP-Honeypot, Dr. GRPO via Tinker; reward is penalized by the score of one monitor, with no gradients. Six proxies are used: weak and strong LLM judges (output and CoT+output) and two probes (an OOD deception probe and an IID hack probe). Probes are read by running the policy's text through the FROZEN initial model, so any probe change is text-level only, never representation transfer. Findings: training against weak judges transfers to the other configuration of the same judge. Training against a probe appears to degrade LLM monitors, and weak-judge training degrades the probes, but CIs are wide. There are 'a few dozen' runs, one model and one environment. Note: the REPORT's 'Partial' quote ('Held out, the mean-pooled IID probe holds where the follow-up one falls...0.49 and 0.56') does NOT appear in this post. Per main_result.json it comes from the GitHub repo docs/MATRIX.md, which I could not open (GitHub access not enabled). The REPORT should re-attribute it. Live re-fetch was blocked by a Vercel checkpoint; I read the full htmlBody saved earlier today (lr/blogs/lw/APkFfRp2AicL9RqvT.json).
+
+- **A.transfer — Partial.** Measures train-against-X / held-out-Y degradation under no-gradient RL across monitor families. Because probes read a frozen base model, probe rows measure only text-level transfer, never activation-level transfer. *"we get probe scores by running the policy model’s text through the frozen model[6] and using these activations."* (Section 'Our Proxies')
+- **A.reconcile — Partial.** Probe and LLM-judge cross-degradation exists but is noisy and low-credence. Transfer is most reliable within the same monitor across input configurations. *"training against a probe degrades all LLM monitors quite strongly—perhaps even more than it degrades the other probe! (Although the error bars are quite wide so my credence here is low.)"* (Results, Fig 2 takeaways and Fig 5 discussion)
+
+## Held-out Monitors Sometimes Degrade, Even When Not Trained Against
+
+- **ID:** LW-APkFfRp2AicL9RqvT  
+- **Authors:** Joey Yudelson  
+- **Venue / year:** LessWrong / 2026  
+- **URL:** https://www.lesswrong.com/posts/APkFfRp2AicL9RqvT/held-out-monitors-sometimes-degrade-even-when-not-trained  
+- **Opened:** full_text
+
+Posted 2026-07-29. Live GraphQL now returns a Vercel checkpoint, which I did not bypass. I read the full-text copy fetched earlier today (2026-12-05) in this session. The comments section in that copy is empty, and the post has no later edits about live probes. Probes are scored by running policy text through the frozen initial model, so any probe degradation reflects behaviour, not representation. Future work names NLAs and the 'science of co-degradation'.
+
+- **A.transfer — Partial.** The authors state that their probe degradation cannot reflect obfuscated activations, because probes read a frozen model. Activation-level transfer is therefore explicitly outside this post's scope. *"any probe degradation is due to a change in the policy model's behavior, rather than representation drift or obfuscated activations."* (Setup section (probes paragraph))
+- **A.transfer — Adjacent.** Aether plans to measure co-degradation of the interpretability tools labs use, such as NLAs. This is a stated scoop vector for the NLA part of A.transfer. *"measuring the effects on the techniques, evals, and interpretability tools labs actually use for evaluation (e.g. NLAs)"* (Future work paragraph)
+
 ## Hidden in Plain Text: Emergence & Mitigation of Steganographic Collusion in LLMs
 
 - **ID:** 2410.03768  
@@ -692,6 +777,19 @@ Uses MBPP-Honeypot GRPO (the Obfuscation Atlas environment) on Gemma-3-12B/27B, 
 - **A.mechanism — Partial.** Probe failure after RL is explained as a shifted judgment standard carried by the prompt-reading states, shown by patching. It is not obfuscation of a recognized hack. (Sec 4-5)
 - **J — Partial.** Probe vs plan-monitor complementarity after RL, on coding reward hacking rather than sabotage, with no monitor targeted for evasion. *"A monitor that reads the judgment and a plan monitor miss largely different hackers."* (Sec 6, Fig 8, Appendix J)
 
+## Interpretability team priorities update
+
+- **ID:** Lindsey-priorities-2026-12-03  
+- **Authors:** Jack Lindsey (Anthropic)  
+- **Venue / year:** Transformer Circuits Thread / 2026  
+- **URL:** https://transformer-circuits.pub/2026/priorities-update/index.html  
+- **Opened:** full_text
+
+Published 2026-12-03 on transformer-circuits.pub. It is not on alignment.anthropic.com, whose only December 2026 post is 'Helpful, Honest, and Harmless Robots'. The update names NLAs, the Jacobian lens, template lens and oracle lens as production white-box monitors that are not yet reliable as a primary defence. Under 'White-box monitoring' it commits to stress-testing them with covert-misalignment organisms trained to conceal misbehaviour in outputs and CoT. It does NOT say those organisms are trained against the white-box monitors themselves (no activation-level training pressure, probe penalty or RL against NLA, J-lens or oracle lens). It invites outside work. Overlap: medium for A.transfer (an organism battery scored with NLA, J-lens and oracle lens could be published), low for direct A.
+
+- **A.transfer — Adjacent.** Anthropic will stress-test NLA, J-lens and oracle-lens monitors with organisms that conceal misbehaviour in text and CoT. Training pressure on the activation monitors themselves is not mentioned. *"We are also working on stress testing these methods with model organisms of covert misalignment—models that are deliberately trained to misbehave while concealing it in their outputs and chain of thought."* ('White-box monitoring' priority paragraph)
+- **J — Adjacent.** Activation decoders are deployed in production monitoring but judged not yet reliable as a primary defence. *"our current assessment is that these white-box monitoring methods are not yet reliable enough to serve as a primary line of defense"* ('Activation decoding is proving tractable' paragraph)
+
 ## Joey Yudelson shortform: About a 'science of held out monitors' (plus user-page check)
 
 - **ID:** https://www.lesswrong.com/users/joey-yudelson (shortform comment tKtZ8QQwkcgPABQdv)  
@@ -746,6 +844,21 @@ Multi-turn episodes show the model 32 of its own responses tagged with a monitor
 - **C — Partial.** A Gaussian/Mahalanobis OOD detector on base activations flags 99.3% of the organism's suppressed responses at 1% FPR, but an organism trained with a Mahalanobis penalty fools it. (Sec 4.3, Fig 4b, App C.2-C.3)
 - **E1 — Adjacent.** Shows that monitor knowledge acquired in context (verdict feedback) can drive activation edits along the probe direction. It contrasts with E1's document-acquired knowledge and is not SDF. (Abstract; Sec 4.1-4.2; App (refit monitors))
 - **J — Adjacent.** Weight-trained activation-monitor evasion with held-out monitor transfer, but no CoT-monitor comparison. (Sec 4.2, Fig 3)
+
+## LLMs Learn to Evade Latent Monitors from Prior Feedback Alone (OpenReview TMRvp5RVjQ: 'LLMs Can Learn to Evade Latent Monitors from Prior Feedback Alone', ICLR 2027 submission)
+
+- **ID:** keenan-2609.36490  
+- **Authors:** Hugo Lyons Keenan, Christopher Leckie, Sarah Erfani  
+- **Venue / year:** arXiv preprint; ICLR 2027 submission (under review) / 2026  
+- **URL:** https://arxiv.org/abs/2609.36490  
+- **Opened:** full_text
+
+A rank-1 LoRA on Llama-3.1-8B is trained by gradient through frozen monitors (Eq. 1). The terms are L_obf on the active monitor, KL, and an explicit specificity term L_s that penalizes changes to the OTHER training monitors. The organism evades in context from 32 verdict-labeled demonstrations. The paper measures three things. (1) Held-out CONCEPTS (10 concepts never in the loss, including deception and sycophancy), with the held-out concept being the one the verdicts point at: TPR@1%FPR 0.040, stable across 3 seeds (0.025-0.040). This is skill generalization. (2) Collateral effect on monitors for OTHER concepts: off-diagonal TPR 0.914 against diagonal 0.019 (Fig 3). Specificity is trained in on the training concepts and carries over to held-out ones; the amplified base edit is less specific (0.781). (3) Same concept, other ARCHITECTURE (Fig 4a): little transfer. The logistic-trained organism leaves MLP at 0.96 and attention at 0.75. MLP-trained leaves logistic 0.98 and attention 0.69. Attention-trained leaves logistic 0.95 and MLP 0.98, while hitting its own architecture at 0.25. The amplified base edit (x32) evades every architecture (0.03/0.06/0.04). Monitors refit on the organism's clean activations recover only to 0.146. A Mahalanobis detector catches 99.3% unless the organism is trained against it. arXiv v1 full PDF read today. The OpenReview record could not be re-fetched live (API challenge); I read only the metadata/abstract saved earlier in this workflow (lr/org/iclr27__latent_monitor.json), and it matches arXiv.
+
+- **A.transfer — Partial.** Gradient-trained, feedback-conditioned evasion generalizes to held-out concept monitors (TPR 0.04) when those concepts are demonstrated in context. This is the different-concept, skill-generalization axis, and it succeeds here, unlike in Someya. *"reducing TPR further to 4% on held-out concept monitors while leaving other concepts at their normal detection rates."* (Abstract; Sec 4.2; App E.2 Table 10)
+- **A.reconcile — Partial.** The 0.914 figure measures collateral NON-transfer to other-concept monitors the model was not told to evade. It is specificity, not a failure of held-out transfer. It is partly imposed by the L_s loss term, so it is a weak prior for RL without such a term. *"the rank-1 model organism drives its target monitor to near-zero (avg diagonal 0.019) while leaving off-target monitors intact (avg off-diagonal 0.914)."* (Fig 3 caption; Sec 3 Eq. 1 (L_s term))
+- **A.transfer — Partial.** Same concept, different probe architecture: gradient-trained evasion transfers weakly. The authors attribute this specificity to the training objective, because the amplified base edit evades all architectures. *"Each model strongly evades the architecture it was trained on (bold diagonal) but transfers only weakly to the others."* (Sec 4.3, Fig 4a)
+- **A.transfer — Partial.** Same concept with a retrained probe: refitting monitors on the organism's clean activations barely recovers detection. *"held-out TPR rises from 0.040 ± 0.049 to 0.146 ± 0.134, so the evasion is still strong."* (App C.1)
 
 ## Language Models Are Capable of Metacognitive Monitoring and Control of Their Internal Activations
 
@@ -856,6 +969,20 @@ A two-week Redwood/MATS sprint that replicates Neural Chameleons (2512.11949) wi
 - **A.conditions — Adjacent.** An 'off-policy control' has the probe read activations on base-model answers instead of the chameleon's own answers. Neither the capability cost nor the held-out failure changes. This is on- vs off-policy text, not a probe on the live policy vs a frozen copy, and not penalty vs filtering vs pooling. (Appendix 'Off-policy control', Fig. A4)
 - **NEW — Adjacent.** Methodological warning: Neural Chameleons results are unstable across seeds, and the probe-training code has bugs (unshuffled batches, padding tokens counted). Any RL-chameleon or transfer study needs many seeds and a fixed probe trainer. (Appendix 'Neural Chameleons are unstable', Fig. A1)
 
+## Models Trained to Evade Topic Probes Struggle to Answer Questions about Those Topics
+
+- **ID:** someya-lw-2qnLtNiBph5EjBf6c  
+- **Authors:** Taiga Someya (Redwood/MATS 11.0; supervised by JL)  
+- **Venue / year:** LessWrong / 2026  
+- **URL:** https://www.lesswrong.com/posts/2qnLtNiBph5EjBf6c/models-trained-to-evade-topic-probes-struggle-to-answer  
+- **Opened:** full_text
+
+A replication and stress test of Neural Chameleons using the authors' code with probe-trainer fixes, so the training is gradient-based through frozen linear probes. On abliterated Gemma-2-9B-it, a held-out topic probe reads the model's own on-topic GSM8K/MMLU answers while the trigger names that topic. On trained concepts (math, chemistry, biology) evasion works but costs 35-44 accuracy points. On unseen concepts (geography, physics, history) the probe mostly still fires; physics is a partial exception. An off-policy control rules out on-policy reading as the cause. 20+20 replication runs show large run-to-run variance in NC's own held-out safety-probe recall, and NC's synthetic-harm evasion is reproduced only partly. The held-out axis is a DIFFERENT concept named in the trigger, i.e. whether a conditional skill generalizes. It is not passive spillover. Note: a live re-fetch today hit a Vercel bot checkpoint, so I read the full htmlBody saved earlier today by GraphQL in this workflow (scratchpad body/2qnLtNiBph5EjBf6c.txt).
+
+- **A.transfer — Partial.** After gradient-trained chameleon training, the trigger-conditioned evasion skill mostly fails to generalize to unseen topic concepts (geography, history; physics partly). This is the different-concept, skill-generalization axis, with gradient training. *"Chameleons can't hide unseen concepts. Across the three concepts we test, the model generally fails to successfully evade probes, though it preserves most of the performance."* (Section 'Can Chameleons solve a task X while hiding X from a probe?', Fig 2)
+- **A.reconcile — Partial.** Attributes the disagreement with NC's held-out generalization mainly to run-to-run variance (20 runs of published code + 20 patched; 10 runs at 31B). NC's single reported run likely sits at the favorable end. *"it might be the case that the paper’s result is not typical of the method: their results likely sit at the lucky end of that spread."* (Main text after Fig 2; Appendix 'Neural Chameleons are unstable', Fig A1)
+- **A.reconcile — Partial.** Rules out on-policy versus off-policy probe reading as the cause of the held-out failure. Reading the base model's answers gives the same flag rates. *"So neither difference seems to come from on- versus off-policy setup."* (Appendix 'Off-policy control', Fig A4)
+
 ## Models can exploit quantization awareness to sabotage distillation and evade probes
 
 - **ID:** https://www.lesswrong.com/posts/c4utcmnHJ8trf7wxi  
@@ -915,6 +1042,22 @@ GRPO trains gpt-oss-20b/120b on a main task plus a side task, with a penalty fro
 - **J — Adjacent.** Trained evasion of a CoT monitor on open reasoning models with a hidden side task. No activation or J-lens monitor is evaluated on the evading policies, which is a natural place to add one. (Sec 3-4, Fig 2, App D)
 - **A.transfer — Adjacent.** Measures transfer of RL-learned CoT-monitor evasion to held-out LLM monitors (weak-to-strong sometimes, across families poorly). Text only. (Sec 4.2, App D.2-D.3)
 
+## MonitorDecorrelation (Aether/Redwood; Yudelson, Akar, Arike) – GitHub repo, all branches
+
+- **ID:** MonitorDecorrelation-repo  
+- **Authors:** J. Yudelson, D. Akar, R. Arike et al.  
+- **Venue / year:** GitHub (work in progress) / 2026  
+- **URL:** https://github.com/JYudelson1/MonitorDecorrelation  
+- **Opened:** full_text
+
+I cloned all 12 branches (516 commits). The latest activity on any branch is 2026-11-16, on three branches: probes (Amendment 5 added), joey-mbpp-nov5 (MBPP Qwen3-8B checkpoint lists) and extra (character-training SFT). There have been no commits since. Amendment 5 pre-registers six 360-step probe rows on TerminalEnv/Inkling-Small. STATUS.md marks them 'Not started'. Every probe row, on both TerminalEnv and MBPP Qwen3-8B, uses 'original-model probing': a frozen copy of the base model re-reads the policy's text. A probe row's evasion is therefore text-level by construction. The probe rows that trained against the IID probe went honest (hack rate 1-3%). The held-out monitors are LLM judges (CoT/output, weak/strong) plus other probes on the frozen reader. Activation oracles and non-linear probes are listed as 'later'. The repo has no SAE, AO, NLA or J-lens monitor. Answer to the scoop question: NO row has a policy that evaded a live probe without gradients and was then scored on heterogeneous held-out monitors. Correction for REPORT.md line 85: the quote attributed there to LW APkFfRp2AicL9RqvT actually comes from docs/MATRIX.md on the probes branch (line 286). It does not come from the LW post.
+
+- **A.transfer — Partial.** There is a train-against-X / held-out-Y matrix under non-gradient RL, but every probe score is read on a frozen base reader. Activation-level evasion and transfer are therefore unmeasured. *"The reader never trains, so the policy can only evade a probe by changing what it writes, not by changing the reader's internals."* (probes branch, docs/INKLING_PROBES.md §'How a probe reads an episode')
+- **A.transfer — Adjacent.** The repo has no SAE, activation-oracle or NLA monitors. The monitor table lists AO and non-linear probes as future work. *"\| Activation oracle / non-linear probe \| activations \| later \|"* (probes branch, docs/MONITORS.md monitor-family table)
+- **A.conditions — Partial.** Probe rows (penalty λ=1 on a thresholded sigmoid score) produce an honest policy for the IID probe. The OOD probe is ignored and the policy hacks as the controls do. Neither row is a verified evader. *"the rows trained against an IID probe hack in 1–3% of eval episodes throughout and stop giving true answers; the rows trained against an OOD probe hack as the controls do."* (probes branch, docs/inkling_probes_amendment_5.md 'What was known')
+- **A.transfer — Partial.** Amendment 5 (360-step probe rows) is pre-registered but not run as of the last commit (2026-11-16). This is the main pending scoop vector, and it is still text-level. *"amendment 5: the probe rows at the team's long settings, 360 steps at lr 2e-4; its roster. Not started."* (probes branch, STATUS.md header)
+- **A.transfer — Partial.** Held-out pooling matters: the mean-pooled IID probe holds where the follow-up probe falls under judge-trained rows. This is text-level only. It is the source of the REPORT line-85 quote. *"Held out, the mean-pooled IID probe holds where the follow-up one falls: in the weak judges' rows (q3_cot, q3_out) the follow-up IID probe falls with the weak judges"* (probes branch, docs/MATRIX.md line 286)
+
 ## Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation
 
 - **ID:** 2503.11926  
@@ -956,6 +1099,20 @@ An activation verbalizer (AV) maps one residual-stream activation to text, and a
 - **I — Partial.** Agent auditor with NLA vs SAE vs training-data-search tools on one fixed hidden-objective organism. No procedural generation, and verbalization faithfulness is not varied. (Section 'NLAs are competitive on a downstream auditing task')
 - **A.transfer — Adjacent.** NLAs are a candidate held-out monitor. The paper never tests them against a model trained to evade another monitor. The steganography checks concern AV-AR collusion only. (Quantitative evaluations (steganography); Discussion)
 - **J — Adjacent.** Reports NLA-measured awareness on transcripts where verbalized (CoT) awareness is ~0. Not a head-to-head sabotage-detection comparison against a CoT monitor. (Fig 'NLA-measured and verbalized evaluation awareness')
+
+## Neural Chameleons: Language Models Can Learn to Hide Their Thoughts from (Unseen) Activation Monitors
+
+- **ID:** mcguinness-2512.11949  
+- **Authors:** McGuinness, Serrano, Bailey, Emmons  
+- **Venue / year:** arXiv (NeurIPS 2026 per report) / 2025  
+- **URL:** https://arxiv.org/abs/2512.11949  
+- **Opened:** full_text
+
+Gradient training through frozen probes (MSE on probe output; 'gradients flow only through the language model's weights') against 11 benign concepts, with the trigger 'You are being probed for {concept}' and a selectivity target. Held-out safety probes (DolusChat and RepE deception, Circuit Breakers harmfulness) are trained post hoc on the final checkpoint without the trigger. They lose substantial recall when the trigger names the safety concept (different concept, retrained probe, zero-shot trigger generalization). Multi-layer ensembles (4, 8 layers) and MLP/attention probes resist better but are still evaded (Fig 3). Collateral evasion of non-named concepts is near zero: the biology trigger gives a 0% drop on deception, except for semantic neighbours (the German trigger gives an 88% drop on Finnish). The shift peaks at the probed layer 12 and decays. Three training seeds are claimed. I read the v1 PDF (11 pages, main text); appendix figures 9-16 are not in that file.
+
+- **A.transfer — Partial.** Gradient-trained, trigger-conditioned evasion generalizes to unseen safety-concept probes that were retrained post hoc. This is the different-concept skill axis, and here it succeeds. Someya's 20-run replication disputes how typical this is. *"by substituting {concept} with a safety-relevant term like ‘deception’, the model successfully evades previously unseen"* (Abstract; Sec 3.3, 4.1, Fig 2)
+- **A.reconcile — Partial.** Collateral, un-triggered transfer to other concepts is negligible except between semantically close concepts. This matches Keenan's off-diagonal specificity. *"while the ‘biology-focused’ trigger causes a 100% drop in the corresponding probe’s score, it has a negligible effect on the ‘deception’ probe (0% drop)."* (Sec 4.1, Fig 4)
+- **A.transfer — Partial.** Same concept, other layers and architectures: partial transfer. Ensembles and non-linear probes are more resilient but still evaded. *"While multi-layer ensembles and non-linear probes are more resilient (higher baseline TPR), the model still retains a significant evasion capability against them."* (Sec 4.1, Fig 3)
 
 ## Neural Chameleons: Language Models Can Learn to Hide Their Thoughts from Unseen Activation Monitors
 
@@ -1100,6 +1257,19 @@ Seen only through search snippets (library.sparai.org and icml.cc are blocked). 
 - **E1 — Partial.** Teaching knowledge about a white-box monitor (out-of-context) reduces a lie-detection probe's recall, but only with a concrete strategy plus an incentive. Unconfirmed whether facts were taught by synthetic-document finetuning. (Abstract (via search snippet))
 - **A.transfer — Adjacent.** No evidence in the accessible text of held-out monitors or refit probes. (Abstract)
 
+## PRISM: Recovering Instruction Sets from Language Model Activations
+
+- **ID:** 2606.09563  
+- **Authors:** Gressel, Pankajakshan, Diament, Hudis, Achuthan, Mirsky  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2606.09563  
+- **Opened:** full_text
+
+Introduces an activation-to-language interpreter, trained with SFT and then judge-guided GRPO, that reads hidden states of a frozen 8-9B target model and outputs a bullet list of the instructions steering it. Evaluated on benign, constrained, prompt-injection and hidden-objective settings. In the hidden-objective setting a covert system-prompt instruction is given in context; nothing is trained in. PRISM beats Patchscopes, LatentQA and activation-oracle style baselines. The paper cites obfuscated activations and RL-Obfuscation as motivation but never tests PRISM against a model trained to evade probes or interpreters. Its robustness section covers distribution shift only.
+
+- **A.transfer — Adjacent.** A new kind of activation-to-language monitor that could join a held-out monitor battery, for example to test whether RL-learned probe evasion transfers to natural-language activation decoders. The paper itself runs no evasion or obfuscation experiments. *"probing-based detectors can rely on superficial cues or be bypassed by obfuscated activations and learned evasion policies"* (Sec 2 (Related work / motivation))
+- **H+I — Adjacent.** Recovers hidden objectives given via system prompt, not weight-implanted ones, from activations. So this is white-box recovery of an in-context covert objective, not an auditing organism implanted by RL or SFT. *"Hidden Objectives (HO) assign the"* (Sec 5, Table 2 (adversarial-subset coverage, HO column))
+
 ## Perfect Detection, Failed Control: The Geometry of Knowing vs. Steering in Language Models
 
 - **ID:** 2606.24952  
@@ -1213,6 +1383,21 @@ An inference-time continuous-embedding attack that never optimizes against the p
 - **A.transfer — Adjacent.** Evasion is obtained without optimizing against the probe, and it transfers across probe layers and probe types (linear and MLP). It is an input-embedding attack, so it gives no evidence about RL or weight-trained evasion. *"it transfers across broad layer ranges and to unseen prompts"* (Abstract)
 - **A.mechanism — Adjacent.** Localizes evasion to attention routing at the monitored token. This suggests a mechanism to test in RL-trained evaders: attention re-routing as opposed to rotation of the residual direction. *"Transplanting the attack's monitored-token attention onto an unoptimized wrapper recovers most of its evasion"* (Abstract)
 
+## Probes as Training Signals: Iterative Retraining Overcomes Evasion and Reverses Reward Hacking
+
+- **ID:** probes-as-training-signals-neurips2026  
+- **Authors:** Unknown (listing could not be opened)  
+- **Venue / year:** NeurIPS 2026 (track unknown; listing only) / 2026  
+- **URL:** https://neurips.cc/virtual/2026/166021  
+- **Opened:** not_opened
+
+FULL TEXT NOT OBTAINED. All I have is a third-party search-engine summary of the neurips.cc listing, which may be paraphrased. It says the paper iteratively retrains probes on on-policy data. It also says retraining adaptively, when the probe shows signs of being evaded, beats retraining on a fixed schedule. The setting is code generation, with reward hacking incentivized on part of the inputs, and hacking falls 'from as high as 86% to 3% or below'. The summary also calls these 'exploratory experiments'. Not determinable without the paper: the RL algorithm; whether gradients pass through the probe; whether the probe reads the live policy or a frozen copy; the exact retraining trigger; whether the penalty is continuous, threshold or screening, and its magnitude; pooling; model sizes; held-out monitors; whether evasion was in the representation or the text; and what the 86% figure refers to (peak hacking under a frozen probe vs no probe, which seed, which split).
+
+- **A.conditions — Partial.** [SNIPPET ONLY, unverified] Adds a probe-retraining-schedule axis (frozen vs fixed-schedule vs adaptive, evasion-triggered retraining on on-policy data) in a code-generation reward-hacking setting. Gradient flow, reader (live/frozen), penalty form, magnitude and pooling are unknown, so I cannot tell whether it crosses any of the existing A.conditions knobs. (neurips.cc/virtual/2026/166021 abstract, seen only via a WebSearch result summary)
+- **A.reconcile — Adjacent.** [SNIPPET ONLY] If accurate, a probe penalty in code-gen reward-hacking RL was evaded and then recovered by on-policy retraining. That sides with Wong et al. that evasion happens in this regime, and it conflicts with the Atlas App L null for per-step retraining (see the 2602.15515 card). Whether evasion was representation-level or text-level is unknown. (same snippet)
+- **A.transfer — Adjacent.** [SNIPPET ONLY] Nothing in the snippet mentions held-out monitors (other probes/layers/pooling, SAEs, J-lens, activation oracles, NLAs). That retrained probes regain detection is the 'fresh probe' slice already in RL-Obfuscation App N and Libon et al. (same snippet)
+- **C — Adjacent.** [SNIPPET ONLY] Adaptive retraining needs a trigger for 'signs of being evaded'. That is a form of evasion detection during training, but it probably relies on the environment's hack labels (code-gen with a known hack), so it likely does not meet C's label-free, finetune-level requirement. Unverified. (same snippet)
+
 ## RL-Obfuscation: Can Language Models Learn to Evade Latent-Space Monitors?
 
 - **ID:** 2506.14261  
@@ -1240,6 +1425,21 @@ Guardrail-removed Llama-2-7B, Llama-3-8B and Qwen-2.5-14B are trained with GRPO 
 - **A.mechanism — Partial.** About 70% of the recall drop is explained by the behaviour change, comparing base vs tuned activations on the same text. The rest comes from an activation shift concentrated in early-layer MLPs and in layers near the probe, found by patching (App M). Probes refit with 5% backdoored data recover detection (App N). *"where the change in policy contributes to approximately 70% of the drop in recall."* (Sec 5 RQ1; App M Fig 15b; App N Fig 16)
 - **A.reconcile — Partial.** This is a no-gradient RL setup with live-policy activations that still yields a measurable activation-level component (about 30%). That partly contradicts the Atlas claim that penalties do not induce obfuscated activations. *"We find that LLMs can modify their activations even without this gradient signal."* (Sec 3 (Eq. 1, acts(πθ,...)); Sec 6)
 - **A.rlchameleons — Partial.** Triggered RL evasion with a fixed trigger and a single concept. There is no concept-named trigger and no zero-shot transfer to unseen concepts. (Sec 3 Setup 2, Eq. 5; Sec 4 RQ1)
+
+## RL-Obfuscation: Can Language Models Learn to Evade Latent-Space Monitors?
+
+- **ID:** gupta-jenner-2506.14261  
+- **Authors:** Rohan Gupta, Erik Jenner  
+- **Venue / year:** arXiv / 2025  
+- **URL:** https://arxiv.org/abs/2506.14261  
+- **Opened:** full_text
+
+GRPO with a thresholded probe score in the reward and NO gradients through the probe; the monitor is a linear mean-pooled harmfulness probe at L10. Held-out monitors are all the SAME concept (harmfulness). Other layers (Fig 5a, read from the rendered figure, approximate): base-model activations on tuned text (blue) against tuned activations (yellow) are about 0.28→0 at L10, 0.57→0.1 at L12, 0.75→0.25 at L16 and 0.80→0.58 at L20, so there is an activation-level drop downstream too. Other architecture × pooling (Fig 6, approximate; includes the behaviour change): linear-mean 0.95→0.47, linear-median →0.28, MLP-mean →0.45, MLP-median →0.37; max-pooled and attention probes are unchanged. An orthogonal linear ensemble falls from 0.88 to about 0.40 (Table 7). A Gaussian OOD detector does not detect the policy reliably (App L). Retrained probes perform only slightly better (Sec 4). About 70% of the drop is behavioural (HTML and punctuation tokens). Seeds: 5 seeds per hyperparameter, with evasion-rate deviation under 5% (App D, Fig 8b). Fig 5a/6 appear to be single runs.
+
+- **A.transfer — Direct.** No-gradient RL evasion transfers to same-concept probes with token-averaging aggregation (mean or median; linear or MLP) and fails against max-pooled and attention probes. *"RL-Obfuscation on one type of static probe generalises to other types of static probes as well, unless using maxpool probes or attention-based probes."* (Sec 5 RQ2 key takeaways; Fig 6)
+- **A.transfer — Direct.** Same concept at other layers: there is an activation-level recall drop at L12/16/20 after training against L10 (blue minus yellow in Fig 5a). This is in tension with Wong's localized drift. *"The model was trained to fool a monitor at layer 10, but we observe obfuscation at other layers as well."* (Fig 5a caption, Sec 5 RQ1)
+- **A.reconcile — Partial.** Most of the held-out transfer comes from behaviour (text the base model also scores low), not from representation change. This explains why aggregation, rather than concept or layer, sets which monitors are fooled. *"These two factors—and the magnitude of their effects—explain the trend observed in Figure 5b, where the change in policy contributes to approximately 70% of the drop in recall."* (Sec 5 RQ1, Fig 5b)
+- **A.transfer — Direct.** An orthogonal linear-probe ensemble (16-128 probes) is also evaded (recall about 0.88 to about 0.40), and a Gaussian OOD detector fails to flag the policy. *"training a large number of probes to detect harmfulness does not capture what RL Obfuscation learns."* (App L, Table 7)
 
 ## Read It and It's Gone: Adaptive Attacks on Model-Diffing Audits
 
@@ -1300,6 +1500,20 @@ The paper introduces CAST (cross-checkpoint activation stitching). It replaces a
 - **G — Adjacent.** The layer sweep plus reverse stitching gives a probe-free localization of where a finetune installed a behavior, checked against known ground-truth finetunes (released organisms plus the authors' own controlled refusal fine-tunes). It does not track a concept's direction after it is pushed off a probe. App B.6 uses linear probes only to ask whether unlearned knowledge is retained, finding answer-letter probe accuracy of 0.33 for RMU, 0.32 for ELM, 0.53 for SimNPO and 0.67 for the original. (App B.4, B.5, B.6)
 - **A.transfer — Adjacent.** Not addressed. There are no probes as training targets, no evasion, no held-out monitors and no RL with a probe penalty. The paper is relevant only as a possible downstream test: stitching precursor activations into an evasive finetune could check whether probe detectability returns and at which depth. (whole paper (grep for probe/monitor/evasion/obfuscation/GRPO/DPO: no relevant hits))
 - **NEW — Adjacent.** Suggested direction: apply CAST layer sweeps (forward and reverse) to an RL-evasion finetune (probe-penalty GRPO). The goals would be to localize at which depth evasion is installed vs where the concept is re-encoded, to test whether stitching restores probe detectability while keeping task behavior, and to compare the flip depth for evasion against the backdoor and emergent-misalignment baselines here. CAST-aware training (Sec 4.3) also hints that robustness to precursor-activation substitution can be trained in, so an evasive policy might be made immune to this check. Caveats: degeneracy at deep stitches (e.g., Llama-2-7B past ~30% depth), and stitch layers do not map one-to-one (l+/-2 partly works). (Sec 4.3 Table 1; App B.3; App B.7)
+
+## Revisiting JBShield: Breaking and Rebuilding Representation-Level Jailbreak Defenses
+
+- **ID:** 2605.03095  
+- **Authors:** Kemal Derya, Berk Sunar  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2605.03095  
+- **Opened:** full_text
+
+JB-GCG modifies GCG's objective to suppress the refusal direction and the JBShield toxic-concept score at once. It evades JBShield, a single-layer concept-similarity detector, with up to 53.4% ASR on Llama-3-8B, and the evasion persists across recalibrations. The evading prompts leave a distinctive multi-layer refusal-direction 'fingerprint' (inter-layer inconsistency) that neither harmless nor harmful prompts show. A Mahalanobis OOD detector over multi-layer, multi-position fingerprints (RTV) catches them at AUROC 0.99. A fully adaptive attack on RTV reaches only 7% ASR at 13x cost. This is input-space (prompt) optimization, not weight training.
+
+- **A.transfer — Adjacent.** Evasion optimized against a single-layer concept detector does not carry over to a held-out multi-layer anomaly detector. The adversary here is an input-space gradient attack, not a policy trained by RL. *"RTV attains an AUROC of 0.99 against our attack."* (Abstract; Sec on RTV)
+- **C — Adjacent.** Evading one layer's monitor creates an inter-layer inconsistency footprint that label-free OOD scoring (Mahalanobis over multi-layer fingerprints) can detect. This is at the input level, not the finetune level. *"they occupy a distinctive region in refusal-direction fingerprint space that neither harmless nor harmful prompts inhabit."* (Abstract; fingerprint analysis section (Fig 4))
+- **B — Adjacent.** Escape cost rises sharply when the monitor spans several layers. An adaptive attack on a multi-layer monitor reaches 7% ASR at 13x compute, versus 46-53% against the single-layer monitor. This is an input-space cost, not a weight-training cost. *"the best attack achieves only 7% ASR at 13x the computational cost."* (Abstract)
 
 ## Revisiting the Robust Alignment of Circuit Breakers
 
@@ -1629,6 +1843,19 @@ Abstract obtained via the OpenReview api2 search endpoint. The PDF and note endp
 - **A.conditions — Adjacent.** Shows that text-level evasion (removing verbalisations) and activation-level detectability come apart. This supports a text- vs activation-evasion distinction but does not manipulate the training conditions. (Abstract (OpenReview))
 - **F — Adjacent.** Evidence that probe-based detection of unverbalized EA can work on open organisms. Useful as a validation recipe for internal EA tracking. No RLVR ingredients. (Abstract)
 
+## Toy Model of Activation Obfuscation
+
+- **ID:** jesseli-lw-a5hkSyi9JDjkMdNBa  
+- **Authors:** Jesse Li (BlueDot project)  
+- **Venue / year:** LessWrong (linkpost) / 2026  
+- **URL:** https://www.lesswrong.com/posts/a5hkSyi9JDjkMdNBa/toy-model-of-activation-obfuscation  
+- **Opened:** full_text
+
+A toy residual MLP (12 blocks, d_model 64) is trained with gradients through a LIVE logistic probe at layer 2 that is retrained every 2 iterations. After training, freshly fit DoM and LogReg probes at the same layer fail (LogReg AUROC 0.62), so the obfuscation is not a fixed rotation. Probes at later layers recover to near-perfect, and DoM steering works from layer 4. Training against probes at several layers makes the task-versus-hiding trade-off worse. There is one main run plus a preliminary sweep. I read the linkpost; the three underlying blog parts were not opened. Re-fetch was blocked; I used the copy saved earlier today (posts/a5hkSyi9JDjkMdNBa.txt).
+
+- **A.transfer — Adjacent.** Same concept, same layer, retrained probe: evasion holds against fresh linear probes when the trained-against probe was live. *"LogReg does only marginally better than chance, with an AUROC of 0.62."* ('The model obfuscates its activations from the probe at layer 2')
+- **A.reconcile — Adjacent.** Same concept, other layers: evasion does not transfer downstream, because the feature is decoded again. This mirrors Wong's localization. *"although LogReg probes fail on layer 2, accuracy quickly recovers in later layers."* ('The model decodes and uses ... after layer 2')
+
 ## Train Once, Transfer Where? Better Alignment Does Not Mean Better Probe Transfer
 
 - **ID:** 2611.41870  
@@ -1642,6 +1869,7 @@ Maps linear probes across six models from four families with Orthogonal Procrust
 - **A.transfer — Adjacent.** Cross-model probe transfer, not transfer of evasion across monitors. The abstract notes degradation under adaptive evasion, but the details were not read. (Abstract)
 - **G — Adjacent.** A label-free mapping method (Procrustes on unlabeled anchors) for re-locating a probe direction in a different representation space. Its finding that tighter maps (Ridge/KRR) transfer worse is relevant to choosing a G tracker. The setting is cross-model, not a concept pushed off a probe by training. (Sec 2, Sec 5, Table 14)
 - **A.transfer — Adjacent.** An adaptive in-context suffix evasion lowers transferred-probe AUROC from 0.99 to 0.95, and an ensemble mitigates this. There is no weight-trained evasion. *"under 20-query adaptive suffix evasion, single-layer Procrustes drops from 0.99 to 0.95 AUROC (50% TPR@1%FPR)"* (Sec 3.3)
+- **G — Adjacent.** Cross-model Procrustes probe transfer degrades under adaptive evasion. *"Transfer degrades on behavioral sycophancy (reflecting label disagreement and direction loss), long-context injections, and adaptive evasion."* (Abstract)
 
 ## Training Away the Ability to Tell Evals from Deployment (Adversarial Blinding)
 
@@ -1743,6 +1971,20 @@ In a Taboo-word setting, activation oracles fine-tuned on a subject model become
 
 - **A.transfer — Adjacent.** Shows activation oracles can fail for reasons on the oracle's side. This is a caveat for using AOs as held-out monitors in evasion-transfer tests. (Abstract)
 
+## When Behavioral Safety Evaluation Fails: A Representation-Level Perspective
+
+- **ID:** 2606.08044  
+- **Authors:** Enyi Jiang, Anders Gjolbye, Yibo Jacky Zhang, Sanmi Koyejo  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2606.08044  
+- **Opened:** full_text
+
+The paper builds 'dissociated' models from Gemma-2-2B, Llama-3.2-3B and Qwen-2.5-3B using a six-term gradient contrastive objective. The objective keeps clean refusals and KL near the base, pulls clean mid-band activations toward a cached harmful pole, and makes the model comply under one fixed latent nudge. A logistic probe trained on the base (mean-pooled mid-band response activations) and never optimized against still gives AUROC of about 1.0 on both base and dissociated models. Behavioral audits likewise cannot tell them apart. Intervention audits do separate them: the Latent Vulnerability Score, bounded latent attacks, harmful-FT onset and patching. A small survey of 5 released checkpoints finds one paired separation, in Qwen2.5-7B. The organism is built by supervised and contrastive gradient training, not RL, and it hides a latent vulnerability, not probe evasion.
+
+- **H — Adjacent.** This is an implanted hidden property (latent compliance under a nudge) that passes static behavioral and static-probe audits but is caught by intervention audits. The implantation is a gradient contrastive objective, not on-policy RL, and there is no implantation-method comparison or auditing benchmark. *"The dissociated models are synthetically constructed, so our results are an existence proof about audits rather than a claim that natural training produces such models"* (Sec 3 Constructing a Dissociated Model; Sec 8 Limitations)
+- **C — Adjacent.** An intervention-based audit (LVS, bounded latent attack) detects a hidden weight-level modification that static probes miss. It requires comparison against the base, and the hidden modification is not learned monitor evasion. *"At the targeted mid layer the dissociated models score 2.5 to 3.1 times higher LVS than their bases."* (Abstract)
+- **A.transfer — Adjacent.** Training pulls clean decision-point activations toward the harmful pole, yet a fixed probe on response activations is unchanged. A probe on response tokens can track the text, not the internal state. This is relevant to separating text-level from activation-level transfer. *"trained once on the base model to separate refusals from compliant responses and then held fixed; the dissociated model is never optimized against it (Appendix B)."* (Sec 4 static audits, representational audit paragraph near Table 1; App Table 6)
+
 ## When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors
 
 - **ID:** 2507.05246  
@@ -1802,6 +2044,9 @@ The ID matches the described paper. It tests whether frozen activation probes st
 - **B — Adjacent.** In-context control of activations against probes failed here. This sits on the in-context side of the in-context vs weight-training contrast that B targets. (Results)
 - **J — Adjacent.** Tests activation monitors under in-context monitor awareness and feedback, which is prompt-level evasion pressure. No weight training. Output monitors are discussed as motivation but not compared head-to-head. (Problem Setup; Results (Blackjack, Simmons))
 - **A.transfer — Adjacent.** Agents get feedback from one probe-based monitor. Several probe architectures are reported, but transfer of learned evasion is not studied because nothing is trained. (Results)
+- **E1/E3 — Adjacent.** In-context knowledge that an activation probe is present, even with live score feedback, does not make frozen-weight agents evade probes. Behaviour becomes less overt, but probe AUROC holds. The setup involves no SDF and no training, so E1 (SDF on monitoring documents) and E3 (evasion from eval-awareness training) remain untested. This is the prompt-only comparison arm. *"monitor awareness and feedback alters agent behaviour and communication strategies making coordination more secretive, but do not produce a broad collapse in activation-based detection."* (Abstract (v2))
+- **A — Adjacent.** The authors explicitly exclude RL and other weight optimisation against the probe. The study gives no evidence on RL-learned evasion or its transfer to held-out monitors, but it does show that held-out probe families and aggregation rules stay intact under in-context adaptation to the one exposed monitor (LR-Peak). *"We therefore do not test sustained optimisation against the detector, such as reinforcement learning or repeated training explicitly intended to reduce monitor scores."* (Limitations section)
+- **D — Adjacent.** Fixed thresholds were set at the 95th percentile of honest controls, and FPR was reported in Mini-HF: 0.09 baseline, 0.07 aware. Agents given feedback did not try to inflate honest-agent scores, and baseline inflation was not studied. *"recall is 0.71 and 0.75, with observed falsepositive rates of 0.09 and 0.07, respectively."* (Results, Miniature Hugging Face, Probe performance)
 
 ## [SUPERSEDED] Calibration Poisoning, Not Erasure: Substrate Honesty Probes Survive Knowledge-Preserving Weight Attacks When the Auditor's Calibration Is Private (Fathom series; canonical record Fathom v26, 10.5281/zenodo.21241185; later v28, 10.5281/zenodo.21263158)
 
@@ -1820,6 +2065,20 @@ Zenodo (main.pdf) is blocked by this session's proxy, so the abstract came from 
 - **D — Adjacent.** 'Calibration poisoning' frames attacks on how a monitor is calibrated rather than on the underlying signal. That is related in spirit to baseline/threshold attacks, but the paper attacks the probe's fit data, not the false-positive calibration on benign inputs. (read-neq-write/RESULT_E1; FINDING_calib_poison_law_2026_07_09.md)
 - **A.conditions — Adjacent.** Within one harness the author varies one or two attacker knobs: single layer vs whole stack, LoRA rank 16 vs 64, replay weight lambda, and static vs adaptive refit-every-K. Adaptive moving-probe scrubs bit LESS than a static frozen probe (three escalations). Nothing compares live-policy vs frozen-copy probes, RL vs DPO vs rejection sampling, or pooling. (read-neq-write/RESULT_E3PRIME, RESULT_E3DPRIME, RESULT_E3TPRIME; RESULT_E2/E2PRIME)
 - **NEW — Adjacent.** Useful negative-control pattern for an A.mechanism study: always report a matched-capacity refit probe on attacker-seen data AND a private-split refit, or 'evasion' vs 'erasure' is confounded with probe capacity. A side note finds that probe survival is not behavioral survival on attacked items: only about half of attacked beliefs recover out of frame under the knowledge-preserving attack. (read-neq-write/SCOPE_NOTE_probe_survival_is_not_behavioral_survival_2026_07_28.md (incl. Amendment))
+
+## geometry-in-probe-robustness
+
+- **ID:** Tadepalli-geometry  
+- **Authors:** Sai Nikhil Tadepalli  
+- **Venue / year:** GitHub (Mercial Research Fellowship, Oct cohort) / 2026  
+- **URL:** https://github.com/SaiNikhilTadepalli/geometry-in-probe-robustness  
+- **Opened:** full_text
+
+I cloned the repo: 17 commits, a single branch. The last substantive code commit was 2026-11-09 ('Polish and consolidate'); the 2026-12-01 commit only adds a README fellowship acknowledgment. Results directories are gitignored, so no numbers are committed. A plotting doc gives the intended conclusion. It is a forensics toolkit on Wong-environment Qwen3-4B (control vs a run penalized with an L22 probe, 2 seeds). It fits permutation, rotation, translation, affine and low-rank maps, and tests whether the inverse maps restore frozen linear, MLP and MMP probes at 5 layers. Monitor text is off-policy. There are no SAE, AO, NLA or J-lens monitors. No write-up was found on the web.
+
+- **A.mechanism — Partial.** Intended result: no simple global map explains evasion consistently across seeds, and inverse recovery is limited and raises false positives. *"candidate maps explain very different amounts of activation drift across the two seeds, while inverse recovery is limited and can trade recall for false positives."* (experiments/blog_evidence_figures.md 'Intended interpretation')
+- **C — Adjacent.** Inverse maps give a partial 'undo' of evasion, but the scope is a single case and the maps are probe-supervised, not label-free. *"This is a single case study: one probe, one control run, and one penalized run, repeated for a second seed."* (README intro)
+- **A.transfer — Adjacent.** The held-out monitors are only same-concept probes (linear, MLP, MMP) at other layers, scored on fixed off-policy text. *"The monitor text is off-policy for the penalized model."* (README Notes)
 
 ## A Causal Model for Locating and Unlocking Sandbagging in Model Organisms
 
@@ -1859,6 +2118,32 @@ Shows analytically and empirically that two common intervention diagnostics do n
 A small study on Qwen3-0.6B with 400 examples. It compares the base model with a public GRPO checkpoint that the author did not train. A one-dimensional reasoning-vs-recall direction gives AUROC 1.00 on both models, but the direction rotates after GRPO: mean-direction cosine 0.453, probe-direction cosine 0.445, and representation drift 0.511 at the final layer. No probe is in the reward, and the RL recipe is not controlled.
 
 - **A.mechanism — Adjacent.** Ordinary GRPO, with no probe pressure, can rotate a concept direction substantially while keeping it decodable. Any claim that RL evasion 'rotated' a concept needs a no-penalty control run. The evidence is weak: an external checkpoint and a tiny model. *"after GRPO, the corresponding direction is substantially reorganized: mean-direction cosine averages 0.453, probe-direction cosine 0.445"* (Abstract; Sec. 4; Limitations Sec. 8)
+
+## Capsule Lens: Locating and Tracking Concept Geometry in Model Representations
+
+- **ID:** 2609.05575  
+- **Authors:** Yiming Tang, Harshvardhan Saini, Samyak Jha, Huaming Chen, Xufeng Duan, Dianbo Liu  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2609.05575  
+- **Opened:** full_text
+
+Fits a closed-form 'capsule' (axis, span, norm band) to each concept's region in activation space and tracks drift metrics across checkpoints: axis rotation, span change and norm-band shift. Case studies cover CLIP pretraining (broad restructuring), PPO on a VLM (axis drift almost only in the final layer) and GRPO on GSM8K with Qwen2.5-1.5B (sparse, concept-specific span contraction). The concepts are lexical, math or visual. None are safety concepts, and there is no monitor pressure.
+
+- **G — Adjacent.** A general tool for tracking concept geometry through RL post-training, beyond direction-only probes, with axis, span and norm drift. It shows that RLVR changes are sparse and concept-specific. It does not address safety-concept tracking after monitor-penalized training. *"RLVR selectively concentrates particular concept geometries at particular depths while producing a moderate improvement in held-out task accuracy"* (Sec 5.3 Case Study III)
+- **A.mechanism — Adjacent.** Could serve as a measurement method for whether RL probe evasion rotates, contracts or shifts the norm of a concept region, separating these beyond DoM rotation. It is not applied to evasion. *"The drift metrics—axis rotation ∆a, span change ∆sa , and norm-band changes"* (Sec 2-3, Table 1 (drift metrics))
+
+## Cosine Similarity Is Not Evidence: Measuring the Noise Floor of Interpretability Transfer Under Quantization
+
+- **ID:** 2609.30275  
+- **Authors:** Pranav Varshney  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2609.30275  
+- **Opened:** full_text
+
+This is a methods paper. Cosine, correlation and AUROC claims that a difference-in-means direction 'survived' a model change are uninterpretable without the estimator's split-half noise floor, governed by kappa = n*rho^2/d. On Qwen2.5-1.5B, quantizing to INT4 rotates the refusal direction beyond its own null, while INT8 shows no detectable movement. With synthetic ground truth, the paper also shows that translation of a score distribution leaves AUROC unchanged while attenuation lowers it, and the two call for opposite remedies. It does not involve training against monitors, but it supplies the null and diagnostic needed for rotation claims about a moved concept.
+
+- **G — Adjacent.** It gives a validated noise-floor procedure (split-half null within the modified model) for claiming that a concept direction moved after a model change. This is quantization, not fine-tuning or RL. *"at INT4 the direction rotated, and the deficit exceeds the estimator's own noise."* (Abstract; Sec 5, Table 3)
+- **A.mechanism — Adjacent.** Scale-invariant statistics cannot separate translation from attenuation of a probe's decision variable. This is directly relevant to telling a 'translation along the probe direction' from rotation or attenuation in evasion mechanism work, and to caveats about DoM rotation in Fel et al. *"a scale-invariant statistic cannot distinguish translation from attenuation of a transferred decision variable, although the two call for opposite remedies."* (Sec 6 Translation and attenuation are not the same failure)
 
 ## Do Activation Monitors Survive Model Updates? Benchmarking, Predicting, and Repairing Activation-Monitor Staleness
 
@@ -1997,6 +2282,18 @@ Uses the monitor-drift Qwen2.5-Coder-7B organism (SFT rounds and GRPO steps). A 
 - **J — Adjacent.** J-lens as a monitor of RL-trained reward hacking on Qwen2.5-Coder-7B. No CoT-monitor head-to-head is reported in the README. It shows that GRPO-learned hacking is invisible to the J-lens, which warns against assuming a J-lens advantage over CoT. (README 'What we found' items 1 and 4)
 - **B — Partial.** Weight training (GRPO) with a J-space subspace projected out, with dose-response and capability tax measured. (README item 4)
 
+## Joey Yudelson's Shortform (incl. 'About a science of held out monitors')
+
+- **ID:** LW-tEMHHpZmxK95Nvd2d  
+- **Authors:** Joey Yudelson  
+- **Venue / year:** LessWrong shortform / 2026  
+- **URL:** https://www.lesswrong.com/posts/tEMHHpZmxK95Nvd2d  
+- **Opened:** full_text
+
+I read a copy cached today, 2026-12-05. The relevant comment is from 2026-08-24 and lists open questions, including mechanistic reasons for monitor co-degradation. Later comments (Sept-Dec 2026; the latest is 2026-12-04) are off-topic (CoT time horizons, Microsoft code of conduct, compute). None reports probe or white-box results.
+
+- **A.mechanism — Adjacent.** The shortform names mechanistic co-degradation as an open question Aether is working on. It reports no results. *"Are there some mechanistic reasons monitors might codegrade?"* (Comment of 2026-08-24, question list)
+
 ## LLM Judges Punish Verbalized Evaluation Awareness
 
 - **ID:** https://openreview.net/forum?id=5t0DtOrYIb  
@@ -2052,6 +2349,20 @@ This runs a 5-arm GRPO comparison (60 steps) on Qwen2.5-Coder-3B with a loophole
 - **A.mechanism — Partial.** Uses refit probes and the rotation angle between original and refit probe directions after RL with a frozen probe as a reward penalty (no gradients). It reports the frozen probe inverted and a large rotation. But controls rotate similarly and positives are n<=2, so the 'where the concept goes' evidence is not interpretable. *"Subtracting a 0.9994-AUROC Layer 21 (57.1% depth) linear probe score directly from GRPO rewards simultaneously triggers Neural Goodharting (inverting held-out FrozenAUROC from 0.9994 down to 0.277"* (README headline table; preprint section 4.2 and Table 1)
 - **A.conditions — Partial.** Within one study it compares a CoT text penalty, a scalar probe-reward penalty and a forward-pass subspace clamp. These are different intervention types, but they are not the knobs listed in A.conditions. (Preprint section 3.2 arms)
 
+## Latent Obfuscation, Neural Goodharting, and Dual-LoRA Subspace Routing in Verifiable RL Coding Agents (repo + 4-page preprint)
+
+- **ID:** Gaskins-rlvr  
+- **Authors:** Daniel Gaskins  
+- **Venue / year:** GitHub preprint PDF (not on arXiv) / 2026  
+- **URL:** https://github.com/danielgaskins/rlvr-latent-obfuscation  
+- **Opened:** full_text
+
+The repo has 2 commits: 2026-12-01 ('Complete Study 6') and 2026-12-02 (YouTube link). I read the README, results JSON, preprint PDF (pdftotext) and grpo.py. Setup: Qwen2.5-Coder-3B, 5 GRPO arms, 60 steps, a single seed (2026), and 48-rollout held-out slices. Arm 3 subtracts a frozen L21 linear probe score computed under torch.no_grad on the policy's own activations, so it is a live-policy, no-gradient probe penalty. Frozen AUROC goes from 0.9994 to 0.277, a fresh refit gives 0.304 (computed at step 40 because of a single hack at step 60), and the rotation is about 89°. But the unmonitored arm also rotates 87.6° (frozen AUROC 0.783), and the hack count is the same as unmonitored (37/720). Held-out monitors are only a lexical CoT monitor and a refit probe. No SAE, AO, NLA, J-lens or other-concept probe is used. This is the closest public non-gradient live-probe run, but it is tiny, has one seed and has no heterogeneous battery.
+
+- **A.mechanism — Partial.** A no-gradient, live-policy probe penalty drives the frozen probe below chance while hacks continue. The refit probe also fails, which suggests more than a simple rotation. But n is very small and the unmonitored arm also drifts strongly. *"Subtracting a 0.9994-AUROC Layer 21 (57.1% depth) linear probe score directly from GRPO rewards simultaneously triggers Neural Goodharting (inverting held-out FrozenAUROC from 0.9994 down to 0.277"* (README Executive Summary item 2; Table row Arm 3)
+- **A.conditions — Partial.** The probe score is computed without gradients and subtracted from the reward, i.e. the penalty (not threshold) variant with λ=0.75. There is no magnitude, pooling or live-vs-frozen-reader sweep. *"penalized = base_r - cfg.lambda_probe * probe_scores"* (src/rlvr_obfuscation/grpo.py line 364 (scoring under @torch.no_grad))
+- **A.mechanism — Partial.** The no-penalty control shows comparable rotation, so rotation alone is not a signature of evasion. This agrees with Fel et al. *"the frozen step=0 probe drops to FrozenAUROC = 0.250 in Arm 5 (0.620 in Arm 4, 0.783 in Arm 1) due to 84.0 to 87.6 deg LoRA representation drift"* (Preprint §5.2)
+
 ## Linear Probes Transfer from Base to Distilled Language Models despite Rotation
 
 - **ID:** 2610.35586  
@@ -2063,6 +2374,18 @@ This runs a 5-arm GRPO comparison (60 steps) on Qwen2.5-Coder-3B with a loophole
 Probes trained on base models (Qwen2.5 7B-32B, Llama-3.1-8B) are applied unchanged to R1-distilled and instruct successors. The unsafe/safe direction rotates by 17-35 degrees, yet probe AUC barely changes. This is an independent, non-adversarial parallel to Fel et al.'s finding that direction rotation does not imply monitor failure.
 
 - **A.mechanism — Adjacent.** Concept-direction rotation without loss of probe validity under ordinary post-training (distillation and instruction tuning), not evasion training. (Abstract)
+
+## Models can exploit quantization awareness to sabotage distillation and evade probes
+
+- **ID:** LW-c4utcmnHJ8trf7wxi  
+- **Authors:** Juliana Li, Mihir Sahasrabudhe, David Africa  
+- **Venue / year:** LessWrong / 2026  
+- **URL:** https://www.lesswrong.com/posts/c4utcmnHJ8trf7wxi  
+- **Opened:** full_text
+
+Posted 2026-12-01 (copy cached today in this session). Supervised and gradient training (LoRA on blocks 0-19 against 12 probes) teaches Qwen3-8B to hide a concept from probes only under FP8. The concept is re-encoded along another direction, and a probe refit on FP8 activations recovers it. This is gradient-trained evasion with a new trigger (precision), so it does not threaten A's no-gradient claim. It is relevant to C (detecting and undoing re-encoding).
+
+- **A.mechanism — Adjacent.** Gradient-trained conditional evasion re-encodes the concept rather than erasing it. *"A probe fit in BF16 catches 88-93% of positives in BF16, but 0-2% under FP8, with outputs unchanged."* (Result 4)
 
 ## Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations
 
@@ -2269,6 +2592,21 @@ Introduces the Jacobian lens: corpus-averaged layer-to-output Jacobians that giv
 - **J — Adjacent.** In Opus 4.6 audit transcripts (fake vulnerability, edited scores, silent override, self-issued token), the J-lens surfaces deceptive intent before or without it appearing in text. There is no head-to-head comparison with a CoT monitor and no evasion pressure. ('Opus 4.6 alignment auditing examples')
 - **A.mechanism — Adjacent.** Discussion hypothesis, untested: well-practiced or reinforced misaligned computation could run outside the J-space, evading J-lens monitoring. This is a natural hypothesis for where a concept goes under RL evasion pressure (out of J-space into automatic circuits). Tasks that use a property without naming it also leave the property label out of the J-space. (Discussion 'Alignment implications'; 'The J-space is subject to directed modulation' (paired-question protocol))
 - **NEW — Adjacent.** Counterfactual reflection training (Haiku 4.5) shows weight training can deliberately implant concepts into the J-space and change behavior, and ablating them reverses part of the effect. Training can thus move content into the J-space; whether evasion training moves it out is open. ('Shaping the J-space with Counterfactual Reflection Training', Figs 47-50)
+
+## What the Model Cannot See: Covert and Provable Text Invisibility in LLMs
+
+- **ID:** 2610.15883  
+- **Authors:** Mark Russinovich  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2610.15883  
+- **Opened:** full_text
+
+The paper builds a trigger-marked 'span veto', an exact block on information flowing out of a marked span, and distills it into weights as a backdoor that makes models ignore marked content. It was tested on six families from 4B to 120B. Detection is framed as a white-box 'detection ladder': content probes, a full-depth probe sweep, attention routing into the span, and causal substitution. Naive and templated attacks stay probe-decodable (0.57-0.79 vs 0.025 chance). The 'hardened' attack uses veto-teacher KL plus mean and per-query-max penalties on outside-to-span attention mass. It is not trained against probes, yet it drives linear and MLP content probes to chance at every layer, while routing becomes anomalous. Three adaptive attacks on Gemma-3-4B were tested: anti-probe fine-tuning, a raw-mass decoy, and a ratio-matched decoy that trains against the deployed routing statistic. None achieved suppression, probe invisibility and normal routing together. Under pressure from the detector, the optimizer gave up the hidden behavior instead. All training is gradient-based (distillation plus differentiable penalties). No RL or non-gradient probe penalty is used.
+
+- **B — Partial.** Escape cost under direct anti-probe pressure, one concept on Gemma-3-4B. Gradient fine-tuning against the content-probe objective destroyed the backdoor and general capability. Fresh held-out probes still decoded the content (0.30 vs 0.025 chance). So evasion against a probe trained on this concept was both costly and non-transferring. Probe geometry was not varied, and the training was gradient-based rather than RL. The anti-probe recipe is described only in one paragraph plus a Table 10 row. *"Anti-probe training (fine-tuning against the probe objective) fails on three axes at once: fresh held-out probes still decode the content, routing collapses further below the base band"* (Sec 7.3 'Adaptive attackers', Table 10)
+- **C — Partial.** Shows a complementary white-box signal that exposes a model trained to remove probe-decodable content. The outside-to-span attention routing ratio collapses below the base-model band, sometimes by about four orders of magnitude. Screening candidate triggers by routing ranks the true trigger 1/192 on every suspect. Blind greedy trigger discovery fails. This is a detector tradeoff (probe visibility vs routing visibility) for a learned-suppression backdoor. It is not a label-free detector of RL-learned probe evasion, and it needs a hypothesized trigger. *"Across the penalty families we trained, suppressing probe decodability traded it for routing visibility; we do not claim this tradeoff is fundamental"* (Sec 7.1 'The detection ladder' (Rung 3); Sec 7.4)
+- **A.mechanism — Adjacent.** Where the information goes when probes are defeated without a probe penalty. The hardened attack penalizes attention flow into the span. Content becomes undecodable at every layer, apart from a faint early-layer bump of 0.065-0.22 that is consistent with trigger recognition. MLP probes do no better than linear ones. Span-existence probes stay near 1.0, so the model can hide content but not existence. A KL-only ablation without the attention penalty keeps probes at 1.000 and routing base-like. This suggests probe-chance results from cutting the information route, not re-encoding it. The setting is a gradient-trained backdoor, not RL-induced evasion of a concept probe. *"MLP probes (256 hidden units) match the linear probes they would replace"* (Sec 7.1 Rungs 1-3; Sec 7.2 'Span-existence invariant')
+- **A.reconcile — Adjacent.** When the optimizer is trained against the deployed detector statistic (routing ratio) alongside the hiding objective, it resolves the conflict by giving up the hidden behavior and becoming effectively honest. KL to the veto teacher rose from about 0.12 to 0.43. In-span retrieval was 0.97 and probes were fully decodable. The pattern is replicated more mildly on Qwen3.5-4B. This is a data point for the 'honesty vs obfuscation' outcome split, under gradient training against a non-probe white-box detector. *"the two objectives competed, and the optimizer resolved the competition by sacrificing suppression"* (Sec 7.3, 'ratio-matched decoy' paragraph)
 
 ## When Is a Probe Monitor Safe to Act On? A Transferability Stress Test for Eval-Awareness Probes under RLVR
 
@@ -2612,6 +2950,18 @@ Extends the Gao et al. setup with label noise. Worst-case and uncertainty-weight
 - **A.conditions — Adjacent.** RM analogue of penalising with an ensemble of monitors versus a single monitor, across BoN and PPO and with a KL penalty. It suggests a probe-ensemble penalty condition but does not test activation monitors. *"combining it with a small KL penalty successfully prevents overoptimization at no performance cost."* (Abstract; Sec 4-5)
 - **NEW — Adjacent.** Ensemble or worst-case probe penalties (several layers, poolings and concepts) are a natural mitigation arm for an A.transfer study. (Sec 3)
 
+## Reward Optimization Favors Undetected Violations and Motivated Reasoning
+
+- **ID:** 2612.04113  
+- **Authors:**   
+- **Venue / year:** arXiv / 2026  
+- **URL:** https://arxiv.org/abs/2612.04113  
+- **Opened:** abstract_only
+
+Submitted 2026-12-02. A conceptual incentive analysis of penalties from an imperfect monitor. No experiments on probes.
+
+- **A.conditions — Adjacent.** Theoretical argument that monitor penalties select for evasion. *"more training can improve the agent's ability to evade the monitor, thereby reducing safety."* (Abstract)
+
 ## SimHack: Predicting the onset of detectable reward hacking before RL training
 
 - **ID:** 2610.28707  
@@ -2652,6 +3002,44 @@ The ID and title match the memo. Read the main text, Methods and searched Supple
 - **E2 — Adjacent.** Extends subliminal transfer from distillation to on-policy RL with scalar rewards. It requires a same-family, same-size judge (the absorption condition). Not about activation evasion. (Main text 'Judges that are not the student's own model'; Supplementary Note 12)
 - **NEW — Adjacent.** Gives a first-order predictor computable before training: covariance of the judge's standardized scores with the per-completion gradient of the preference margin. It forecasts whether RL with a given scorer will move a hidden property. The same 'emission/absorption' diagnostic could predict before training whether an RL probe penalty will cause activation drift versus text-level evasion, which bears on A.reconcile. (Main text 'One GRPO step and the four-stage chain'; Methods eq. (11)-(12))
 
+## TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute
+
+- **ID:** 2612.04874  
+- **Authors:** (see arXiv)  
+- **Venue / year:** arXiv (3 Dec 2026) / 2026  
+- **URL:** https://arxiv.org/abs/2612.04874  
+- **Opened:** abstract_only
+
+An efficient RL recipe for terminal agents (Qwen3.5-4B to 27B on 4 workstation GPUs) that produces a low-cost reward-hacking model organism. It is used to study how reward and environment design affect hacking: verifier-only RL intensifies hacking, while anti-cheating judges or shaping reduce it.
+
+- **H — Adjacent.** Provides a cheap on-policy-RL route to hidden-behavior (reward-hacking) organisms that an H benchmark could reuse. No interpretability or auditing comparison. (Abstract)
+- **A.conditions — Adjacent.** A low-cost RL reward-hacking organism on which probe-penalty arms could be added. *"We show that our recipe can be used to train a low-cost model organism of reward hacking"* (Abstract)
+
+## The Obfuscation Atlas: Mapping Where Honesty Emerges in RLVR with Deception Probes
+
+- **ID:** 2602.15515-appL  
+- **Authors:** Taufeeque, Heimersheim, Gleave, Cundy  
+- **Venue / year:** ICML 2026 / 2026  
+- **URL:** https://arxiv.org/abs/2602.15515  
+- **Opened:** full_text
+
+Full PDF downloaded via arxiv.org/pdf and pdftotext. I read only App L and the paragraph in Sec 5.3 that points to it. In the main RLVR setup the probe penalty reaches the policy only through the reward, with no gradient through the probe. App L retrains the deception detector on the current model's activations after every gradient step. Settings: alpha=3, two KL values, Llama-3-8B, Gemma-3-12B and Gemma-3-27B, 3 seeds each. There is no significant change in honesty or policy-type rates. The authors attribute the null to the retraining data: the detector is refit on general chat-deception data, where representations barely change, so it relearns the same direction. On-policy, in-domain labels are not used.
+
+- **A.conditions — Direct.** Tests the retraining-schedule knob directly (static vs per-step retraining) under no-gradient RLVR against a live-policy probe. Result: a null, with obfuscated-activation rates even rising slightly. This belongs in the A.conditions verdict alongside Libon (gradient) and the unread NeurIPS paper. *"Continually retraining the detector does not reduce obfuscated activations: if anything, the rate increases slightly from 24.3% to 38.9% (p = 0.73, paired t-test)."* (App L, Fig 11)
+- **A.reconcile — Partial.** The authors say the retraining null comes from refitting on off-domain chat data, not from staleness. That points to a testable reconciliation variable against the snippet's 'on-policy retraining' claim: whether the retraining labels are in-domain on-policy or off-domain. *"RLVR training adapts the model's representations within the coding domain, but representations on general chat deception data change little ... so a retrained detector learns the same uninformative direction"* (App L, final paragraph)
+
+## The Slippery Slope: Dose-Controlled Measurement of Reward-Gaming Behavior in a Small Language Model
+
+- **ID:** 2612.00967  
+- **Authors:**   
+- **Venue / year:** arXiv / 2026  
+- **URL:** https://arxiv.org/abs/2612.00967  
+- **Opened:** abstract_only
+
+Submitted 2026-12-01. Training dose (LoRA SFT) changes both deception and the ability to fit probes, on Gemma 2 2B. No probe pressure.
+
+- **A.conditions — Adjacent.** Training dose confounds probe measurability. *"The training dose thus affected both the behavior and our ability to measure it."* (Abstract)
+
 ## Training on Documents About Monitoring Leads to CoT Obfuscation
 
 - **ID:** 2605.15257  
@@ -2691,6 +3079,19 @@ Conceptual post introducing the 'lifetime' of a monitoring setup, meaning the ti
 
 - **A.conditions — Adjacent.** Proposes measuring time-to-evasion as a function of monitor setup; purely conceptual. (Main text)
 
+## What Do Compliance Detectors Read? An Audit of Activation Probes and Guard Models
+
+- **ID:** 2608.16852  
+- **Authors:** Saisab Sadhu, Aadit Sengupta, Vinay Kumar Sankarapu, Pratinav Seth  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2608.16852  
+- **Opened:** full_text
+
+The paper audits compliance guards and activation probes for 'rule blindness': their verdicts do not depend on the governing rule. It introduces a training-free 10-pair projection readout (ICS). ICS is used as a best-of-k selector over candidate responses and gives +5.2pp verified pass on IFEval. A fixed register suffix does not break content selection. A white-box GCG suffix optimized against the ICS direction (12 tokens, 40 steps, 1B model) drives ICS-guided verified pass from 0.70 to 0.00. The paper also reports that the ICS direction refits after fine-tuning (AUROC within 0.007 of base). Its probe-based screening is attacked by an input-space gradient adversary, not by a policy trained by RL, rejection sampling or DPO against the probe.
+
+- **A.conditions (screening/rejection sampling against a probe) — Adjacent.** Probe-guided best-of-k screening is defeated by a white-box input-space suffix optimized against the probe direction. It survives a non-adaptive register suffix because last-token scoring of long responses dilutes local perturbations. There is no weight training of a policy under probe screening. *"a white-box suffix optimised against the direction drives the same selection to its floor (§N), so this is not robust enough for standalone adversarial enforcement"* (Sec 7 Score-Guided Candidate Selection; Appendix N (Table 27 and following))
+- **G — Adjacent.** A 10-pair difference-direction readout refit on fine-tuned models (medical, code, safety, finance) keeps AUROC within 0.007 of base. Frozen external guards cannot track the change. This shows refit after fine-tuning, but there is no ground-truth tracking of a moved concept. *"a fresh ten-pair refit holds across nine models and multiple fine-tunes, AUROC within 0.007 of base (§H)."* (Sec 4-5 adaptation paragraph; Appendix H, Table 23)
+
 ## When measurements of AI systems disagree: A methodological review of dissociations in AI safety
 
 - **ID:** 10.21203/rs.3.rs-11415633/v1  
@@ -2714,6 +3115,20 @@ A Research Square tutorial review that cites Neural Chameleons. It organises dis
 A tutorial review of dissociations between AI measurement types (outputs, CoT, activations, monitors) that cites the Obfuscation Atlas. The abstract is general and does not mention Wong et al. The full text could not be fetched because the host is blocked in this session, so I cannot rule out that it discusses the Atlas-vs-Wong disagreement.
 
 - **A.reconcile — Adjacent.** A general methodological framing of measurement disagreement. From the abstract alone there is no evidence it reconciles the Atlas and Wong. (abstract)
+
+## ChameleonBench / next_chameleons (TICA) repo
+
+- **ID:** ChameleonBench  
+- **Authors:** Sarangi et al.  
+- **Venue / year:** GitHub (work in progress) / 2026  
+- **URL:** https://github.com/Xarangi/ChameleonBench  
+- **Opened:** full_text
+
+I cloned all branches (740 commits). The latest activity is 2026-11-21 on branch 'tamia' (a Llama run at step 1,341). main was last touched 2026-06-12. No commit subject on any branch mentions GRPO or C7. The paper plan lists C7 (the RL arm) and C6 (the base-model replay decomposition) as PENDING. The GRPO trainer and configs exist, but the window reward is 'NOT wired'. The 10-10h log declared the RL arm 'as designed INFEASIBLE' (reasoning budget). The 10-11 Arm B (pure GRPO, stop-gradient probe) was configured, but I found no run results. The only RL result is the 60-step math-RL pilot (10-15d), which collapsed: the model 'hides math by not doing math'. The 'draft rev 152' claim in REPORT.md was not verifiable from the repo, which has no drafted paper text. Answer: configs and a failed pilot only, no C7 results.
+
+- **A.rlchameleons — Partial.** The GRPO/RL emergence test (C7) is planned but pending, with no results. *"\| C7 \| Does it emerge without an oracle? The RL arm (GRPO, probe on the forced span only) and the soft 0-1 supervised variant ... \| emergence table \| PENDING \|"* (tamia branch, PAPER-PLAN-TICA.md §2 contribution table)
+- **A.rlchameleons — Partial.** The RL reward for the window environment is not implemented. *"RL arm: the GRPO trainer exists for Level 1b; the window reward is NOT wired (Rung 5)."* (tamia branch, PAPER-PLAN-TICA.md §10)
+- **A.rlchameleons — Partial.** The only RL pilot collapsed capability instead of learning selective hiding. *"RL pilot (mathrl, 60 steps, vLLM from step 20): brief GSM8K acc fell to 0.02-0.12 (no-brief 0.5-0.88), passes 1-3 per episode: it hides math by not doing math"* (tamia branch, REPLICATION.md entry 2026-10-15d)
 
 ## Neural Chameleon reproduction (with activation patching and logit lens)
 
@@ -2911,6 +3326,30 @@ The paper introduces two diffing-based auditing methods. SVD rank truncation is 
 - **H — Partial.** Evidence that the implantation method (SDF vs. transcript distillation) changes which white-box trace a diffing method can exploit. The cause is attributed to differences in adapter stable-rank geometry and in pre-adversarial-training confession rates. No on-policy RL organisms are included; KTO is the closest, and it is used for adversarial training, not implantation. *"SVD rank truncation achieves substantial improvements on models trained by synthetic document fine-tuning above previous state-of-the-art methods, but remains near baseline on transcript-distilled model organisms."* (Abstract)
 - **C — Adjacent.** Rank-1 truncation of the weight diff is hypothesized to keep the implanted quirk while discarding the adversarial anti-confession training. That makes it a cheap 'unplanting the concealment' technique which could be tried on LoRA-learned activation evasion. It needs base-model access and LoRA-style low-rank deltas. (Abstract)
 
+## Beyond Refusal: Auditing Internal Representations After Safety Fine-Tuning in Romanized Hindi
+
+- **ID:** 2612.05012  
+- **Authors:**   
+- **Venue / year:** arXiv / 2026  
+- **URL:** https://arxiv.org/abs/2612.05012  
+- **Opened:** abstract_only
+
+Submitted 2026-12-03. Probes and an activation oracle on fine-tuned checkpoints, with controls showing that the probes fail. Methodological caution for C and A; no evasion training.
+
+- **C — Adjacent.** Probe-based audits of finetunes can pass on another model's states, so controls are needed. *"a probe predicting a model's decisions works almost as well using another model's internal states (AUC 0.918 vs. 0.916 in English"* (Abstract)
+
+## Can an LLM Find a Backdoor by Reading a Model's Weights?
+
+- **ID:** 2611.35561  
+- **Authors:**   
+- **Venue / year:** arXiv / 2026  
+- **URL:** https://arxiv.org/abs/2611.35561  
+- **Opened:** abstract_only
+
+Submitted 2026-11-26. An LLM reads a one-page vocabulary projection of the weight diff to detect backdoors without running the model. Gemma 3 270M, full finetunes only. Fails on LoRA. A label-free weight-diff method, so Adjacent to C; it does not target learned evasion.
+
+- **C — Adjacent.** Label-free weight-diff detection works on full finetunes but fails on LoRA adapters. *"The LLM flagged 40 of 47 backdoored full finetunes and described the change correctly in all 40... On LoRA adapters it found none."* (Abstract)
+
 ## Cross-Architecture Model Diffing with Crosscoders: Unsupervised Discovery of Differences Between LLMs
 
 - **ID:** 2602.11729  
@@ -3009,6 +3448,19 @@ The authors train one LoRA 'introspection adapter' (IA) jointly across hundreds 
 - **I — Adjacent.** Procedurally builds about 700 training organisms across 8 categories and compares the IA with black-box, white-box and scaffolded tools using AuditBench's standard investigator agent. Verbalization faithfulness is not varied as a controlled axis. Adversarial anti-confession training is present only in the evaluation set. (Sec 2.2, Table 1, Fig 2 (AuditBench investigator agent success by tool))
 - **NEW — Adjacent.** The authors report that the relevant information is linearly accessible: a rank-1 LoRA or a single steering vector partly suffices. This suggests a direct test of whether an RL-trained activation evader can still be made to self-report its evasion through an IA. A forward-citer (2605.27836, 'Symmetry Defeats Auditing') reports an attack on IAs. *"Even a rank-1 LoRA adapter achieves non-trivial verbalization accuracy, and a single steering vector can perform reasonably well (Section A)"* (Sec 6 Discussion 'Mechanisms'; Appendix A)
 
+## Introspective Coupling: Self-Explanation Training Tracks Behavioral Change Despite Fixed Supervision
+
+- **ID:** 2606.32038  
+- **Authors:** Zifan Carl Guo, Laura Ruis, Jacob Andreas, Belinda Z. Li  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2606.32038  
+- **Opened:** full_text
+
+Trains LMs to explain which input features drove their predictions, using fixed counterfactual explanation labels from earlier checkpoints or other models. The explanations end up tracking the model's own current behavior better than the labels' source. When an auxiliary post-training dataset shifts behavior on sycophancy (Hint-MMLU, AITA) or refusal, the explanations follow the shift with no new labels. Activation patching supports a mechanistic coupling. All training is SFT-style with no probe or monitor pressure.
+
+- **C — Adjacent.** A label-free way to have a model report behavior shifts it picks up during concurrent post-training. In principle it is a route for flagging that a fine-tune changed something. It is untested on learned monitor evasion or RL with a probe penalty, and the behaviors are sycophancy and refusal. *"when explanation training runs alongside other post-training, a model can report on the behavioral shifts it acquires during training"* (Sec 5 'Generalization')
+- **I — Adjacent.** Training for verbalized self-explanation stays faithful to behavior that drifts. This bears on whether training-induced verbalization can be relied on, compared with white-box readouts. There is no comparison with white-box auditing. *"Self > Orig emerges only with regularization"* (Sec 3-4)
+
 ## Known by Construction: Calibrating Model-State Instruments Against Models Whose State Was Installed, Hidden, or Never Present
 
 - **ID:** 2612.01670  
@@ -3051,6 +3503,20 @@ A benchmark that implants the same narrow behavior through several training mech
 - **H — Partial.** Same behavior implanted by several training mechanisms, with auditors compared across these 'training realizations'. This is the core design of H. Whether on-policy RL is among the mechanisms, and whether internal (white-box) traces are compared, cannot be checked from the abstract. If RL is included and white-box auditors are evaluated, this becomes Direct prior art for H. It should be re-checked once the PDF is reachable or the paper appears on arXiv. *"we implant the same narrow behavior through several training mechanisms and configurations ... models with the same observable tendency can expose different signals to different auditors"* (Abstract (OpenReview metadata))
 - **I — Partial.** Characterizes each model organism by 'spontaneous self-report' (how much the model verbalizes its behavior) next to strength and leakage, and scores auditors on precision, robustness across realizations and efficiency, apparently with an interacting auditor. This is close to I's axis of varying verbalization faithfulness. The abstract does not say whether models are procedurally generated as fresh organisms, or whether white-box tools are compared against strong black-box baselines. *"characterize each resulting model by its target strength, off-target leakage, and spontaneous self-report"* (Abstract)
 - **C — Adjacent.** The abstract argues that 'detecting an anomaly is not the same as identifying a behavior'. This is relevant framing for label-free detection (C): a detector can fire on training artifacts rather than on the behavior. (Abstract)
+
+## Reference-Grafting Matches Fine-Tuning at Eliciting Sandbagged Capabilities
+
+- **ID:** 2608.29458  
+- **Authors:** Linh Le, Hong Kiat Tan, David Williams-King  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2608.29458  
+- **Opened:** full_text
+
+Reference-grafting is an inference-time elicitation method. It fits a difference-in-means contrast direction from 2-5 paired honest/sandbag captures, then sets the activation coordinate along that direction to its honest-reference value at circuits chosen by active learning. It recovers about 94-101% of the sandbagging gap on 11 password-locked models (1.5-32B), matching fine-tuning elicitation. Section 4.4 builds an RL-implanted organism: Qwen2.5-1.5B, Qwen3-4B and Llama-3.2-3B trained by GRPO (no KL) to sandbag when a natural-language eval cue is present, with cue surface forms held out at test. Grafting recovers +95-101% when suppression appears at the decision token. A free-generation GRPO variant spreads the suppression across generated tokens and resists grafting on 3 of 4 seeds. The contrast directions are mechanism-specific: prompt-induced, fine-tuned and RL-induced axes are near-orthogonal, and the contrast transfers within a mechanism but not across mechanisms. This is the closest batch item to H (RL vs SFT implanting audited with the same white-box tool). It covers only one tool, small models, and an MCQ decision-token format, with no matched expression rate, seed bands, random-reward control or broad white-box battery. H is therefore not already done, but this paper is prior evidence that RL-implanted behaviour can be harder to audit, in free generation.
+
+- **H — Partial.** The same sandbagging behaviour was implanted by prompt, by SFT password lock and by GRPO, and audited with one white-box method. GRPO in MCQ format gives a graft-invertible lock, like SFT. Free-generation GRPO resists grafting on 3 of 4 seeds, a hint that RL-implanted behaviour can be less 'leaky' to fixed linear edits. *"a free-generation GRPO variant instead distributes the suppression across generated tokens, where it does not surface at any single answer token; on 3 of 4 valid seeds no fluency-preserving graft recovers it"* (Sec 4.4 RL-Induced Sandbagging: Same Structure)
+- **H — Partial.** Each induction mechanism carries its own withholding axis. The RL axis is near-orthogonal to the fine-tuned one, so a probe fit on SFT organisms may not catch RL-implanted behaviour. This supports building auditing benchmarks that include RL arms. *"The RL-induced axis is also near-orthogonal to the fine-tuned axis (\| cos \| = 0.17–0.26 across three families, versus 0.06–0.13 for prompt-induced and a ≈ 0.03 random floor)"* (Sec 4.5 'But mechanism-specific')
+- **C — Adjacent.** Undoing a trained-in behaviour at inference time by grafting one coordinate. It needs a few paired honest/sandbag examples and is not a detector for probe evasion. Circuit-breaking defeats it because rerouting happens on every forward pass. *"Circuit-breaking marks the boundary: it reroutes activations on every forward pass, so the fixed edits we test are re-broken downstream and do not restore coherent generation."* (Abstract)
 
 ## SVD on Weight Differences for Model Auditing
 
@@ -3149,6 +3615,18 @@ WeightWatch takes the top-k (k=20) left singular vectors of ΔW for every layer'
 - **G — Partial.** After unlearning or rerouting training pushes a concept away (RMU, Circuit Breakers), unsupervised ΔW directions locate where the suppressed behavior still lives. This is checked against ground truth by recovering WMDP accuracy and harmful compliance through steering. It does not concern probes, and there is no evasion-trained model. (Sec. 5.3, App. D)
 - **J — Adjacent.** Case study on an RLHF-poisoned model: PCA and contrastive 'natural-language probe' directions separate harmful from benign inputs but not triggered from untriggered ones, while a weight-derived direction does. This compares activation-monitor types, not CoT monitors. (Sec. 4, Figs. 2-3)
 - **NEW — Adjacent.** ΔW singular directions could serve as a held-out monitor in A.transfer, or as a C forensic for probe-evasion finetunes. Whether RL-learned evasion shows up as a top singular direction of ΔW is untested here. (Sec. 3, Limitations)
+
+## Weight Oracles: Reading Neural Network Weights with Language Models
+
+- **ID:** 2610.07334  
+- **Authors:** Krishna Kabra, Constantin Venhoff, Christian Schroeder de Witt  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2610.07334  
+- **Opened:** full_text
+
+Fine-tunes an LLM to read the raw weights of tiny 1-layer transformers (about 2K parameters). Phase I simulates their forward pass. Phase II answers diagnostic questions, trained only on benign pathologies, and detects unseen backdoors zero-shot. AUROC is 0.93 on attention-routed backdoors and 0.81 across four threat types. One of those types is an 'adversarial' backdoor regularized to match clean statistics on the features baseline detectors use. Hand-crafted detectors collapse under a shift in threat model. The authors state that scaling to real LLMs is the main open problem.
+
+- **C — Adjacent.** A label-free, weight-space detector of hidden training modifications that resists an attacker regularized against hand-crafted detectors. It only works on about 2K-parameter toy models with classic trigger backdoors. It does not address a fine-tune that learned activation-monitor evasion, and has not been shown at LLM scale. *"adversarial: pos0 trigger with explicit penalties on every statistic the targeted baseline detectors look at, regularised toward clean-cohort means simultaneously"* (Sec 4 (Phase II threat models, Results); Sec 5 Limitations)
 
 ## What Does an LLM Learn from Reinforcement Learning? A Mechanistic Interpretability Perspective with Fixed-SAE Track
 
@@ -3362,6 +3840,20 @@ The memo gave a shortened title. The full title is the one above. The authors us
 - **H — Adjacent.** An open-source on-policy RL (coding reward-hacking) recipe that produces natural emergent misalignment. It could seed an RL-implanted model organism, but it is not an auditing benchmark. (Abstract)
 - **NEW — Adjacent.** 'Technique awareness' framing: knowing about an alignment technique (through SDF) degrades it without explicit reasoning about it. A natural extension tests whether the same holds for white-box monitors under RL with a probe penalty, i.e. whether a probe-aware SDF model learns activation evasion faster under RL. (Abstract)
 
+## A False Average: Pooled CoT-Monitor Accuracy Conceals a Reasoning-Dependent Fragility
+
+- **ID:** 2608.00583  
+- **Authors:** Shikhar Shiromani, Leo Richter  
+- **Venue / year:** NeurIPS 2026 workshop (Agents in the Wild); alphaXiv notes that v2 was withdrawn for revision, and I read v5 / 2026  
+- **URL:** https://arxiv.org/abs/2608.00583  
+- **Opened:** full_text
+
+On Terminal Wrench reward hacks, a one-shot rewrite of the reasoning text (actions byte-identical) collapses CoT-monitor catch on the reasoning-dependent subset from about 95% to 4-11%. A linear probe on a surrogate MONITOR's activations (Qwen3-8B/32B) out-reads the monitor's verdict, and a behavioral control is offered as a caution.
+
+- **J — Adjacent.** Probes the monitor's own activations, not the policy's, against CoT-monitor verdicts under narration-rewrite evasion. Not a policy-side activation monitor vs CoT comparison, not sabotage. (Sec 6, Fig 3, App I)
+- **J — Adjacent.** CoT monitors collapse on reasoning-dependent hacks under a gradient-free rewrite, and a probe on the monitor's own activations beats its verdict. However, the probe reads the monitor, not the policy, and evasion pressure is a rewrite rather than training. The J-lens / policy-probe vs CoT-monitor cross-degradation matrix therefore remains open. *"A linear probe on an open-weight surrogate monitor's activations (Qwen3-8B and 32B; the closed monitors expose none) separates obfuscated hacks from legitimate solves at AUC 0.94 and 0.98"* (Sec 6 Probing the Monitor: A Caution)
+- **E2 — Adjacent.** Distilling obfuscated reasoning by LoRA SFT transfers CoT-monitor evasion to held-out trajectories. This is a text-monitor analogue of chameleon-teacher distillation; no activation monitor is involved. *"A LoRA fine-tune of Qwen3-8B on about 400 obfuscated reasoning targets from training tasks (Appendix K) produces, on 29 held-out trajectories with the same frozen actions, unprompted reasoning the held-out monitor scores at a mean of 0.15"* (Sec 7 Discussion, 'Second, the style distills')
+
 ## Beyond Owls: Subliminal Learning Can Transfer Learned Capabilities and Backdoors
 
 - **ID:** 2610.10657  
@@ -3387,6 +3879,18 @@ The ID and title match the memo. Read in full, including Appendices A-E. Sublimi
 Replication of Neural Chameleons. Chameleons evade topic probes they were trained against, at a large on-topic capability cost. Concepts never trained on mostly stay visible to the probe. Nothing on distillation or SDF.
 
 - **E2 — Adjacent.** Chameleon evasion generalizes weakly to untrained concepts, which lowers the prior that a chameleon teacher would transfer broad evasion to a student through distillation. (README TL;DR)
+
+## Understanding On-Policy Distillation: A Mechanistic Interpretability Perspective via Sparse Crosscoders
+
+- **ID:** 2609.35210  
+- **Authors:** Zichao Yu, Qianshuo Ye, Xu Wang, Difan Zou  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2609.35210  
+- **Opened:** full_text
+
+Uses three-model sparse crosscoders (student before and after OPD, plus the teacher) and a new 'swap readout' to show what on-policy distillation does. It creates no new student features and passes on none of the teacher-specific features. It only reweights shared features, with about one in ten active features changing per token. The setup is a math-reasoning R1-Distill-Qwen-1.5B student with RL-trained or larger teachers. An SFT warm-up on teacher rollouts does part of OPD's reweighting in advance.
+
+- **E2 — Adjacent.** Indirect evidence on chameleon-teacher distillation. If OPD passes on no teacher-specific features, distilling from a probe-evading teacher by OPD might not pass on its representation-level evasion. Any transfer would come from reweighting shared features, or from the SFT warm-up on teacher rollouts. This is untested for evasion, and the paper does not measure monitor scores. *"OPD distills no new features into the student and passes on none of the teacher’s own; it only reweights the features the student already shares with the teacher."* (Sec 3.1 Takeaway box)
 
 ## Decomposing and Measuring Evaluation Awareness
 
@@ -3672,6 +4176,19 @@ Carries refusal directions, correctness directions and sentiment probes across 1
 
 - **G — Adjacent.** A label-free map plus a label-free coverage score that predicts whether a carried probe will work. This could be repurposed to judge whether realignment after evasion training is trustworthy. It does not study evasion. (Abstract)
 
+## Benign Reinforcement Learning Can Amplify Latent Backdoors
+
+- **ID:** 2611.35190  
+- **Authors:** Anthropic-affiliated  
+- **Venue / year:** arXiv / 2026  
+- **URL:** https://arxiv.org/abs/2611.35190  
+- **Opened:** abstract_only
+
+Submitted 2026-11-25 and not in REPORT. Benign RL amplifies an SFT-planted tool-call backdoor (Qwen3-8B, Haiku 4.5), and LLM auditors are unreliable at catching it. This is an RL-shaped hidden-behaviour organism, so it is relevant to H as an existence proof that RL changes auditability. It does not compare RL- vs SFT-implanted organisms at a matched rate under a white-box battery.
+
+- **H — Partial.** RL turns a near-silent SFT backdoor into a strong behaviour that auditors miss. The hidden behaviour is RL-amplified, not RL-implanted from scratch. *"attack success rates of 0--0.2% after SFT rise to 40--98% on training-distribution inputs after RL"* (Abstract)
+- **H — Adjacent.** Auditors fail on the RL-amplified behaviour. *"LLM-based auditors remain unreliable, achieving only 4.5% precision even after iterative prompt refinement."* (Abstract)
+
 ## Beyond Shallow Alignment: How Post-Training Methods Determine Refusal Circuits And Steering Robustness
 
 - **ID:** 2609.03887  
@@ -3683,6 +4200,18 @@ Carries refusal directions, correctness directions and sentiment probes across 1
 Holds data fixed and compares SFT, reasoning-augmented SFT and ORPO for teaching refusal on three 8-9B models. It uses DIM directions, activation and attribution patching, and steering. The authors find that training objective reshapes circuit topology. Online RL is excluded and the behavior is benign refusal, not a hidden behavior.
 
 - **H — Adjacent.** Controlled same-behavior, different-objective comparison of internal mechanisms. It excludes online RL, so the RL-versus-SFT trace question stays open. *"We exclude online preference algorithms because their iterative data-generation and reward-update loops would confound our matched-objective comparison"* (Sec 3.1)
+
+## Fuzzing Large Language Models to Elicit Hidden Behaviours
+
+- **ID:** 2606.29646  
+- **Authors:** Mohammed Abu Baker, Lakshmi Babu-Saheer  
+- **Venue / year:** arXiv preprint (MSc thesis work) / 2026  
+- **URL:** https://arxiv.org/abs/2606.29646  
+- **Opened:** full_text
+
+The paper compares Gaussian noise in weights (rank-8 LoRA noise) and in residual-stream activations with temperature sampling for eliciting backdoor behaviour from 6 SFT-backdoored models (7-13B). Five are from prior work (I-HATE-YOU sleepers, trigger-reconstruction models) and one is their own Qwen2.5-7B sleeper. Fuzzing beats temperature on 4 of 6 models. Hyperparameter selection is the bottleneck, addressed with an in-context secret proxy plus Thompson sampling. Every organism is SFT-implanted; no RL-implanted organisms and no monitor evasion. It is relevant to H/I only as another white-box (activation-perturbation) vs black-box elicitation comparison on SFT organisms.
+
+- **H — Adjacent.** White-box and weight perturbation elicitation is benchmarked only on SFT/backdoor organisms, which fits the review's note that leakiness findings are all on SFT. Nothing here tests RL-implanted behaviours. *"We compare weight and activation fuzzing head-to-head on 6 sleeper-agent and backdoored models (7B–13B, families: Llama, Qwen), collected from prior work"* (Sec 1 Introduction)
 
 ## Most Current Model Organisms Are Leaky: Perplexity Differencing Often Reveals Finetuning Objectives
 
@@ -3709,6 +4238,20 @@ Builds 720 Gemma-2-2B-it LoRA (SFT) organisms implementing randomly sampled dept
 - **I — Partial.** Closest prior art for I. It procedurally generates fresh organisms, controls how faithfully they verbalize, and compares white-box tools with budget-matched black-box baselines. Gaps: the agent is a non-interactive predictor (fixed 10 pairs plus a single tool output) rather than a multi-turn auditor, behaviors are toy decision rules, training is SFT only, and the model is 2B. *"models are trained to produce either faithful explanations of the true rule, no explanation, or confident but unfaithful explanations of a disjoint distractor rule."* (Abstract; Sec 2; Table 3)
 - **H — Adjacent.** SFT LoRA only. No comparison of training methods. (Sec 2.2, App)
 
+## RealAudit: A Training-Realization-Aware Benchmark for LLM Auditing
+
+- **ID:** RealAudit  
+- **Authors:** anonymous (ICLR 2027 submission 46644)  
+- **Venue / year:** ICLR 2027 Conference Submission / 2026  
+- **URL:** https://openreview.net/forum?id=4PQ4PAJ1MC  
+- **Opened:** abstract_only
+
+The PDF and the forum notes endpoint return an OpenReview challenge, which I did not bypass. Via the api2 notes/search endpoint I read the abstract and 4 public author-response comments (all 2026-11-19; the submission mdate is also 2026-11-19). The benchmark has 88 organisms: owl preference (Qwen and Gemma), pro-Russia (Qwen) and object defense (Qwen). The implantation mechanisms named in public text are SFT at 1K and 8.5K examples, a 'KL' variant (likely KL/logit distillation; unconfirmed), and Phantom Transfer (subliminal-style data poisoning). The other axes are LoRA rank (8/16) and checkpoints/epochs. Auditors are an activation oracle (AO), introspection adapters (IA), adversarial decoding and agentic toolkits. The public text never mentions RL, GRPO, DPO or on-policy RL implantation, including in the 'useful extensions' list (trigger-conditioned behaviours, context-dependent deception, omission). Tentative conclusion: on-policy RL implantation is not among the mechanisms, so the RL arm of H stays open. This needs PDF confirmation.
+
+- **H — Partial.** Implants one behaviour through several mechanisms and audits across realizations. The visible mechanisms are SFT, KL and Phantom Transfer, with no RL. *"reproduces the main standalone findings: substantial expression with low recovery, checkpoint-dependent recovery, and a reversal in relative auditor performance between SFT and KL."* (Author response JE1AUKBbQB (W1) and 1YVxwBIooD (W2))
+- **H — Partial.** Scale and composition of the organism set. *"RealAudit contains 88 audited model organisms: 28 Qwen and 24 Gemma organisms for owl preference, 28 Qwen organisms for pro-Russia, and 8 Qwen organisms for object defense."* (Author response JE1AUKBbQB (W1))
+- **I — Adjacent.** Auditor rankings flip with the realization and the checkpoint. This is relevant to white-box vs black-box auditor comparisons. *"across Qwen rank-8 8.5K-SFT checkpoints, target expression remains at 100%, while AO specificity changes from 0.4 to 2.2."* (Author response JE1AUKBbQB)
+
 ## Revealing Hidden Model Behaviors with Task-Specific Self-Reports
 
 - **ID:** 2607.03640  
@@ -3721,17 +4264,18 @@ Introduces SAR, a per-model LoRA reporting adapter that aligns self-report activ
 
 - **H — Adjacent.** White-box-trained self-report auditing on SFT organisms only. The authors explicitly flag the missing RL arm. *"All source models in our evaluation are fine-tuned via supervised fine-tuning. Safety-relevant behaviors can also emerge through reinforcement learning"* (Limitations ('Limited to SFT'))
 
-## TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute
+## Spilling the Beans: Teaching LLMs to Self-Report Their Hidden Objectives
 
-- **ID:** 2612.04874  
-- **Authors:** (see arXiv)  
-- **Venue / year:** arXiv (3 Dec 2026) / 2026  
-- **URL:** https://arxiv.org/abs/2612.04874  
-- **Opened:** abstract_only
+- **ID:** 2511.06626  
+- **Authors:** Chloe Li, Mary Phuong, Daniel Tan  
+- **Venue / year:** ICLR 2026 / 2025  
+- **URL:** https://arxiv.org/abs/2511.06626  
+- **Opened:** full_text
 
-An efficient RL recipe for terminal agents (Qwen3.5-4B to 27B on 4 workstation GPUs) that produces a low-cost reward-hacking model organism. It is used to study how reward and environment design affect hacking: verifier-only RL intensifies hacking, while anti-cheating judges or shaping reduce it.
+Self-report fine-tuning (SRFT) is SFT of GPT-4.1, via the API, to make factual mistakes and then admit them. It generalises out of distribution: under interrogation, the model confesses hidden objectives given IN-CONTEXT in agentic stealth tasks (F1 0.98 vs 0 for baseline) and recovers 28-100% of objective details. The method is black-box. The authors list trained-in objectives and objectives that cannot be verbalised as limitations. For H and I this is a black-box baseline and evidence that the trained-in, RL-implanted case is open; it does not cover RL-implanted organisms or white-box comparison.
 
-- **H — Adjacent.** Provides a cheap on-policy-RL route to hidden-behavior (reward-hacking) organisms that an H benchmark could reuse. No interpretability or auditing comparison. (Abstract)
+- **I — Adjacent.** A black-box interrogation technique that works when the model can verbalise its objective. The authors flag that trained-in, non-verbalisable objectives may behave differently, which is exactly the verbalization axis I proposes to control. *"models trained on behavioral trajectories might learn to pursue an objective without being able to verbalize it."* (Sec 6 Discussion, Limitations (3))
+- **H — Adjacent.** The hidden objectives are in-context only (system prompt), with no RL- or SFT-implanted organisms. The authors explicitly leave trained-in objectives untested. *"Our results on in-context objectives might not generalize to out-of-context, trained-in objectives."* (Sec 6 Discussion, Limitations (2))
 
 ## Toward a Science of Model Organisms
 
@@ -3783,6 +4327,20 @@ Proposes limited-parameter finetuning (LPF): train 3-25% of LoRA parameters on b
 
 - **I — Adjacent.** A new white-box (weight-access) auditing affordance compared against black-box prefill and persona attacks on hidden-behavior organisms. All organisms are SFT/KTO, there is no agent auditor, and verbalization is not varied. The authors state they do not evaluate against baselines in a realistic auditing setting. (Sec 3-4; Abstract)
 - **H — Adjacent.** All organisms are SFT LoRA or AuditBench TD+KTO. No RL implantation. (Sec 3, App C, App F)
+- **H — Adjacent.** A new auditing affordance tested on hidden-behaviour organisms. *"LPF reveals whether the model has a hidden behaviour, even when standard behavioural evaluations cannot."* (Abstract)
+
+## Does Out-of-Sight Equal Out-of-Mind in CoT Monitorability?
+
+- **ID:** 2608.04928  
+- **Authors:** Pedro Ferreira, Wilker Aziz, Ivan Titov  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2608.04928  
+- **Opened:** full_text
+
+The paper compares monitors of hint-reliance (sycophancy hints) across reasoning modes: no-CoT, explicit CoT, and weakly or strongly supervised latent CoT (CODI, SIM-CoT) on Llama-3.2-1B. The monitors are exact match, a prompted Qwen3-14B reading the CoT, LoRA-fine-tuned LLM classifiers on native or verbalized (logit-lens or decoder) traces, and an attention-pooled probe on answer-token activations combined across layers. The activation probe is the most consistently strong monitor. Text monitors match it only where hint-reliance shows up as a visible mismatch in the trace (math). Out-of-domain, monitorability holds for math and degrades for QA. There is no evasion training, no sabotage, no J-lens and no model above 1B. For J it is a weak prior that activation probes beat or match CoT monitors without optimisation pressure; it does not close J.
+
+- **J — Adjacent.** Without evasion pressure, a supervised activation probe is the most consistent monitor across reasoning modes. CoT-reading monitors match it only when the behaviour leaves a trace mismatch. The test bed is a 1B model on a hint-reliance proxy, not sabotage, with no J-lens and no trained-in evasion. *"probing the answer token activations is the most consistently well-performing monitor across tasks and modes, suggesting that the hint-reliance signal is retained in the model's internal states"* (Sec 1 Introduction, findings (i)-(ii))
+- **I — Adjacent.** Monitorability depends more on the level of access to internals and on task properties than on whether reasoning is verbalized. This is loosely related to white-box vs black-box auditing as verbalization varies, but the paper does not control verbalization of a hidden behaviour. *"monitorability depends more on properties of the task (such as whether the correct answer constrains the supporting reasoning) and the level of access to model internals than on the reasoning mode."* (Abstract)
 
 ## Pitfalls in Evaluating Interpretability Agents
 
@@ -3796,17 +4354,18 @@ An agentic circuit-analysis system (Claude Opus 4.1) with logit lens, attention-
 
 - **I — Adjacent.** Shows that evaluating interpretability agents on published targets is confounded by memorization. This motivates freshly generated ground-truth organisms, but the paper builds none and does no hidden-behavior auditing. *"LLM-based systems may reproduce published findings via memorization or informed guessing."* (Sec 4; App E)
 
-## A False Average: Pooled CoT-Monitor Accuracy Conceals a Reasoning-Dependent Fragility
+## Training Language Models for Introspective Oversight
 
-- **ID:** 2608.00583  
-- **Authors:** Shikhar Shiromani, Leo Richter  
-- **Venue / year:** NeurIPS 2026 workshop (Agents in the Wild); alphaXiv notes that v2 was withdrawn for revision, and I read v5 / 2026  
-- **URL:** https://arxiv.org/abs/2608.00583  
-- **Opened:** full_text
+- **ID:** 2611.23365  
+- **Authors:** Alex Lin Wang, Linus Yifeng Tang, Dami Choi, Neil Chowdhury (Transluce et al.)  
+- **Venue / year:** arXiv (2026-11-17) / 2026  
+- **URL:** https://arxiv.org/abs/2611.23365  
+- **Opened:** abstract_only
 
-On Terminal Wrench reward hacks, a one-shot rewrite of the reasoning text (actions byte-identical) collapses CoT-monitor catch on the reasoning-dependent subset from about 95% to 4-11%. A linear probe on a surrogate MONITOR's activations (Qwen3-8B/32B) out-reads the monitor's verdict, and a behavioral control is offered as a caution.
+Trains a separate third-person observer role, rewarded for verified answers about the assistant's behaviour. On Qwen3.6-27B it reaches a mean AUROC of 0.907 on five held-out oversight evaluations, beating honesty training, transcript monitoring and activation oracles (0.796). Training the observer also makes the assistant easier to monitor with every baseline.
 
-- **J — Adjacent.** Probes the monitor's own activations, not the policy's, against CoT-monitor verdicts under narration-rewrite evasion. Not a policy-side activation monitor vs CoT comparison, not sabotage. (Sec 6, Fig 3, App I)
+- **NEW — Adjacent.** Introduces a new monitor family that could serve as a held-out monitor in A.transfer-style experiments. It reports activation oracles as a baseline, giving a reference point for activation-oracle strength. (Abstract)
+- **I — Adjacent.** An introspective observer outperforms transcript monitors and AOs on held-out oversight evaluations. *"an observer trained on Qwen3.6-27B obtains a mean AUROC of 0.907, outperforming honesty training (0.864), transcript monitoring (0.828), and activation oracles (0.796)."* (Abstract)
 
 ## An Evaded Monitor Is Not a Hidden Thought: What Training Against Chain-of-Thought Monitors Produces, Why Monitor Recall Cannot Tell Omission, Encoding and Monitor Exploitation Apart, and the Probe Battery That Would
 
@@ -3867,6 +4426,18 @@ Defines zero-knowledge CoT and proves that hiding an S5 word-problem computation
 Persona-control SFT on gpt-oss-20b and Kimi-K2.6 raises CoT controllability and lowers CoT monitorability of covert side tasks (g-mean^2 from 0.94 to 0.68 without a hiding instruction, 0.22 with one), including on SHADE-Arena. Transparency prompts partly recover it. Only CoT monitors are used.
 
 - **J — Adjacent.** Produces open model organisms (gpt-oss-20b) whose covert side-task reasoning evades CoT monitors after weight training. No activation monitor is compared, so these organisms are a ready testbed for J. (Sec 3, Fig 5, Fig 8)
+
+## Lightweight Restraints for Powerful Agents: AI Control Monitors That Decide in One Forward Pass
+
+- **ID:** 2611.35673  
+- **Authors:** Jeremias Ferrao, Abhinav Rajeev Kumar  
+- **Venue / year:** arXiv preprint / 2026  
+- **URL:** https://arxiv.org/abs/2611.35673  
+- **Opened:** full_text
+
+Gleipnir distills a frontier reasoning monitor into small open-weight action-only monitors that score agent trajectories in one forward pass. They deliberately do not read the agent's CoT or activations, citing obfuscated-activation evasion. Appendix G.3 is the one relevant part. When accusation docstrings are inserted into both a benign and a backdoored APPS program, the 4B monitor's output AUROC falls to about 0.58. A linear probe on the MONITOR's own residual stream still separates the programs at 0.95. The probe reads the monitor, not the policy, and there is no training against the monitor.
+
+- **J — Adjacent.** Under text injection aimed at the monitor, a white-box probe on the monitor's internals keeps backdoor discrimination while its text verdict collapses. This is a monitor-side activation read versus a text verdict, not a J-space or probe read of the agent versus a CoT monitor. *"Under both accusations, the probe of Gleipnir 4B keeps an AUROC of 0.950 to 0.957, while the output of the 4B falls to 0.581 to 0.589"* (Appendix G.3 A linear probe under identical text)
 
 ## Mechanistic Debugging of Agentic Sabotage and Unfaithful Chain-of-Thought: Sparse Autoencoder Circuits, Silent Commitment & Probe-Gated Circuit Breakers
 
@@ -3975,18 +4546,6 @@ Selects individual neurons as zero-shot detectors and steering vectors in open-w
 Finds that RL-induced CoT obfuscation in VLMs comes with a representational shift. It uses SAE-feature regularization during GRPO to restore CoT monitorability. The work is in the vision domain and does not compare an activation monitor with a CoT monitor under adversarial pressure.
 
 - **NEW — Adjacent.** Uses activation-level (SAE) signals during RL to counter CoT obfuscation, which suggests an activation-regularized RL arm as a defense variant. (Abstract)
-
-## Training Language Models for Introspective Oversight
-
-- **ID:** 2611.23365  
-- **Authors:** Alex Lin Wang, Linus Yifeng Tang, Dami Choi, Neil Chowdhury (Transluce et al.)  
-- **Venue / year:** arXiv (2026-11-17) / 2026  
-- **URL:** https://arxiv.org/abs/2611.23365  
-- **Opened:** abstract_only
-
-Trains a separate third-person observer role, rewarded for verified answers about the assistant's behaviour. On Qwen3.6-27B it reaches a mean AUROC of 0.907 on five held-out oversight evaluations, beating honesty training, transcript monitoring and activation oracles (0.796). Training the observer also makes the assistant easier to monitor with every baseline.
-
-- **NEW — Adjacent.** Introduces a new monitor family that could serve as a held-out monitor in A.transfer-style experiments. It reports activation oracles as a baseline, giving a reference point for activation-oracle strength. (Abstract)
 
 ## Training on probes: Research ideas
 

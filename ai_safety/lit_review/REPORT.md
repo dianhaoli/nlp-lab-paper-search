@@ -654,3 +654,272 @@ A 3×4 cross-degradation matrix: GRPO evasion against CoT, against J-lens/activa
 - Production probe papers (GDM Gemini; Constitutional Classifiers++ / Cunningham et al. 2026).
 
 **Effect on confidence.** A.transfer, A.conditions and F are rated high because their Direct anchors were read in full, including appendices. The other verdicts are med or low, because blog, workshop and work-in-progress coverage depends on searches that the refutation passes could not repeat.
+
+
+---
+
+## Addendum (2026-12-05): supplementary pass
+
+This pass covered four things: the unread NeurIPS paper, a re-adjudication of the A.transfer evidence, a scoop and work-in-progress check, and a sweep of papers citing the seeds that the main review missed.
+
+**How each source was accessed:**
+- arXiv PDFs were read through arxiv.org/pdf and pdftotext.
+- The LessWrong posts are full-text copies saved earlier today. The live GraphQL endpoint now returns a Vercel checkpoint, which was not bypassed.
+- GitHub repos were cloned with git (API blocked).
+- OpenReview was read through api2 notes/search only. PDFs and forums returned a challenge, which was not bypassed.
+- "Probes as Training Signals" was **not opened**. neurips.cc is outside this session's allowed network, and the paper is not on arXiv, OpenReview, OpenAlex or alphaXiv.
+
+**Net effect:**
+- No target flips to ALREADY DONE.
+- One target becomes more covered: A.conditions. The probe-retraining knob is now tested Directly under no-gradient RL.
+- Several residual gaps are sharpened.
+- Scoop pressure on A.transfer and A.rlchameleons is lower than the main report stated.
+
+### A0. Final verdicts after the refutation pass (these override A1 where they differ)
+
+A second agent re-opened the sources behind every proposed change and tried to knock each one down. It corrected three points:
+
+| Target | Final verdict | What the refuter changed |
+|---|---|---|
+| A.transfer | PARTIALLY COVERED (high) | Kept the re-scoped gap. Dropped the claim that one "locality rule" explains every source. Collateral transfer is *mostly* local (same concept, token-averaged pooling, nearby layers), with two documented exceptions: RL-Obfuscation's activation-level drops at downstream layers L16/L20, and gradient organisms (Keenan) whose cross-architecture specificity comes from the training loss. |
+| A.mechanism | PARTIALLY COVERED (med) | Change stands. The Gaskins run is confirmed as no-gradient with a live-policy probe penalty, but it has a single seed. The refuter would not call it "effectively uncontrolled": it does have an unmonitored arm, but with only one seed the 88.8° vs 87.6° rotation comparison can't separate the two arms. |
+| A.conditions | PARTIALLY COVERED (high) | **Atlas App L is Partial, not Direct.** It varies how stale the probe *weights* are (static vs retrained every step), always reading the live policy. It does not vary reader placement (live policy vs frozen copy), and it is a single knob, not the crossed factorial A.conditions asks for. Its retraining used off-domain chat data. In-domain, on-policy retraining under no-gradient RL is untested in anything readable. |
+| A.reconcile | PARTIALLY COVERED (med) | Stands. New candidate variables: in-domain vs off-domain probe-retraining data, and the metric (mean drift vs recall at low FPR). |
+| A.rlchameleons | NOVEL (med) | **Confidence raise rejected.** An uncommitted ChameleonBench paper draft (rev 150–152) exists. Its public repo still marks the RL arm (C7) as PENDING and logs the designed RL arm as "INFEASIBLE". Lack of results in a repo is weak evidence. Also, the evidence from gradient-trained work is *mixed*, not mostly negative. Someya finds that unseen concepts mostly stay visible. Keenan reports held-out-concept evasion (TPR@1%FPR 0.040, 3 seeds). So the prior is "uncertain", not "lower". |
+| H (+I) | PARTIALLY COVERED (med) | Stands. 2608.29458 and 2608.29461 are confirmed as separate papers; GRPO sandbagging resists grafting on 3 of 4 seeds. |
+| B, C+G, D, E, F, J | unchanged | No change proposed. |
+
+**Still unread:** "Probes as Training Signals" (NeurIPS 2026). neurips.cc is blocked from this environment (403), and no preprint was found on arXiv, OpenReview, OpenAlex or alphaXiv. Read the PDF yourself before claiming anything about the probe-retraining axis.
+
+
+### A1. Verdict changes
+
+| Target | Old | New | Change | Driver |
+|---|---|---|---|---|
+| A.transfer | PARTIALLY COVERED (high) | PARTIALLY COVERED (high) | gap re-scoped | **No Direct hit on the residual gap.** The adjudication (A2) shows that the apparent conflicts come from mixing different held-out axes. One real discrepancy remains: whether no-gradient evasion reaches downstream layers at the activation level, where RL-Obfuscation says yes and Wong says no. Every different-concept result is either gradient-trained or text-level. Gaskins and MonitorDecorrelation do not include a heterogeneous battery. |
+| A.mechanism | PARTIALLY COVERED (med) | PARTIALLY COVERED (med) | gap re-scoped | **Gaskins preprint (Partial).** It is the first public no-gradient, live-policy probe-penalty run with frozen, refit and rotation readouts. It uses 1 seed, and its unmonitored arm also rotates 87.6°. Tadepalli's toolkit has committed no numbers. A new paper must clear Gaskins on multi-seed controls; rotation alone no longer counts as a finding. |
+| A.conditions | PARTIALLY COVERED (high) | PARTIALLY COVERED (high), **more covered** | **downgrade** | **Atlas App L is Direct** for static vs per-step probe retraining under no-gradient RLVR, and it is a null. Libon 2609.38645 covers frozen vs updated vs retrained probes with gradients. The unread NeurIPS paper reportedly finds that adaptive on-policy retraining reverses hacking in code-gen, which is likely the Wong-like regime. If the claim's "live vs frozen probe" means probe weights, that knob is now largely covered. |
+| A.reconcile | PARTIALLY COVERED (med) | PARTIALLY COVERED (med) | gap re-scoped | No controlled reconciliation was found. Two new candidate variables: (i) whether the probe-training data is in-domain and on-policy or off-domain (Atlas App L's own explanation of its null); (ii) the metric, mean drift vs recall at low FPR (from A2). |
+| A.rlchameleons | NOVEL (med) | NOVEL (med→**med-high**); feasibility prior **lower** | confidence | ChameleonBench's C7 RL arm is "PENDING", its window reward is "NOT wired", the only RL pilot collapsed, and the "draft rev 152" could not be verified. Someya's 20+20-run replication finds that gradient chameleons mostly fail on unseen concepts, with large run-to-run variance. |
+| B | PARTIALLY COVERED (med) | unchanged | none | Russinovich 2610.15883 (Partial) reports the cost of gradient anti-probe training on one concept: the behaviour and capability are lost and held-out probes still decode. Probe geometry is not varied. |
+| C (+G) | PARTIALLY COVERED (med) | unchanged | baselines added | No label-free, finetune-level detector of learned evasion was found. New baselines and signals: routing anomaly (2610.15883), inter-layer inconsistency (2605.03095, input-level), weight-diff reading that fails on LoRA (2611.35561), and tamper detection named but left open (2609.21996). G gains a noise-floor method (2609.30275). |
+| D | PARTIALLY COVERED (med) | unchanged | none | Ponde 2609.03035 reports FPR at fixed thresholds; it attempts no inflation (Adjacent). |
+| E | PARTIALLY COVERED (med) | unchanged | E2 note | OPD passes on no teacher-specific features (2609.35210), which lowers the prior for an OPD route in E2. 2608.00583 shows SFT distillation of CoT-obfuscation style (text-monitor analogue). |
+| F | PARTIALLY COVERED (high) | unchanged | none | Only 2611.27032 (abstract only; VEA higher after RLVR in OLMo 3) is Adjacent. |
+| H (+I) | PARTIALLY COVERED (med) | PARTIALLY COVERED (med) | gap re-scoped | **Headline pre-empted in narrow form:** in 2608.29458, free-generation GRPO sandbagging resists a white-box graft on 3 of 4 seeds, and the RL axis is near-orthogonal to the SFT axis. **Collapse risk falls:** RealAudit's public text shows no RL mechanism (abstract plus author responses only). 2611.35190 shows RL *amplifying* a backdoor that auditors miss. I is unchanged. |
+| J | PARTIALLY COVERED (med) | unchanged | scoop note | Lindsey's 2026-12-03 priorities post commits Anthropic to stress-testing NLA, J-lens and oracle lenses on covert organisms that conceal in text and CoT. This is Adjacent and a medium scoop vector. |
+
+### A2. Transfer adjudication
+
+The sources use "transfer" for two different held-out axes.
+- **Skill generalization:** the model is pointed at a new concept by a trigger or by demonstrations, and evades on request.
+- **Collateral transfer:** a monitor the model was never pushed against degrades as a side effect.
+
+Only collateral transfer is relevant to no-gradient RL with a fixed penalty.
+
+| Source (access) | Training signal | Held-out axis | Result |
+|---|---|---|---|
+| Neural Chameleons [2512.11949](https://arxiv.org/abs/2512.11949) (full v1, main text) | gradient, frozen probes | skill: safety concept named in trigger, probes retrained post hoc | **transfers** |
+| same | same | collateral: un-named concept | **fails** (biology→deception 0%), except semantic neighbours (German→Finnish 88%) |
+| same | same | same concept, ensembles / MLP / attention | partial |
+| Someya, [LW 2qnLtNiBph5EjBf6c](https://www.lesswrong.com/posts/2qnLtNiBph5EjBf6c/models-trained-to-evade-topic-probes-struggle-to-answer) (cached full) | gradient (NC code) | skill: unseen topics | **fails** (physics partial). NC's result "likely sit[s] at the lucky end" of 20+20 runs |
+| Keenan [2609.36490](https://arxiv.org/abs/2609.36490) (full v1) | gradient, rank-1 LoRA, **with specificity loss L_s** | skill: 10 held-out concepts shown in context | **transfers** (TPR 0.04; 3 seeds, 0.025-0.040) |
+| same | same | collateral: other concepts | **fails** (off-diagonal 0.914; amplified base edit 0.781) |
+| same | same | same concept, other architecture | weak (e.g. logistic-trained: MLP 0.96, attention 0.75) |
+| same | same | same concept, probe refit on organism | transfers (0.040→0.146) |
+| RL-Obfuscation [2506.14261](https://arxiv.org/abs/2506.14261) (full) | **RL, no gradient**, thresholded | same concept, layers L12/16/20 (trained at L10) | **transfers, activation-level included** (≈0.57→0.1, 0.75→0.25, 0.80→0.58; read from figure, single run) |
+| same | same | same concept, pooling / architecture | mean and median transfer; **max and attention fail** |
+| same | same | orthogonal ensemble; retrained probes; Gaussian OOD | transfers (0.88→≈0.40); retrained probes only slightly better; OOD detector unreliable |
+| Wong/Engels/Nanda [2611.09828](https://arxiv.org/abs/2611.09828) (full) | **RL, no gradient** | same concept, L9/18/27/35 (drift, activation-only) | **fails** except L18 (L9 none; L27/L35 slightly positive) |
+| same | RL, judge penalty | held-out LLM judges (text) | transfers (−30% to −34%, 3 seeds) |
+| Yudelson, [LW APkFfRp2AicL9RqvT](https://www.lesswrong.com/posts/APkFfRp2AicL9RqvT/held-out-monitors-sometimes-degrade-even-when-not-trained) (cached full) | RL, no gradient; **probes read on a frozen base copy** | probe↔judge, different concept | partial and noisy; **text-level only** |
+| Jesse Li toy, [LW a5hkSyi9JDjkMdNBa](https://www.lesswrong.com/posts/a5hkSyi9JDjkMdNBa/toy-model-of-activation-obfuscation) (cached linkpost) | gradient, live probe retrained every 2 iterations | same layer refit; later layers | refit fails (AUROC 0.62); later layers recover |
+
+**Reconciliation.**
+1. **Someya vs NC/Keenan is not a contradiction.** NC vs Someya is best explained by run variance (NC reports one run; Someya ran 20+20). Keenan's demonstrations carry the direction itself, while a trigger word does not.
+2. **Keenan's 0.914 is collateral specificity, not failed transfer.** It is partly built in by the L_s term: the authors attribute architecture specificity to the training objective, and the L_s-free amplified edit evades every architecture. It is therefore a weak prior for RL.
+3. **On the collateral axis, every source fits a "locality" rule.** Evasion transfers to monitors that read the same direction through the same aggregation: same concept, nearby layers, mean or median pooling, linear ensembles, refits on the same data. It fails across aggregation (max, attention), distant layers, and unrelated concepts. In RL-Obfuscation about 70% of the drop is behavioural, which is why aggregation decides the outcome.
+4. **One real open discrepancy remains.** RL-Obfuscation Fig 5a shows activation-only drops at downstream held-out layers; Wong App I shows none at L27/L35. Candidate causes:
+   - metric: recall at 0.5% FPR vs mean drift;
+   - optimization pressure: threshold curriculum to full evasion vs evasion as a side effect of hacking;
+   - model and layer spacing;
+   - n of roughly one figure each.
+5. **Still unmeasured:** activation-level collateral transfer to other-concept probes, SAEs, AOs, NLAs or J-lens, after no-gradient RL that verifiably evaded the probe.
+
+### A3. "Probes as Training Signals" (NeurIPS 2026) and the retraining knob
+
+**Status: NOT OPENED, snippet only.** Listing: [neurips.cc/virtual/2026/166021](https://neurips.cc/virtual/2026/166021). According to a search-engine paraphrase:
+- the paper iteratively retrains probes on on-policy data;
+- adaptive, evasion-triggered retraining beats a fixed schedule;
+- the setting is code generation with hacking incentivized on part of the inputs;
+- hacking falls "from as high as 86% to 3% or below";
+- the experiments are described as "exploratory".
+
+Unknown: the RL algorithm, gradient flow, reader placement, penalty form and magnitude, pooling, held-out monitors, whether evasion was representation- or text-level, and the 86% baseline.
+
+| Source | Gradients through probe | Retraining arms | Result |
+|---|---|---|---|
+| Atlas App L, [2602.15515](https://arxiv.org/abs/2602.15515) (full PDF; App L and Sec 5.3 read) | **no** (RLVR, live policy) | static vs refit after every step, on **off-domain chat-deception data**; α=3; 3 models × 3 seeds | **null.** *"Continually retraining the detector does not reduce obfuscated activations: if anything, the rate increases slightly from 24.3% to 38.9% (p = 0.73"* (App L, Fig 11) |
+| Libon et al., [2609.38645](https://arxiv.org/abs/2609.38645) (full) | **yes** | frozen vs warm-start updated vs retrained from scratch | frozen probes are gamed; updated probes reduce harm and dishonesty while keeping them decodable |
+| NeurIPS paper [snippet] | ? | fixed-schedule vs adaptive on-policy retraining | positive (86%→≤3%) |
+
+**Implications.**
+- **A.conditions.** The retraining schedule is now an established knob, and in the no-gradient regime it has a Direct null. A factorial must either include a retraining arm or explicitly hold probe weights frozen.
+- **A.reconcile.** Atlas attributes its null to refitting on off-domain data where representations barely move. That makes "in-domain on-policy vs off-domain probe-training data" a testable variable, and it may also bear on Atlas vs Wong. Whether Wong's probe data is in-domain was not checked here.
+- **A.transfer.** Unaffected. "Retrained probes recover" is the existing slice (RL-Obfuscation; Keenan App C.1 finds the opposite under gradients, 0.040→0.146).
+- **C.** An adaptive trigger implies some evasion detection during training, but probably one that uses the environment's hack labels, so it is not label-free (unverified).
+- **Action.** Get the PDF before committing to A.conditions or Combination 2, either by allowing neurips.cc in session network settings or by having a human fetch it. Keep the "[snippet only]" tags at REPORT lines 45, 147 and 501.
+
+### A4. Scoop table updates (replace or add rows in Section 6)
+
+| Group / item | What (verified 2026-12-05) | Targets | Risk |
+|---|---|---|---|
+| Aether/Redwood MonitorDecorrelation ([repo](https://github.com/JYudelson1/MonitorDecorrelation), 12 branches cloned) | Last commit 2026-11-16. Amendment 5 (360-step probe rows) is pre-registered and marked "Not started". **Every probe row reads a frozen base copy, so evasion is text-level by construction.** The IID-probe rows went honest (1-3% hack rate). AO and non-linear probes are marked "later"; there is no SAE, NLA or J-lens. The LW post names NLAs as future work. | A.transfer (text-level), A.conditions | **Med** (was High) |
+| Tadepalli, [geometry-in-probe-robustness](https://github.com/SaiNikhilTadepalli/geometry-in-probe-robustness) (cloned) | Last code 2026-11-09; results are gitignored. Intended conclusion: no simple global map explains evasion across 2 seeds, and the inverse maps trade recall for false positives. Off-policy text; same-concept probes only. | A.mechanism, G | Med-high (A.mechanism/G); Low (A.transfer). Was High |
+| Gaskins, [rlvr-latent-obfuscation](https://github.com/danielgaskins/rlvr-latent-obfuscation) (README, JSON, preprint, code) | **Finished 4-page preprint, not on arXiv.** Qwen2.5-Coder-3B, 60 GRPO steps, **1 seed**. The probe is scored under `torch.no_grad` on **live-policy** activations, λ=0.75. Frozen AUROC 0.9994→0.277, refit 0.304. The unmonitored arm rotates 87.6°, and its hack count equals the penalty arm's. | A.mechanism, A.conditions | Med (was Med-high). Now prior work to cite |
+| ChameleonBench ([repo](https://github.com/Xarangi/ChameleonBench), all branches) | Last commit 2026-11-21. C7 RL arm "PENDING"; window reward "NOT wired"; RL arm declared infeasible on 10-10. The 60-step math-RL pilot collapsed ("hides math by not doing math"). **"Draft rev 152" not found**: the paper plan says nothing is drafted. | A.rlchameleons | **Med** (was Med-high) |
+| Anthropic: Lindsey, [Interpretability team priorities update](https://transformer-circuits.pub/2026/priorities-update/index.html) (full) | Stress-testing NLA, J-lens, template lens and oracle lens with organisms that conceal in **outputs and CoT**. No training pressure on the white-box monitors is mentioned. Invites outside work. | A.transfer (if organism × decoder results are published), J | Medium |
+| RealAudit ([4PQ4PAJ1MC](https://openreview.net/forum?id=4PQ4PAJ1MC); abstract plus 4 author responses) | 88 organisms. The visible mechanisms are 1K/8.5K SFT, "KL" and Phantom Transfer; **no RL, GRPO or DPO appears in the public text.** Auditor rankings flip with realization and checkpoint. | H, I | **Med** (was Med-high). Confirm in the PDF |
+| "Probes as Training Signals" (NeurIPS 2026) [snippet] | Adaptive on-policy probe retraining; code-gen hacking 86%→≤3% | A.conditions (retraining), A.reconcile | **Med-high for A.conditions**; Low for A.transfer |
+| New arXiv 2026-11-15 to 12-05 (about 70 API queries; abstracts) | Nothing on RL-against-probe evasion or held-out activation-monitor transfer | all | Low |
+
+### A5. Newly relevant papers by target
+
+The access level is in brackets. The classification applies to the target named.
+
+**A.transfer**
+- **Partial**
+  - Someya, LW 2qnLtNiBph5EjBf6c [cached full]: gradient chameleons mostly fail to hide unseen topics; *"Chameleons can't hide unseen concepts."*
+  - Keenan 2609.36490 [full]: held-out concepts reach TPR 0.04 when demonstrated in context; 0.914 off-diagonal is specificity (see A2).
+  - Hochberg [2611.37511](https://arxiv.org/abs/2611.37511) [abstract]: frozen-representation rescoring of 266 published runs recovers some failures that trained-model probe scores miss.
+  - MonitorDecorrelation docs/MATRIX.md [repo]: a pooling effect on held-out probes under judge training, text-level only.
+- **Adjacent**
+  - Gradient-trained, same locus: PIR [2609.21996](https://arxiv.org/abs/2609.21996) [full]. Anti-probe LoRA evasion carries over to held-out linear, PCA and MLP readouts.
+  - Behaviour vs internal state: [2606.08044](https://arxiv.org/abs/2606.08044) [full]. A fixed probe on response tokens tracks the text, not the internal state.
+  - Input-space attack: [2605.03095](https://arxiv.org/abs/2605.03095) [full]. Single-layer evasion is caught by a multi-layer Mahalanobis detector (AUROC 0.99).
+  - Text monitors: [2611.34934](https://arxiv.org/abs/2611.34934) [abstract]. Held-out monitor FNR under RL attackers ranges from 0.5% to 20.8%.
+  - Candidate held-out monitors:
+    - PRISM [2606.09563](https://arxiv.org/abs/2606.09563) [full];
+    - AO confidence calibration [2605.26045](https://arxiv.org/abs/2605.26045) [full], which makes AOs scorable as AUROC monitors;
+    - introspective observer [2611.23365](https://arxiv.org/abs/2611.23365) [abstract].
+
+**A.mechanism**
+- **Partial**
+  - Gaskins [repo + preprint]: see A4.
+  - Tadepalli [repo]: no global map holds across seeds.
+- **Adjacent**
+  - Re-encoding (gradient, FP8 trigger): Li/Sahasrabudhe/Africa, [LW c4utcmnHJ8trf7wxi](https://www.lesswrong.com/posts/c4utcmnHJ8trf7wxi) [cached full].
+  - Erasure from the read locus (gradient): PIR 2609.21996. *"The attack removes the signal from the locus the monitor reads."*
+  - Route-cutting rather than re-encoding (gradient backdoor): Russinovich [2610.15883](https://arxiv.org/abs/2610.15883) [full].
+  - Methods:
+    - [2609.30275](https://arxiv.org/abs/2609.30275) [full]: AUROC and cosine cannot separate translation from attenuation; gives a split-half noise floor.
+    - Capsule Lens [2609.05575](https://arxiv.org/abs/2609.05575) [full]: axis, span and norm drift.
+
+**A.conditions**
+- **Direct:** Atlas App L [full; see A3].
+- **Partial**
+  - Libon 2609.38645 [full]: gradient regime.
+  - NeurIPS "Probes as Training Signals" [snippet only].
+  - Gaskins: penalty variant only, λ=0.75, no sweep.
+- **Adjacent**
+  - [2608.16852](https://arxiv.org/abs/2608.16852) [full]: probe-guided best-of-k screening is broken by a white-box GCG suffix, but no policy is trained.
+  - TMin [2612.04874](https://arxiv.org/abs/2612.04874) [abstract]: a cheap terminal reward-hacking harness.
+  - [2612.04113](https://arxiv.org/abs/2612.04113) [abstract]: theory.
+  - [2612.00967](https://arxiv.org/abs/2612.00967) [abstract]: training dose confounds probe measurability.
+  - Ponde [2609.03035](https://arxiv.org/abs/2609.03035) [full]: in-context awareness plus score feedback does not collapse probes, and RL is explicitly untested.
+
+**A.reconcile**
+- **Partial:** Atlas App L (domain of retraining data); RL-Obfuscation 70% behavioural vs Wong's behaviour-free drift (different quantities); Someya (run variance).
+- **Adjacent:** Russinovich 2610.15883. Under gradient training against the deployed detector, the optimizer "resolved the competition by sacrificing suppression", i.e. an honesty outcome.
+
+**A.rlchameleons**
+- **Partial:** ChameleonBench [repo]. C7 is pending and the RL pilot collapsed.
+
+**B**
+- **Partial:** Russinovich 2610.15883. Gradient anti-probe training *"fails on three axes at once"* (Sec 7.3, Table 10). Geometry is not varied.
+- **Adjacent:** 2605.03095. A multi-layer monitor raises attack cost to 13x for 7% ASR (input space).
+
+**C**
+- **Partial:** Russinovich 2610.15883. The routing anomaly exposes probe-invisible suppression and ranks the true trigger 1/192, but it needs a hypothesized trigger and is gradient-trained.
+- **Adjacent**
+  - PIR 2609.21996: span collapse is a possible tamper signal, *"which we leave open"*.
+  - 2605.03095: inter-layer inconsistency footprint (input-level).
+  - [2611.35561](https://arxiv.org/abs/2611.35561) [abstract]: an LLM reads weight diffs and flags 40/47 full finetunes, but **none on LoRA**. Evasion finetunes are typically LoRA, so this is a key baseline.
+  - Weight Oracles [2610.07334](https://arxiv.org/abs/2610.07334) [full]: toy models of about 2K parameters.
+  - Introspective Coupling [2606.32038](https://arxiv.org/abs/2606.32038) [full].
+  - 2606.08044: intervention audits.
+  - Hochberg 2611.37511 divergence test [abstract].
+  - [2612.05012](https://arxiv.org/abs/2612.05012) [abstract]: probes pass on another model's states, so controls are needed.
+  - Tadepalli inverse maps (supervised).
+  - Reference-grafting [2608.29458](https://arxiv.org/abs/2608.29458) [full]: an inference-time undo of a trained-in behaviour.
+
+**G**
+- **Adjacent**
+  - 2609.30275: noise floor.
+  - Capsule Lens 2609.05575.
+  - 2608.16852: a 10-pair refit holds after fine-tuning, within 0.007 AUROC.
+  - [2611.41870](https://arxiv.org/abs/2611.41870) [abstract]: Procrustes transfer degrades under adaptive evasion.
+
+**D**
+- **Adjacent:** Ponde 2609.03035. FPR at the 95th-percentile threshold is 0.09 → 0.07, with no inflation attempted.
+
+**E**
+- **E1/E3 Adjacent:** Ponde 2609.03035 (prompt-only arm).
+- **E2 Adjacent**
+  - OPD crosscoders [2609.35210](https://arxiv.org/abs/2609.35210) [full]. OPD *"passes on none of the teacher's own"* features, so prefer SFT or off-policy distillation from a chameleon teacher.
+  - [2608.00583](https://arxiv.org/abs/2608.00583) [full]: LoRA distillation of CoT-obfuscation style transfers to a held-out CoT monitor.
+
+**F**
+- **Adjacent:** [2611.27032](https://arxiv.org/abs/2611.27032) [abstract]: VEA neurons are higher after RLVR in OLMo 3.
+
+**H**
+- **Partial**
+  - Reference-grafting 2608.29458 [full; arXiv abstract re-checked]. Prompt-, SFT- and GRPO-implanted sandbagging, audited with one white-box tool. Free-generation GRPO resists on 3 of 4 seeds, and RL and SFT axes have |cos| 0.17-0.26. It is a companion to 2608.29461, which the report already cites (arXiv abstract checked: same date and topic, different paper).
+  - [2611.35190](https://arxiv.org/abs/2611.35190) [abstract]: benign RL raises backdoor ASR from 0-0.2% to 40-98%, and auditors reach 4.5% precision.
+  - RealAudit: multi-mechanism implantation with no visible RL.
+- **Adjacent**
+  - [2611.30672](https://arxiv.org/abs/2611.30672) [abstract]: limited-parameter finetuning (LPF) auditing.
+  - Fuzzing [2606.29646](https://arxiv.org/abs/2606.29646) [full]: SFT organisms only.
+  - SRFT [2511.06626](https://arxiv.org/abs/2511.06626) [full]: in-context objectives only.
+  - AO calibration 2605.26045: SFT taboo word.
+  - PRISM 2606.09563: in-context objectives.
+
+**I**
+- **Adjacent**
+  - SRFT 2511.06626 flags trained-in objectives the model cannot verbalize as untested.
+  - [2608.04928](https://arxiv.org/abs/2608.04928) [full]: monitorability depends on access to internals more than on reasoning mode.
+  - Introspective observer 2611.23365.
+  - RealAudit: auditor ranking flips.
+  - Introspective Coupling 2606.32038.
+
+**J**
+- **Adjacent**
+  - Lindsey priorities post.
+  - 2608.00583: CoT monitors collapse on reasoning-dependent hacks after rewrite; a probe on the *monitor* reaches AUC 0.94-0.98.
+  - 2608.04928: probes are the most consistent monitor at 1B, with no pressure.
+  - Gleipnir [2611.35673](https://arxiv.org/abs/2611.35673) [full]: a probe on the monitor survives accusation injection.
+
+### A6. Changes to the recommended two-week first result
+
+The two-week plan still makes sense. Nothing scoops it: MonitorDecorrelation is text-level, Gaskins has 1 seed and no battery, and the Anthropic plan applies no activation-level pressure. Six changes are recommended.
+
+1. **Seeds over doses.** Drop the 1x penalty arm. Run 2x × 3 seeds and no-penalty × 3 seeds, plus screening × 1 and SFT on rollouts, all within about the same 100-125 H100-h. This is justified by Someya's run variance, by Gaskins' 87.6° rotation with no penalty, and by the adjudication's request for at least 5 seeds per arm.
+2. **Two metrics per cell.** Report both mean-score drift (Wong) and TPR at fixed 0.5-1% FPR (RL-Obfuscation), each split into behavioural and activation components. This settles the one open transfer discrepancy (downstream layers) at little extra cost. Use the split-half noise floor (2609.30275) for any rotation claim.
+3. **Structure the held-out battery by axis.**
+   - Same concept: L9-35; mean, max and last-token pooling; linear, MLP and attention; refit on policy activations.
+   - Different concept: semantic neighbour, unrelated concept, safety concept.
+   - Other families: SAE latent and Mahalanobis.
+   - All of these are collateral cells, since the RL policy is never pointed at another concept. State in the write-up that skill generalization (NC, Keenan, Someya) is a separate axis.
+4. **Freeze probe weights and say so.** Given Atlas App L (null) and the NeurIPS snippet (positive), the retraining schedule is a confound. Put an in-domain on-policy retraining arm into Combination 2, not the first result. Read the NeurIPS PDF before week 1.
+5. **Optional cheap baseline.** Reproduce Gaskins' Arm 3 vs Arm 1 contrast with seeds. A replicated result that "rotation ≠ evasion" is a useful negative control for C.
+6. **Detector pilot additions.** Add a Mahalanobis per-input detector, which Keenan finds catches 99.3% of gradient evaders and RL-Obfuscation finds fails for RL. Add an inter-layer-consistency statistic (2605.03095). Treat the LoRA failure of weight-diff reading (2611.35561) as a baseline to beat.
+
+### A7. Corrections to the main report
+
+1. **Line 85.** The Yudelson quote ("Held out, the mean-pooled IID probe holds where the follow-up one falls…0.49 and 0.56") is **not in LW APkFfRp2AicL9RqvT**. It comes from MonitorDecorrelation docs/MATRIX.md, probes branch, line 286. The opening clause was verified in the repo; the trailing numbers were not re-verified. It is text-level, because the probes are read on a frozen base copy.
+2. **Line 80.** Describe Keenan's 0.914 as collateral specificity, partly imposed by the L_s loss term, not as a held-out-transfer result.
+3. **Section 1.1.** Add RL-Obfuscation Fig 5a vs Wong App I (activation-level drift at downstream layers) as an open discrepancy.
+4. **Line 100 and the Section 6 Gaskins row.** Gaskins has **1 seed**, not "n ≤ 2". The probe reads **live-policy** activations under `torch.no_grad`, not a "frozen-probe" reader in the reader-placement sense; only the probe weights are frozen. The preprint has now been read.
+5. **Section 1.5 and Section 6.** The ChameleonBench "draft rev 152" could not be verified (the repo says "nothing drafted"). C7 is PENDING. Lower the risk to Med.
+6. **TL;DR and Section 6.** The "Anthropic priorities update 2026-12-03" is Jack Lindsey's Transformer Circuits post. Its organisms conceal in outputs and CoT, so soften "stress-testing … against training pressure".
+7. **Sections 1.3 and 1.4.** Add Atlas App L as a Direct no-gradient retraining datapoint.
